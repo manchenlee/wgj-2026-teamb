@@ -12,7 +12,7 @@ const DEFAULT_OPENING_EXPRESSION := "neutral"
 const CHOICE_BUTTON_SCENE := preload("res://scenes/components/DialogueChoiceButton.tscn")
 const CHOICE_BUTTON_WIDTH := 720.0
 const CHOICE_HORIZONTAL_INSETS := 144.0
-const ENDING_FADE_DURATION := 0.45
+const ENDING_FADE_DURATION := 0.2
 
 enum TutorialReturn { FIRST_BRANCH, SECOND_BRANCH }
 

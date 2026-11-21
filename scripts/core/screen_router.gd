@@ -18,6 +18,7 @@ const BGM_TARGET_VOLUME_DB := -6.0
 const BGM_SILENT_VOLUME_DB := -40.0
 const BGM_CROSSFADE_DURATION := 1.0
 const SCREEN_TRANSITION_DURATION := 0.3
+const OPENING_TRANSITION_DURATION := 0.2
 const ENDING_FADE_IN_DURATION := 0.55
 const SCREEN_TRANSITION_COLOR := Color(0, 0, 0, 1)
 
@@ -103,7 +104,7 @@ func _show_opening() -> void:
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.skip_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
-	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
+	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true, true))
 	_swap_screen(screen)
 	_play_bgm("default", false)
 
@@ -126,7 +127,7 @@ func _resume_opening_after_safe_word(safe_word: String) -> void:
 	screen.safe_word_completed = true
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
-	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
+	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true, true))
 	screen.skip_pressed.connect(_on_opening_skip)
 	_swap_screen(screen)
 
@@ -151,7 +152,8 @@ func _complete_direct_safe_word(safe_word: String) -> void:
 	safe_word_completed = true
 	_show_game(safe_word)
 
-func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening: bool = false) -> void:
+func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening: bool = false, opening_already_black: bool = false) -> void:
+	var from_opening := current_screen_id == Config.SCREEN_OPENING
 	current_screen_id = Config.SCREEN_GAME
 	var screen := GAME_SCENE.instantiate()
 	var trimmed_safe_word := safe_word.strip_edges()
@@ -164,7 +166,10 @@ func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening:
 	screen.ending_requested.connect(_show_ending)
 	screen.bgm_requested.connect(_on_game_bgm_requested)
 	screen.debug_overlay = debug_overlay
-	_swap_screen(screen, fade_from_opening)
+	if from_opening and opening_already_black:
+		_swap_screen_with_fade_in(screen, Color.BLACK, OPENING_TRANSITION_DURATION)
+	else:
+		_swap_screen(screen, fade_from_opening, OPENING_TRANSITION_DURATION if from_opening else SCREEN_TRANSITION_DURATION)
 	debug_overlay.sync_live_readout(screen.get_debug_state())
 
 func _show_ending(ending_type: String) -> void:
@@ -189,7 +194,7 @@ func _show_ending(ending_type: String) -> void:
 		"spot_net": "-"
 	})
 
-func _swap_screen(next_screen: Control, fade_to_black: bool = false) -> void:
+func _swap_screen(next_screen: Control, fade_to_black: bool = false, fade_duration: float = SCREEN_TRANSITION_DURATION) -> void:
 	if screen_transition_tween != null:
 		screen_transition_tween.kill()
 		screen_transition_tween = null
@@ -214,7 +219,7 @@ func _swap_screen(next_screen: Control, fade_to_black: bool = false) -> void:
 		screen_transition_overlay,
 		"color:a",
 		1.0,
-		SCREEN_TRANSITION_DURATION
+		fade_duration
 	)
 	screen_transition_tween.tween_callback(func() -> void:
 		_swap_screen_immediately(next_screen)
@@ -223,7 +228,7 @@ func _swap_screen(next_screen: Control, fade_to_black: bool = false) -> void:
 		screen_transition_overlay,
 		"color:a",
 		0.0,
-		SCREEN_TRANSITION_DURATION
+		fade_duration
 	)
 	screen_transition_tween.tween_callback(func() -> void:
 		screen_transition_overlay.visible = false
@@ -231,7 +236,7 @@ func _swap_screen(next_screen: Control, fade_to_black: bool = false) -> void:
 		screen_transition_tween = null
 	)
 
-func _swap_screen_with_fade_in(next_screen: Control, fade_color: Color) -> void:
+func _swap_screen_with_fade_in(next_screen: Control, fade_color: Color, fade_duration: float = ENDING_FADE_IN_DURATION) -> void:
 	if screen_transition_tween != null:
 		screen_transition_tween.kill()
 		screen_transition_tween = null
@@ -244,7 +249,7 @@ func _swap_screen_with_fade_in(next_screen: Control, fade_color: Color) -> void:
 	_swap_screen_immediately(next_screen)
 	screen_transition_tween = create_tween().set_trans(Tween.TRANS_SINE)
 	screen_transition_tween.tween_property(
-		screen_transition_overlay, "color:a", 0.0, ENDING_FADE_IN_DURATION
+		screen_transition_overlay, "color:a", 0.0, fade_duration
 	)
 	screen_transition_tween.tween_callback(func() -> void:
 		screen_transition_overlay.visible = false
