@@ -21,6 +21,16 @@ const Q_DIAMOND_SIDE := 22.0
 const EDGE_OUTLINE_GAP := 3.0
 const DIAMOND_GAP := 4.0
 const Q_CENTER_IN_HINT := Vector2(39.0, 11.0)
+const Q_PRESSED_SHADER := """
+shader_type canvas_item;
+uniform sampler2D letter_mask : filter_linear;
+void fragment() {
+	vec2 pixel = (UV - vec2(0.5)) * 32.0;
+	float diamond_alpha = 1.0 - smoothstep(15.0, 16.0, abs(pixel.x) + abs(pixel.y));
+	float letter_alpha = texture(letter_mask, UV).a;
+	COLOR = vec4(1.0, 1.0, 1.0, diamond_alpha * (1.0 - letter_alpha));
+}
+"""
 const SWITCH_DURATION := 0.32
 const WARNING_PULSE_SPEED := 6.0
 const WARNING_ALPHA_MIN := 0.25
@@ -30,6 +40,8 @@ const WARNING_SCALE_MAX := 1.08
 
 @onready var switch_hint_group: Control = $SwitchHintGroup
 @onready var toggle_button: Button = $SwitchHintGroup/ToggleButton
+@onready var key_diamond: Panel = $SwitchHintGroup/ToggleButton/KeyDiamond
+@onready var key_letter: Label = $SwitchHintGroup/ToggleButton/KeyLetter
 @onready var talk_button: TextureButton = $TalkButton
 @onready var music_button: TextureButton = $MusicButton
 
@@ -41,10 +53,12 @@ var _transition_tween: Tween
 var _texture_swap_tween: Tween
 var _other_position: Vector2
 var _switch_hint_position: Vector2
+var _q_switch_overlay: ColorRect
 
 
 func _ready() -> void:
 	_calculate_edge_layout()
+	_setup_q_switch_overlay()
 	toggle_button.pressed.connect(_on_toggle_button_pressed)
 	talk_button.pressed.connect(_on_toggle_button_pressed)
 	music_button.pressed.connect(_on_toggle_button_pressed)
@@ -106,6 +120,7 @@ func _on_toggle_button_pressed() -> void:
 
 func _animate_switch(previous_mode: int) -> void:
 	set_process(false)
+	_set_q_switching(true)
 	talk_button.modulate = Color.WHITE
 	music_button.modulate = Color.WHITE
 	talk_button.scale = Vector2.ONE
@@ -129,6 +144,7 @@ func _animate_switch(previous_mode: int) -> void:
 
 
 func _sync_presentation() -> void:
+	_set_q_switching(false)
 	var current_button := music_button if _interaction_mode == PHYSIOLOGICAL_MODE else talk_button
 	var other_button := talk_button if _interaction_mode == PHYSIOLOGICAL_MODE else music_button
 	current_button.z_index = 1
@@ -164,6 +180,35 @@ func _calculate_edge_layout() -> void:
 	var q_center := q_edge_center + outward_normal * (Q_DIAMOND_SIDE * 0.5 + EDGE_OUTLINE_GAP)
 	_other_position = other_center - OTHER_SIZE * 0.5
 	_switch_hint_position = q_center - Q_CENTER_IN_HINT
+
+
+func _setup_q_switch_overlay() -> void:
+	var mask_viewport := SubViewport.new()
+	mask_viewport.size = Vector2i(32, 32)
+	mask_viewport.transparent_bg = true
+	mask_viewport.disable_3d = true
+	mask_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(mask_viewport)
+	var mask_letter := key_letter.duplicate() as Label
+	mask_letter.position = Vector2.ZERO
+	mask_viewport.add_child(mask_letter)
+	var shader := Shader.new()
+	shader.code = Q_PRESSED_SHADER
+	var shader_material := ShaderMaterial.new()
+	shader_material.shader = shader
+	shader_material.set_shader_parameter("letter_mask", mask_viewport.get_texture())
+	_q_switch_overlay = ColorRect.new()
+	_q_switch_overlay.size = Vector2(32.0, 32.0)
+	_q_switch_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_q_switch_overlay.material = shader_material
+	_q_switch_overlay.visible = false
+	toggle_button.add_child(_q_switch_overlay)
+
+
+func _set_q_switching(switching: bool) -> void:
+	key_diamond.visible = not switching
+	key_letter.visible = not switching
+	_q_switch_overlay.visible = switching
 
 
 func _apply_textures(current_mode: int) -> void:

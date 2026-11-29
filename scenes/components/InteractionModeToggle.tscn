@@ -65,9 +65,9 @@ mouse_filter = 2
 [node name="SwitchHint" type="Label" parent="SwitchHintGroup"]
 layout_mode = 0
 offset_left = 13.0
-offset_top = -15.0
+offset_top = -18.0
 offset_right = 37.0
-offset_bottom = 9.0
+offset_bottom = 6.0
 rotation = 1.5707964
 pivot_offset = Vector2(12, 12)
 mouse_filter = 2

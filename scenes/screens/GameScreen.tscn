@@ -948,9 +948,9 @@ offset_bottom = 198.0
 [node name="ModeToggleArea" type="Control" parent="HudLayer"]
 z_index = 3
 layout_mode = 0
-offset_left = 24.0
+offset_left = -16.0
 offset_top = 220.0
-offset_right = 218.0
+offset_right = 178.0
 offset_bottom = 397.0
 mouse_filter = 2
 
