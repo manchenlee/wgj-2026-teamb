@@ -36,7 +36,7 @@ horizontal_scroll_mode = 0
 [node name="Content" type="VBoxContainer" parent="Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 17
+theme_override_constants/separation = 12
 
 [node name="TeamHeading" type="Label" parent="Scroll/Content"]
 layout_mode = 2
@@ -59,7 +59,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 38
-theme_override_constants/v_separation = 8
+theme_override_constants/v_separation = 6
 columns = 3
 
 [node name="Role1" type="Label" parent="Scroll/Content/TeamGrid"]
