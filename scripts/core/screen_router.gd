@@ -82,6 +82,8 @@ func _ready() -> void:
 	_show_title()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
 	if event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F1:
 		debug_overlay.toggle()
 
