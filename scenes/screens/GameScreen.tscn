@@ -951,7 +951,8 @@ layout_mode = 0
 offset_left = -16.0
 offset_top = 220.0
 offset_right = 178.0
-offset_bottom = 397.0
+offset_bottom = 435.0
+scale = Vector2(1.22, 1.22)
 mouse_filter = 2
 
 [node name="ModeToggleStack" type="VBoxContainer" parent="HudLayer/ModeToggleArea"]

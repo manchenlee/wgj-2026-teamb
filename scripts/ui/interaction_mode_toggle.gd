@@ -9,17 +9,10 @@ const TALK_CLICKED := preload("res://assets/art/ui/gameplay/btn_talk_clicked.png
 const TALK_BADGE := preload("res://assets/art/ui/gameplay/dialogue_badge_no_text.png")
 const MUSIC_CLICKED := preload("res://assets/art/ui/gameplay/btn_music_clicked.png")
 const MUSIC_BADGE := preload("res://assets/art/ui/gameplay/tuning_badge_no_text.png")
-const CURRENT_POSITION := Vector2(46.0, 29.0)
+const CURRENT_POSITION := Vector2(26.0, 67.0)
 const CURRENT_SIZE := Vector2(148.0, 148.0)
 const OTHER_SIZE := Vector2(84.0, 84.0)
-const ACTIVE_TEXTURE_SIZE := 200.0
-const ACTIVE_EDGE_TOP := Vector2(99.0, 26.0)
-const ACTIVE_EDGE_LEFT := Vector2(31.0, 94.0)
-const INACTIVE_TEXTURE_SIZE := 256.0
-const INACTIVE_VISIBLE_DIAMETER := 174.0
-const Q_DIAMOND_SIDE := 22.0
-const EDGE_OUTLINE_GAP := 3.0
-const DIAMOND_GAP := 4.0
+const Q_RIGHT_OFFSET_RATIO := 0.15
 const Q_CENTER_IN_HINT := Vector2(39.0, 11.0)
 const Q_PRESSED_SHADER := """
 shader_type canvas_item;
@@ -57,7 +50,7 @@ var _q_switch_overlay: ColorRect
 
 
 func _ready() -> void:
-	_calculate_edge_layout()
+	_calculate_vertical_layout()
 	_setup_q_switch_overlay()
 	toggle_button.pressed.connect(_on_toggle_button_pressed)
 	talk_button.pressed.connect(_on_toggle_button_pressed)
@@ -164,21 +157,11 @@ func _sync_presentation() -> void:
 	set_process(_imbalance_warning_active and _lower_score_mode != _interaction_mode)
 
 
-func _calculate_edge_layout() -> void:
-	# The source pixels mark the visible upper-left outline of both active badges.
-	var texture_scale := CURRENT_SIZE.x / ACTIVE_TEXTURE_SIZE
-	var edge_top := CURRENT_POSITION + ACTIVE_EDGE_TOP * texture_scale
-	var edge_left := CURRENT_POSITION + ACTIVE_EDGE_LEFT * texture_scale
-	var edge_length := edge_top.distance_to(edge_left)
-	var edge_direction := (edge_left - edge_top) / edge_length
-	var outward_normal := Vector2(-edge_direction.y, edge_direction.x)
-	var other_side := OTHER_SIZE.x * INACTIVE_VISIBLE_DIAMETER / INACTIVE_TEXTURE_SIZE / sqrt(2.0)
-	var end_gap := (edge_length - other_side - Q_DIAMOND_SIDE - DIAMOND_GAP) * 0.5
-	var other_edge_center := edge_top + edge_direction * (end_gap + other_side * 0.5)
-	var q_edge_center := edge_top + edge_direction * (end_gap + other_side + DIAMOND_GAP + Q_DIAMOND_SIDE * 0.5)
-	var other_center := other_edge_center + outward_normal * (other_side * 0.5 + EDGE_OUTLINE_GAP)
-	var q_center := q_edge_center + outward_normal * (Q_DIAMOND_SIDE * 0.5 + EDGE_OUTLINE_GAP)
-	_other_position = other_center - OTHER_SIZE * 0.5
+func _calculate_vertical_layout() -> void:
+	var current_center_x := CURRENT_POSITION.x + CURRENT_SIZE.x * 0.5
+	_other_position = Vector2(current_center_x - OTHER_SIZE.x * 0.5, 0.0)
+	var gap_center_y := (_other_position.y + OTHER_SIZE.y + CURRENT_POSITION.y) * 0.5
+	var q_center := Vector2(current_center_x + CURRENT_SIZE.x * Q_RIGHT_OFFSET_RATIO, gap_center_y)
 	_switch_hint_position = q_center - Q_CENTER_IN_HINT
 
 
