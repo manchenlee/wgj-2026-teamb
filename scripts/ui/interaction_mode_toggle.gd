@@ -11,9 +11,16 @@ const MUSIC_CLICKED := preload("res://assets/art/ui/gameplay/btn_music_clicked.p
 const MUSIC_BADGE := preload("res://assets/art/ui/gameplay/tuning_badge_no_text.png")
 const CURRENT_POSITION := Vector2(46.0, 29.0)
 const CURRENT_SIZE := Vector2(148.0, 148.0)
-const OTHER_POSITION := Vector2(47.0, 20.0)
-const OTHER_SIZE := Vector2(74.0, 74.0)
-const SWITCH_HINT_OFFSET_FROM_OTHER := Vector2(-21.0, 51.0)
+const OTHER_SIZE := Vector2(84.0, 84.0)
+const ACTIVE_TEXTURE_SIZE := 200.0
+const ACTIVE_EDGE_TOP := Vector2(99.0, 26.0)
+const ACTIVE_EDGE_LEFT := Vector2(31.0, 94.0)
+const INACTIVE_TEXTURE_SIZE := 256.0
+const INACTIVE_VISIBLE_DIAMETER := 174.0
+const Q_DIAMOND_SIDE := 22.0
+const EDGE_OUTLINE_GAP := 3.0
+const DIAMOND_GAP := 4.0
+const Q_CENTER_IN_HINT := Vector2(39.0, 11.0)
 const SWITCH_DURATION := 0.32
 const WARNING_PULSE_SPEED := 6.0
 const WARNING_ALPHA_MIN := 0.25
@@ -32,9 +39,12 @@ var _lower_score_mode: int = -1
 var _warning_pulse_time: float = 0.0
 var _transition_tween: Tween
 var _texture_swap_tween: Tween
+var _other_position: Vector2
+var _switch_hint_position: Vector2
 
 
 func _ready() -> void:
+	_calculate_edge_layout()
 	toggle_button.pressed.connect(_on_toggle_button_pressed)
 	talk_button.pressed.connect(_on_toggle_button_pressed)
 	music_button.pressed.connect(_on_toggle_button_pressed)
@@ -107,7 +117,7 @@ func _animate_switch(previous_mode: int) -> void:
 	other_button.disabled = true
 	_transition_tween = create_tween().set_parallel(true)
 	_transition_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_transition_tween.tween_property(current_button, "position", OTHER_POSITION, SWITCH_DURATION)
+	_transition_tween.tween_property(current_button, "position", _other_position, SWITCH_DURATION)
 	_transition_tween.tween_property(current_button, "size", OTHER_SIZE, SWITCH_DURATION)
 	_transition_tween.tween_property(other_button, "position", CURRENT_POSITION, SWITCH_DURATION)
 	_transition_tween.tween_property(other_button, "size", CURRENT_SIZE, SWITCH_DURATION)
@@ -126,9 +136,9 @@ func _sync_presentation() -> void:
 	switch_hint_group.z_index = 2
 	current_button.position = CURRENT_POSITION
 	current_button.size = CURRENT_SIZE
-	other_button.position = OTHER_POSITION
+	other_button.position = _other_position
 	other_button.size = OTHER_SIZE
-	switch_hint_group.position = other_button.position + SWITCH_HINT_OFFSET_FROM_OTHER
+	switch_hint_group.position = _switch_hint_position
 	for button: TextureButton in [talk_button, music_button]:
 		button.disabled = false
 		button.modulate = Color.WHITE
@@ -136,6 +146,24 @@ func _sync_presentation() -> void:
 		button.pivot_offset = button.size * 0.5
 	_apply_textures(_interaction_mode)
 	set_process(_imbalance_warning_active and _lower_score_mode != _interaction_mode)
+
+
+func _calculate_edge_layout() -> void:
+	# The source pixels mark the visible upper-left outline of both active badges.
+	var texture_scale := CURRENT_SIZE.x / ACTIVE_TEXTURE_SIZE
+	var edge_top := CURRENT_POSITION + ACTIVE_EDGE_TOP * texture_scale
+	var edge_left := CURRENT_POSITION + ACTIVE_EDGE_LEFT * texture_scale
+	var edge_length := edge_top.distance_to(edge_left)
+	var edge_direction := (edge_left - edge_top) / edge_length
+	var outward_normal := Vector2(-edge_direction.y, edge_direction.x)
+	var other_side := OTHER_SIZE.x * INACTIVE_VISIBLE_DIAMETER / INACTIVE_TEXTURE_SIZE / sqrt(2.0)
+	var end_gap := (edge_length - other_side - Q_DIAMOND_SIDE - DIAMOND_GAP) * 0.5
+	var other_edge_center := edge_top + edge_direction * (end_gap + other_side * 0.5)
+	var q_edge_center := edge_top + edge_direction * (end_gap + other_side + DIAMOND_GAP + Q_DIAMOND_SIDE * 0.5)
+	var other_center := other_edge_center + outward_normal * (other_side * 0.5 + EDGE_OUTLINE_GAP)
+	var q_center := q_edge_center + outward_normal * (Q_DIAMOND_SIDE * 0.5 + EDGE_OUTLINE_GAP)
+	_other_position = other_center - OTHER_SIZE * 0.5
+	_switch_hint_position = q_center - Q_CENTER_IN_HINT
 
 
 func _apply_textures(current_mode: int) -> void:
