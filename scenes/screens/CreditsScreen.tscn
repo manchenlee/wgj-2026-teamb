@@ -243,7 +243,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 31
-text = "早期開發協力"
+text = "音效音樂"
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -254,6 +254,31 @@ size_flags_vertical = 4
 color = Color(0.45, 0.32, 0.14, 1)
 
 [node name="Member8" type="Label" parent="Scroll/Content/TeamGrid"]
+custom_minimum_size = Vector2(590, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 31
+text = "曼成MCH、阿青"
+vertical_alignment = 1
+
+[node name="Role9" type="Label" parent="Scroll/Content/TeamGrid"]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 31
+text = "早期開發協力"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider9" type="ColorRect" parent="Scroll/Content/TeamGrid"]
+custom_minimum_size = Vector2(3, 36)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.45, 0.32, 0.14, 1)
+
+[node name="Member9" type="Label" parent="Scroll/Content/TeamGrid"]
 custom_minimum_size = Vector2(590, 40)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
