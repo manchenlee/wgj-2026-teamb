@@ -3,6 +3,7 @@ extends Control
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
 const CursorHitAreaClass := preload("res://scripts/gameplay/cursor_hit_area.gd")
 const TITLE_SCENE := preload("res://scenes/screens/TitleScreen.tscn")
+const CREDITS_SCENE := preload("res://scenes/screens/CreditsScreen.tscn")
 const WARNING_SCENE := preload("res://scenes/screens/WarningScreen.tscn")
 const OPENING_SCENE := preload("res://scenes/screens/OpeningScreen.tscn")
 const SAFE_WORD_SCENE := preload("res://scenes/screens/SafeWordScreen.tscn")
@@ -90,12 +91,19 @@ func _show_title(fade_from_ending: bool = false) -> void:
 	current_screen_id = Config.SCREEN_TITLE
 	var screen := TITLE_SCENE.instantiate()
 	screen.start_pressed.connect(_show_warning)
+	screen.credits_pressed.connect(_show_credits)
 	screen.skip_pressed.connect(_show_safe_word)
 	screen.debug_requested.connect(func() -> void: debug_overlay.visible = true)
 	_swap_screen(screen, ScreenTransition.BLACKOUT if fade_from_ending else ScreenTransition.IMMEDIATE)
 	if fade_from_ending:
 		bgm_playback_positions["default"] = 0.0
 	_play_bgm("default", fade_from_ending)
+
+func _show_credits() -> void:
+	current_screen_id = Config.SCREEN_CREDITS
+	var screen := CREDITS_SCENE.instantiate()
+	screen.back_pressed.connect(_show_title)
+	_swap_screen(screen)
 
 func _show_warning() -> void:
 	current_screen_id = Config.SCREEN_WARNING

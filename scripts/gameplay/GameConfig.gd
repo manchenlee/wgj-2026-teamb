@@ -181,6 +181,7 @@ const EMOTIONAL_FAILURE_ENDING: String = EMOTIONAL_IMBALANCE_FAILURE_ENDING
 const SAFEWORD_IGNORED_FAILURE_ENDING: String = "safeword_ignored_failure"
 
 const SCREEN_TITLE: String = "title"
+const SCREEN_CREDITS: String = "credits"
 const SCREEN_WARNING: String = "warning"
 const SCREEN_OPENING: String = "opening"
 const SCREEN_SAFE_WORD: String = "safe_word"
