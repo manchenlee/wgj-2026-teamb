@@ -193,7 +193,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 31
-text = "文案"
+text = "文本"
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -218,7 +218,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 31
-text = "文案協力"
+text = "文本協力"
 horizontal_alignment = 2
 vertical_alignment = 1
 
