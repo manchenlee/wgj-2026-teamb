@@ -52,243 +52,185 @@ layout_mode = 2
 color = Color(0.86, 0.7, 0.13, 1)
 
 [node name="TeamSpace" type="Control" parent="Scroll/Content"]
-custom_minimum_size = Vector2(0, 22)
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 
-[node name="TeamGrid" type="GridContainer" parent="Scroll/Content"]
+[node name="TeamColumns" type="Control" parent="Scroll/Content"]
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 38
-theme_override_constants/v_separation = 6
-columns = 3
 
-[node name="Role1" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
+[node name="Inner" type="Control" parent="Scroll/Content/TeamColumns"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_right = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Separator" type="ColorRect" parent="Scroll/Content/TeamColumns/Inner"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+color = Color(0.831373, 0.686275, 0.215686, 1)
+
+[node name="Rows" type="VBoxContainer" parent="Scroll/Content/TeamColumns/Inner"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+
+[node name="Contributor1" type="Control" parent="Scroll/Content/TeamColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+
+[node name="Name" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor1"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "企劃"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider1" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member1" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "阿青、Teresa"
-vertical_alignment = 1
-
-[node name="Role2" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "程式"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider2" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member2" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "曼成MCH、Teresa"
-vertical_alignment = 1
-
-[node name="Role3" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "UI"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider3" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member3" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "Teresa"
-vertical_alignment = 1
-
-[node name="Role4" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "美術"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider4" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member4" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "小M"
-vertical_alignment = 1
-
-[node name="Role5" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "美術協力"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider5" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member5" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "阿青、曼成MCH"
-vertical_alignment = 1
-
-[node name="Role6" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "文本"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Divider6" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member6" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
+theme_override_font_sizes/font_size = 34
 text = "阿青"
-vertical_alignment = 1
-
-[node name="Role7" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "文本協力"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Divider7" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member7" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
+[node name="Roles" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor1"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "曼成MCH、Teresa、小M"
+theme_override_font_sizes/font_size = 29
+text = "企劃、文本、音訊、美術協力"
 vertical_alignment = 1
 
-[node name="Role8" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
+[node name="Contributor2" type="Control" parent="Scroll/Content/TeamColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+
+[node name="Name" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor2"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "音效音樂"
+theme_override_font_sizes/font_size = 34
+text = "曼成MCH"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Divider8" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member8" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
+[node name="Roles" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor2"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "曼成MCH、阿青"
+theme_override_font_sizes/font_size = 29
+text = "程式、音訊、美術協力、文本協力"
 vertical_alignment = 1
 
-[node name="Role9" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(260, 40)
+[node name="Contributor3" type="Control" parent="Scroll/Content/TeamColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+
+[node name="Name" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor3"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
 theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
-text = "早期開發協力"
+theme_override_font_sizes/font_size = 34
+text = "小M"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Divider9" type="ColorRect" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(3, 36)
-layout_mode = 2
-size_flags_vertical = 4
-color = Color(0.45, 0.32, 0.14, 1)
-
-[node name="Member9" type="Label" parent="Scroll/Content/TeamGrid"]
-custom_minimum_size = Vector2(590, 40)
-layout_mode = 2
+[node name="Roles" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor3"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 31
+theme_override_font_sizes/font_size = 29
+text = "美術、文本協力"
+vertical_alignment = 1
+
+[node name="Contributor4" type="Control" parent="Scroll/Content/TeamColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor4"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
+theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+text = "Teresa"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Roles" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor4"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 29
+text = "UI、企劃、程式協力、文本協力"
+vertical_alignment = 1
+
+[node name="Contributor5" type="Control" parent="Scroll/Content/TeamColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor5"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
+theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
 text = "Lan"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Roles" type="Label" parent="Scroll/Content/TeamColumns/Inner/Rows/Contributor5"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.92, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 29
+text = "早期開發協力"
 vertical_alignment = 1
 
 [node name="SectionSpace" type="Control" parent="Scroll/Content"]
-custom_minimum_size = Vector2(0, 8)
+custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 
 [node name="AssetsHeading" type="Label" parent="Scroll/Content"]
@@ -304,15 +246,103 @@ custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 color = Color(0.86, 0.7, 0.13, 1)
 
-[node name="AssetsText" type="RichTextLabel" parent="Scroll/Content"]
+[node name="AssetsSpace" type="Control" parent="Scroll/Content"]
+custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
-mouse_filter = 2
+
+[node name="AssetColumns" type="Control" parent="Scroll/Content"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+
+[node name="Inner" type="Control" parent="Scroll/Content/AssetColumns"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_right = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Separator" type="ColorRect" parent="Scroll/Content/AssetColumns/Inner"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+color = Color(0.831373, 0.686275, 0.215686, 1)
+
+[node name="Rows" type="VBoxContainer" parent="Scroll/Content/AssetColumns/Inner"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 10
+
+[node name="Music" type="Control" parent="Scroll/Content/AssetColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 146)
+layout_mode = 2
+
+[node name="Category" type="Label" parent="Scroll/Content/AssetColumns/Inner/Rows/Music"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
+theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 31
+text = "音樂"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="Scroll/Content/AssetColumns/Inner/Rows/Music"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 22.0
+offset_bottom = -22.0
+grow_horizontal = 2
 theme_override_colors/default_color = Color(1, 0.97, 0.92, 1)
 theme_override_fonts/normal_font = ExtResource("2_font")
 theme_override_font_sizes/normal_font_size = 27
-theme_override_constants/line_separation = 8
+theme_override_constants/line_separation = 6
 bbcode_enabled = true
-text = "[center][color=#dcb928][font_size=31]音樂[/font_size][/color]\n[color=#fff5ec]Mendelssohn — Violin Concerto in E Minor, Op. 64[/color]\n[color=#fff5ec]First movement · adapted for viola and piano[/color]\n[color=#c8a968]Arranged by baudouin.rigou[/color]\n[color=#dcb928][font_size=31]音效[/font_size][/color]\n[color=#fff5ec]On-Jin ～音人～[/color][/center]"
+text = "[color=#fff5ec]Mendelssohn — Violin Concerto in E Minor, Op. 64[/color]\n[color=#fff5ec]First movement · adapted for viola and piano[/color]\n[color=#c8a968]Arranged by baudouin.rigou[/color]"
+fit_content = true
+scroll_active = false
+
+[node name="Sound" type="Control" parent="Scroll/Content/AssetColumns/Inner/Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+
+[node name="Category" type="Label" parent="Scroll/Content/AssetColumns/Inner/Rows/Sound"]
+layout_mode = 1
+anchor_right = 0.25
+anchor_bottom = 1.0
+offset_right = -24.0
+theme_override_colors/font_color = Color(0.86, 0.7, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 31
+text = "音效"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="Scroll/Content/AssetColumns/Inner/Rows/Sound"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 13.0
+offset_bottom = -13.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 0.97, 0.92, 1)
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "On-Jin ～音人～"
 fit_content = true
 scroll_active = false
 
