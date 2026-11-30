@@ -23,6 +23,9 @@ signal interaction_mode_changed(mode: int)
 signal physiological_visual_band_changed(previous_band: int, current_band: int, direction: int)
 signal score_warning_changed(physical_low: bool, emotional_low: bool)
 signal score_imbalance_changed(active: bool, lower_mode: int)
+signal tutorial_finished()
+
+const TutorialOverlayClass := preload("res://scripts/ui/tutorial_overlay.gd")
 
 const PHYSIOLOGICAL_VISUAL_BAND_COUNT: int = 4
 const PHYSIOLOGICAL_VISUAL_BAND_MIN: int = 0
@@ -45,6 +48,7 @@ enum CharacterExpressionSource {
 @export var show_phase2_editor_reference: bool = true
 @export var debug_start_phase_id: String = ""
 @export var safe_word: String = Config.SAFE_WORD_DEFAULT
+var tutorial_mode: bool = false
 @export var violin_pizzicato_sample: AudioStream
 @export var violin_arco_sample: AudioStream
 @export var violin_soundfont_path: String = "res://assets/audio/soundfonts/generaluser_gs/GeneralUser-GS.sf2"
@@ -214,6 +218,8 @@ func _ready() -> void:
 	spot_manager.rub_audio_ended.connect(violin_audio.end_rub)
 	spot_manager.audio_cancel_requested.connect(violin_audio.stop_all)
 	reset_run()
+	if tutorial_mode:
+		_start_tutorial()
 	if breathing_controller != null and breathing_controller.has_method("is_debug_breathing_enabled") \
 			and breathing_controller.is_debug_breathing_enabled():
 		_capture_debug_breathing_frames()
@@ -844,6 +850,8 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	_poll_character_presentation_prefetch()
+	if tutorial_mode:
+		return
 	_advance_tail_animation(delta)
 	_advance_character_expression_reactions(delta)
 	if not run_active:
@@ -1032,6 +1040,15 @@ func _sync_interaction_mode_state(preserve_note_audio: bool = false) -> void:
 			spot_manager.resume()
 	if psychological_active and pending_ending_type.is_empty():
 		_restore_or_initialize_active_dialogue()
+
+func _start_tutorial() -> void:
+	run_active = false
+	_stop_runtime_timers()
+	var overlay := TutorialOverlayClass.new()
+	overlay.name = "TutorialOverlay"
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(overlay)
+	overlay.finished.connect(func() -> void: tutorial_finished.emit())
 
 # ---------------------------------------------------------------------------
 # Run lifecycle

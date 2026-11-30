@@ -124,6 +124,7 @@ func _show_opening() -> void:
 	screen.skip_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
 	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
+	screen.tutorial_requested.connect(_show_tutorial)
 	_swap_screen(screen)
 	_play_bgm("default", false)
 
@@ -147,6 +148,7 @@ func _resume_opening_after_safe_word(safe_word: String) -> void:
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
 	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
+	screen.tutorial_requested.connect(_show_tutorial)
 	screen.skip_pressed.connect(_on_opening_skip)
 	_swap_screen(screen)
 
@@ -157,6 +159,30 @@ func _on_opening_skip() -> void:
 		_show_game(current_safe_word, true)
 	else:
 		_show_opening_safe_word()
+
+func _show_tutorial() -> void:
+	if current_screen_id != Config.SCREEN_OPENING:
+		return
+	current_screen_id = "tutorial"
+	var screen := GAME_SCENE.instantiate()
+	screen.tutorial_mode = true
+	screen.safe_word = current_safe_word
+	screen.tutorial_finished.connect(_return_from_tutorial)
+	_swap_screen(screen, ScreenTransition.BLACKOUT)
+
+func _return_from_tutorial() -> void:
+	if current_screen_id != "tutorial":
+		return
+	current_screen_id = Config.SCREEN_OPENING
+	var screen := OPENING_SCENE.instantiate()
+	screen.start_step_id = "r37"
+	screen.safe_word_completed = safe_word_completed
+	screen.continue_pressed.connect(_on_opening_skip)
+	screen.skip_pressed.connect(_on_opening_skip)
+	screen.safe_word_requested.connect(_show_opening_safe_word)
+	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
+	screen.tutorial_requested.connect(_show_tutorial)
+	_swap_screen(screen, ScreenTransition.BLACKOUT)
 
 func _show_safe_word() -> void:
 	current_screen_id = Config.SCREEN_SAFE_WORD
@@ -192,7 +218,7 @@ func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening:
 	)
 
 func can_open_pause_menu() -> bool:
-	if current_screen_id == Config.SCREEN_GAME or current_screen_id == Config.SCREEN_OPENING:
+	if current_screen_id == Config.SCREEN_GAME or current_screen_id == Config.SCREEN_OPENING or current_screen_id == "tutorial":
 		return true
 	return current_screen_id == Config.SCREEN_ENDING \
 		and current_screen != null \

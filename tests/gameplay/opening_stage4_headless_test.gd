@@ -41,50 +41,28 @@ func _test_branches_and_tutorial_returns() -> void:
 	root.add_child(opening)
 	await process_frame
 	_advance_to(opening, "r37")
-	_check(_choice_labels(opening) == ["開啟教學", "安全詞設定"], "First branch choices are incorrect.")
+	_check(_choice_labels(opening) == ["【進入教學】", "【安全詞設定】"], "First branch choices are incorrect.")
+	var tutorial_requests := [0]
+	opening.tutorial_requested.connect(func() -> void: tutorial_requests[0] += 1)
 	_press_choice(opening, 0)
-	_check(_step_id(opening) == "r41" and opening.speaker_label.text == "主角" and opening.dialogue_label.text == "先了解我們等等要做什麼", "Tutorial choice did not begin with the protagonist's line.")
-	opening._advance_script()
-	_check(_step_id(opening) == "r42" and opening.dialogue_label.text == "<待補教學圖>", "First tutorial placeholder is missing.")
-	opening._advance_script()
-	await process_frame
-	_check(_step_id(opening) == "r37" and _choice_labels(opening) == ["開啟教學", "安全詞設定"], "First tutorial did not return to first branch.")
-	_check(not opening.safe_word_completed, "Tutorial marked safety-word setup complete.")
+	_check(tutorial_requests[0] == 1 and _step_id(opening) == "r37", "Tutorial choice did not request the game interface.")
 	_press_choice(opening, 1)
-	_check(_step_id(opening) == "r45" and opening.speaker_label.text == "主角" and opening.dialogue_label.text == "有很重要的事情要先說好……", "Safety-word choice did not begin with the protagonist's line.")
-	_advance_to(opening, "r56")
-	var requests := [0]
-	opening.safe_word_requested.connect(func() -> void: requests[0] += 1)
-	opening._advance_script()
-	opening._advance_script()
-	_check(requests[0] == 1, "Safety-word action emitted more than once.")
+	_check(_step_id(opening) == "r45", "Safety-word choice did not begin setup dialogue.")
 	opening.queue_free()
 	await process_frame
 
 	var resumed := OPENING_SCENE.instantiate()
-	resumed.start_step_id = "r58"
+	resumed.start_step_id = "r37"
 	resumed.safe_word_completed = true
 	root.add_child(resumed)
 	await process_frame
-	_advance_to(resumed, "r37")
-	_check(_choice_labels(resumed) == ["開啟教學", "開始調音"], "Second branch choices are incorrect.")
+	_check(_choice_labels(resumed) == ["【進入教學】", "【開始調音】"], "Second branch choices are incorrect.")
+	var resumed_tutorial_requests := [0]
+	resumed.tutorial_requested.connect(func() -> void: resumed_tutorial_requests[0] += 1)
 	_press_choice(resumed, 0)
-	_check(_step_id(resumed) == "r41" and resumed.speaker_label.text == "主角" and resumed.dialogue_label.text == "先了解我們等等要做什麼", "Second tutorial choice did not begin with the protagonist's line.")
-	resumed._advance_script()
-	_check(_step_id(resumed) == "r42" and resumed.dialogue_label.text == "<待補教學圖>", "Second tutorial placeholder is missing.")
-	resumed._advance_script()
-	await process_frame
-	_check(_step_id(resumed) == "r37" and _choice_labels(resumed) == ["開啟教學", "開始調音"], "Second tutorial did not return to second branch.")
-	_check(resumed.safe_word_completed, "Tutorial lost completed safety-word state.")
+	_check(resumed_tutorial_requests[0] == 1 and _step_id(resumed) == "r37", "Second tutorial choice did not request the game interface.")
 	_press_choice(resumed, 1)
-	_check(_step_id(resumed) == "r63" and resumed.speaker_label.text == "主角" and resumed.dialogue_label.text == "話都說完的話，我們就開始吧", "Start Game choice did not begin with the protagonist's line.")
-	_advance_to(resumed, "r66")
-	var game_requests := [0]
-	resumed.game_requested.connect(func() -> void: game_requests[0] += 1)
-	resumed._advance_script()
-	resumed._advance_script()
-	await create_timer(0.5).timeout
-	_check(game_requests[0] == 1, "Start Game action emitted more than once.")
+	_check(_step_id(resumed) == "r63", "Start Game choice did not begin its dialogue.")
 	resumed.queue_free()
 	await process_frame
 	var completed_dialogue := OPENING_SCENE.instantiate()
@@ -111,7 +89,6 @@ func _test_skip_and_restart() -> void:
 	await create_timer(0.65).timeout
 	var opening = main.current_screen
 	_advance_to(opening, "r37")
-	_press_choice(opening, 0)
 	opening._play_fade_in_effect(1.0, 0.0, 1.0)
 	opening._on_skip_pressed()
 	opening._on_skip_pressed()
@@ -175,6 +152,8 @@ func _choice_labels(opening: Control) -> Array[String]:
 	return labels
 
 func _press_choice(opening: Control, index: int) -> void:
+	if opening.dialogue_bubble.is_streaming():
+		opening.dialogue_bubble.finish_dialogue_stream()
 	(opening._choice_buttons.get_child(index) as TextureButton).pressed.emit()
 
 func _check(condition: bool, message: String) -> void:

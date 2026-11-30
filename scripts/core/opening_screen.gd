@@ -4,6 +4,7 @@ signal continue_pressed
 signal skip_pressed
 signal safe_word_requested
 signal game_requested
+signal tutorial_requested
 
 const OPENING_DATA_PATH := "res://assets/dialogue/opening.json"
 const SAFE_WORD_SCREEN_PATH := "res://scenes/screens/SafeWordScreen.tscn"
@@ -336,6 +337,8 @@ func _show_entry_choices(entry: Dictionary) -> void:
 				return
 			if choice_id == "tutorial":
 				_tutorial_return_branch = _active_branch
+				tutorial_requested.emit()
+				return
 			_current_entry_index = _find_step_index(target_id)
 			_apply_entry(_entries[_current_entry_index] as Dictionary)
 		)
