@@ -170,7 +170,13 @@ func _show_tutorial() -> void:
 	screen.tutorial_mode = true
 	screen.safe_word = current_safe_word
 	screen.tutorial_finished.connect(_return_from_tutorial)
+	screen.tutorial_skipped.connect(_skip_tutorial)
 	_swap_screen(screen)
+
+func _skip_tutorial() -> void:
+	if current_screen_id != "tutorial":
+		return
+	_return_from_tutorial()
 
 func _return_from_tutorial() -> void:
 	if current_screen_id != "tutorial":

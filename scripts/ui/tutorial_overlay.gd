@@ -2,10 +2,9 @@ class_name TutorialOverlay
 extends Control
 
 signal finished()
+signal skipped()
 
-const FONT := preload("res://assets/fonts/GenRyuMin2TW-B.otf")
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
-const BUTTON_TEXTURE := preload("res://assets/art/ui/screens/btn_skip.png")
 const CLICK_SCENE := preload("res://scenes/components/ClickNote.tscn")
 const SLIDE_SCENE := preload("res://scenes/components/SlideNote.tscn")
 const RUB_SCENE := preload("res://scenes/components/RubNote.tscn")
@@ -18,13 +17,19 @@ const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
 const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
 const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
 
+@export var card_widths := PackedFloat32Array([530.0, 655.0, 610.0, 715.0])
+@export var navigation_right_inset := 8.0
+@export var navigation_top_gap := 16.0
+
 var _step := 0
 var _game: Control
-var _card: PanelContainer
-var _heading: Label
-var _body: RichTextLabel
-var _next_button: TextureButton
-var _button_label: Label
+@onready var _card: PanelContainer = $TutorialCard
+@onready var _heading: Label = $TutorialCard/Margin/Content/Heading
+@onready var _body: RichTextLabel = $TutorialCard/Margin/Content/Body
+@onready var _navigation: Control = $Navigation
+@onready var _previous_button: Button = $Navigation/PreviousButton
+@onready var _next_button: Button = $Navigation/NextButton
+@onready var _skip_button: Control = $SkipButton
 var _sample_notes: Array[InteractionNote] = []
 var _tutorial_steps: Array = []
 var _display_hole := Rect2():
@@ -39,7 +44,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	z_index = 120
 	z_as_relative = false
-	_build_card()
+	_previous_button.pressed.connect(_previous)
+	_next_button.pressed.connect(_advance)
+	_skip_button.get_node("Button").pressed.connect(_skip)
 	_load_tutorial_steps()
 	resized.connect(_layout)
 	_show_step()
@@ -52,64 +59,10 @@ func _load_tutorial_steps() -> void:
 	if _tutorial_steps.size() != STEP_COUNT:
 		push_error("Tutorial data must contain %d steps: %s" % [STEP_COUNT, TUTORIAL_DATA_PATH])
 
-func _build_card() -> void:
-	_card = PanelContainer.new()
-	_card.name = "TutorialCard"
-	var card_style := StyleBoxFlat.new()
-	card_style.bg_color = Color.WHITE
-	card_style.set_corner_radius_all(12)
-	card_style.shadow_color = Color(0, 0, 0, 0.55)
-	card_style.shadow_size = 12
-	_card.add_theme_stylebox_override("panel", card_style)
-	add_child(_card)
-	var margin := MarginContainer.new()
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_%s" % side, 28)
-	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_%s" % side, 22)
-	_card.add_child(margin)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 8)
-	margin.add_child(stack)
-	_heading = Label.new()
-	_heading.add_theme_font_override("font", FONT)
-	_heading.add_theme_font_size_override("font_size", 26)
-	_heading.add_theme_color_override("font_color", Color.BLACK)
-	stack.add_child(_heading)
-	_body = RichTextLabel.new()
-	_body.bbcode_enabled = true
-	_body.scroll_active = false
-	_body.fit_content = true
-	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_body.add_theme_font_override("normal_font", FONT)
-	_body.add_theme_font_size_override("normal_font_size", 22)
-	_body.add_theme_color_override("default_color", Color.BLACK)
-	stack.add_child(_body)
-	_next_button = TextureButton.new()
-	_next_button.custom_minimum_size = Vector2(220, 100)
-	_next_button.texture_normal = BUTTON_TEXTURE
-	_next_button.texture_hover = BUTTON_TEXTURE
-	_next_button.texture_pressed = BUTTON_TEXTURE
-	_next_button.ignore_texture_size = true
-	_next_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	_next_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_next_button.focus_mode = Control.FOCUS_NONE
-	add_child(_next_button)
-	_button_label = Label.new()
-	_button_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_button_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_button_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_button_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_button_label.add_theme_font_override("font", FONT)
-	_button_label.add_theme_font_size_override("font_size", 25)
-	_button_label.add_theme_color_override("font_color", Color(0.62, 0.02, 0.08))
-	_next_button.add_child(_button_label)
-	_next_button.pressed.connect(_advance)
-
 func _layout() -> void:
 	if _card == null:
 		return
-	var preferred_width := [530.0, 655.0, 610.0, 715.0][_step] as float
+	var preferred_width := card_widths[_step]
 	var card_width := minf(preferred_width, size.x - 36.0)
 	_body.custom_minimum_size.x = card_width - 56.0
 	_card.custom_minimum_size = Vector2(card_width, 0.0)
@@ -118,10 +71,12 @@ func _layout() -> void:
 		_position_notes()
 	if _transitioning:
 		return
-	_card.position = _card_position_for_hole(_spotlight_rect(), _card.size.x, _card.size.y + _next_button.custom_minimum_size.y)
-	_next_button.position = Vector2(_card.position.x + _card.size.x - _next_button.custom_minimum_size.x - 8.0, _card.position.y + _card.size.y)
-	_next_button.size = _next_button.custom_minimum_size
+	_card.position = _card_position_for_hole(_spotlight_rect(), _card.size.x, _card.size.y + navigation_top_gap + _navigation.size.y)
+	_sync_navigation_position(0.0)
 	queue_redraw()
+
+func _sync_navigation_position(_progress: float) -> void:
+	_navigation.position = Vector2(_card.position.x + _card.size.x - _navigation.size.x - navigation_right_inset, _card.position.y + _card.size.y + navigation_top_gap)
 
 func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float) -> Vector2:
 	var aligned_x := hole.end.x - card_width if _step > 0 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
@@ -155,34 +110,45 @@ func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float
 func _advance() -> void:
 	if _transitioning:
 		return
+	_change_step(1)
+
+func _previous() -> void:
+	if _transitioning or _step == 0:
+		return
+	_change_step(-1)
+
+func _skip() -> void:
+	if _step_tween != null:
+		_step_tween.kill()
+	skipped.emit()
+
+func _change_step(direction: int) -> void:
 	var old_card_position := _card.position
-	var old_button_position := _next_button.position
 	var old_hole := _display_hole
-	_step += 1
+	_step += direction
 	if _step >= STEP_COUNT:
 		finished.emit()
 		return
 	_show_step()
-	_animate_step_change(old_card_position, old_button_position, old_hole)
+	_animate_step_change(old_card_position, old_hole)
 
-func _animate_step_change(card_from: Vector2, button_from: Vector2, hole_from: Rect2) -> void:
+func _animate_step_change(card_from: Vector2, hole_from: Rect2) -> void:
 	if _step_tween != null:
 		_step_tween.kill()
 	var card_to := _card.position
-	var button_to := _next_button.position
 	var hole_to := _spotlight_rect()
 	_card.position = card_from
-	_next_button.position = button_from
+	_sync_navigation_position(0.0)
 	_display_hole = hole_from
 	_card.modulate.a = 0.65
-	_next_button.modulate.a = 0.65
+	_navigation.modulate.a = 0.65
 	_transitioning = true
 	_step_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_step_tween.tween_property(_card, "position", card_to, STEP_MOVE_DURATION)
-	_step_tween.tween_property(_next_button, "position", button_to, STEP_MOVE_DURATION)
+	_step_tween.tween_method(_sync_navigation_position, 0.0, 1.0, STEP_MOVE_DURATION)
 	_step_tween.tween_property(self, "_display_hole", hole_to, STEP_MOVE_DURATION)
 	_step_tween.tween_property(_card, "modulate:a", 1.0, STEP_MOVE_DURATION)
-	_step_tween.tween_property(_next_button, "modulate:a", 1.0, STEP_MOVE_DURATION)
+	_step_tween.tween_property(_navigation, "modulate:a", 1.0, STEP_MOVE_DURATION)
 	_step_tween.chain().tween_callback(func() -> void:
 		_transitioning = false
 		_step_tween = null
@@ -191,6 +157,7 @@ func _animate_step_change(card_from: Vector2, button_from: Vector2, hole_from: R
 
 func _show_step() -> void:
 	_clear_samples()
+	_previous_button.visible = _step > 0
 	var psychological := _step == 2
 	_game._set_interaction_mode(0 if psychological else 1)
 	_game.psychological_dialogue_timer.stop()
@@ -207,7 +174,7 @@ func _show_step() -> void:
 		var step_data := _tutorial_steps[_step] as Dictionary
 		_heading.text = str(step_data.get("heading", ""))
 		_body.text = str(step_data.get("body", ""))
-		_button_label.text = str(step_data.get("button", ""))
+		_next_button.text = str(step_data.get("button", ""))
 	if _step == 1:
 		_make_samples()
 	_layout()
@@ -220,11 +187,10 @@ func _layout_after_choices() -> void:
 	if is_inside_tree() and _step == 2:
 		if _transitioning:
 			var card_from := _card.position
-			var button_from := _next_button.position
 			var hole_from := _display_hole
 			_transitioning = false
 			_layout()
-			_animate_step_change(card_from, button_from, hole_from)
+			_animate_step_change(card_from, hole_from)
 		else:
 			_layout()
 

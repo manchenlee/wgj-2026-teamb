@@ -20,10 +20,22 @@ func _run() -> void:
 	_assert_card_clearance(overlay)
 	assert(not game.run_active)
 	assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
+	assert(not overlay._previous_button.visible)
+	assert(overlay._previous_button.size == Vector2(160, 68))
+	assert(overlay._next_button.size == Vector2(160, 68))
+	assert(overlay._next_button.position.x - (overlay._previous_button.position.x + overlay._previous_button.size.x) == 12.0)
+	assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
+	assert(overlay._skip_button.get_node("SkipLabel").text == "Skip")
+	var initial_next_position: Vector2 = overlay._next_button.global_position
 	for step in range(1, 4):
 		overlay._advance()
+		if step == 3:
+			await create_timer(TutorialOverlay.STEP_MOVE_DURATION * 0.5).timeout
+			assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
+			assert(absf(overlay._navigation.position.x + overlay._navigation.size.x + overlay.navigation_right_inset - (overlay._card.position.x + overlay._card.size.x)) < 1.0)
 		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
 		assert(overlay._step == step)
+		assert(overlay._previous_button.visible)
 		assert(not overlay._transitioning)
 		_assert_card_clearance(overlay)
 		assert(absf(overlay._card.position.x + overlay._card.size.x - overlay._spotlight_rect().end.x) < 1.0)
@@ -52,8 +64,27 @@ func _run() -> void:
 			assert(bubble_rect.size.x > 0.0)
 		if step == 3:
 			assert(overlay._heading.text == "分數條")
-			assert(overlay._button_label.text == "回到故事")
+			assert(overlay._next_button.text == "回到故事")
 			assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
+	for step in [2, 1, 0]:
+		overlay._previous_button.pressed.emit()
+		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
+		assert(overlay._step == step)
+		assert(not overlay._transitioning)
+		_assert_card_clearance(overlay)
+		if step == 2:
+			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
+			assert(game.dialogue_panel.visible)
+			assert(game.choice_panel._choice_data.size() == 2)
+		elif step == 1:
+			assert(overlay._sample_notes.size() == 3)
+			assert(not game.dialogue_panel.visible)
+		else:
+			assert(not overlay._previous_button.visible)
+			assert(overlay._next_button.global_position.distance_to(initial_next_position) < 1.0)
+	for step in range(1, 4):
+		overlay._advance()
+		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
 	var completed := [false]
 	game.tutorial_finished.connect(func() -> void: completed[0] = true)
 	overlay._advance()
@@ -70,6 +101,10 @@ func _run() -> void:
 	assert(main.current_screen_id == "tutorial")
 	assert(main.current_screen.tutorial_mode)
 	assert(main.current_screen.get_node("TutorialOverlay") != null)
+	var opening_skip_rect: Rect2 = opening_before_tutorial.get_node("SkipButtonRoot").get_global_rect()
+	var tutorial_skip_rect: Rect2 = main.current_screen.get_node("TutorialOverlay/SkipButton").get_global_rect()
+	assert(opening_skip_rect.position.distance_to(tutorial_skip_rect.position) < 1.0)
+	assert(opening_skip_rect.size.distance_to(tutorial_skip_rect.size) < 1.0)
 	main._return_from_tutorial()
 	assert(not main.screen_transition_overlay.visible)
 	assert(main.current_screen_id == "opening")
@@ -83,10 +118,16 @@ func _run() -> void:
 	assert(not main.screen_transition_overlay.visible)
 	assert(main.current_screen_id == "opening")
 	assert(main.current_screen._current_step_id() == "r63")
+	main._show_tutorial()
+	var skip_overlay := main.current_screen.get_node("TutorialOverlay") as TutorialOverlay
+	skip_overlay._skip_button.get_node("Button").pressed.emit()
+	assert(main.current_screen_id == "opening")
+	assert(main.current_screen._current_step_id() == "r63")
 	print("Tutorial flow headless tests passed.")
 	main.queue_free()
 	quit(0)
 
 func _assert_card_clearance(overlay: TutorialOverlay) -> void:
-	var card_rect := Rect2(overlay._card.position, Vector2(overlay._card.size.x, overlay._card.size.y + overlay._next_button.size.y))
+	var card_rect := Rect2(overlay._card.position, Vector2(overlay._card.size.x, overlay._card.size.y + overlay.navigation_top_gap + overlay._next_button.size.y))
+	assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
 	assert(not card_rect.intersects(overlay._spotlight_rect().grow(TutorialOverlay.CARD_HOLE_MARGIN - 1.0)))

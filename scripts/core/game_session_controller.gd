@@ -24,8 +24,9 @@ signal physiological_visual_band_changed(previous_band: int, current_band: int, 
 signal score_warning_changed(physical_low: bool, emotional_low: bool)
 signal score_imbalance_changed(active: bool, lower_mode: int)
 signal tutorial_finished()
+signal tutorial_skipped()
 
-const TutorialOverlayClass := preload("res://scripts/ui/tutorial_overlay.gd")
+const TUTORIAL_OVERLAY_SCENE := preload("res://scenes/components/TutorialOverlay.tscn")
 
 const PHYSIOLOGICAL_VISUAL_BAND_COUNT: int = 4
 const PHYSIOLOGICAL_VISUAL_BAND_MIN: int = 0
@@ -1044,11 +1045,10 @@ func _sync_interaction_mode_state(preserve_note_audio: bool = false) -> void:
 func _start_tutorial() -> void:
 	run_active = false
 	_stop_runtime_timers()
-	var overlay := TutorialOverlayClass.new()
-	overlay.name = "TutorialOverlay"
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var overlay := TUTORIAL_OVERLAY_SCENE.instantiate() as TutorialOverlay
 	add_child(overlay)
 	overlay.finished.connect(func() -> void: tutorial_finished.emit())
+	overlay.skipped.connect(func() -> void: tutorial_skipped.emit())
 
 # ---------------------------------------------------------------------------
 # Run lifecycle
