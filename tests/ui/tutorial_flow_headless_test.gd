@@ -27,7 +27,8 @@ func _run() -> void:
 		await process_frame
 		assert(overlay._step == step)
 		_assert_card_clearance(overlay)
-		if step == 2:
+		if step == 1:
+			assert(overlay._heading.text == "調音")
 			assert(overlay._sample_notes.size() == 3)
 			assert((overlay._sample_notes[1] as SlideNote).checkpoints.size() == 3)
 			for note in overlay._sample_notes:
@@ -37,12 +38,18 @@ func _run() -> void:
 			assert(click.target_radius == (overlay._sample_notes[1] as SlideNote).checkpoint_radius)
 			var visual_rect: Rect2 = overlay._note_visual_rect(click)
 			assert(visual_rect.size == Vector2(104, 104))
-	assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
-	assert(game.dialogue_panel.visible)
-	assert(game.dialogue_panel.current_speech_bubble.visible)
-	assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。【他喘著氣，略帶埋怨地看著你。】")
-	var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)
-	assert(bubble_rect.size.x > 0.0)
+		if step == 2:
+			assert(overlay._heading.text == "對話")
+			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
+			assert(game.dialogue_panel.visible)
+			assert(game.dialogue_panel.current_speech_bubble.visible)
+			assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。【他喘著氣，略帶埋怨地看著你。】")
+			var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)
+			assert(bubble_rect.size.x > 0.0)
+		if step == 3:
+			assert(overlay._heading.text == "分數條")
+			assert(overlay._button_label.text == "回到故事")
+			assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
 	var completed := [false]
 	game.tutorial_finished.connect(func() -> void: completed[0] = true)
 	overlay._advance()

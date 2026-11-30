@@ -101,7 +101,7 @@ func _build_card() -> void:
 func _layout() -> void:
 	if _card == null:
 		return
-	var preferred_width := [530.0, 715.0, 655.0, 610.0][_step] as float
+	var preferred_width := [530.0, 655.0, 610.0, 715.0][_step] as float
 	var card_width := minf(preferred_width, size.x - 36.0)
 	_body.custom_minimum_size.x = card_width - 56.0
 	_card.custom_minimum_size = Vector2(card_width, 0.0)
@@ -114,13 +114,13 @@ func _layout() -> void:
 	queue_redraw()
 
 func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float) -> Vector2:
-	var aligned_x := hole.position.x if _step == 3 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
+	var aligned_x := hole.position.x if _step == 2 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
 	var centered_y := hole.get_center().y - total_height * 0.5
 	var sides: Array[String] = ["right", "above", "below", "left"]
 	match _step:
-		1:
+		3:
 			sides = ["below", "left", "right", "above"]
-		2, 3:
+		1, 2:
 			sides = ["above", "left", "right", "below"]
 	for side in sides:
 		match side:
@@ -151,7 +151,7 @@ func _advance() -> void:
 
 func _show_step() -> void:
 	_clear_samples()
-	var psychological := _step == 3
+	var psychological := _step == 2
 	_game._set_interaction_mode(0 if psychological else 1)
 	_game.psychological_dialogue_timer.stop()
 	_game.choice_timeout_timer.stop()
@@ -168,7 +168,7 @@ func _show_step() -> void:
 		_heading.text = str(step_data.get("heading", ""))
 		_body.text = str(step_data.get("body", ""))
 		_button_label.text = str(step_data.get("button", ""))
-	if _step == 2:
+	if _step == 1:
 		_make_samples()
 	_layout()
 	if not get_tree().process_frame.is_connected(_layout):
@@ -177,7 +177,7 @@ func _show_step() -> void:
 func _layout_after_choices() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if is_inside_tree() and _step == 3:
+	if is_inside_tree() and _step == 2:
 		_layout()
 
 func _show_feedback_sample() -> void:
@@ -257,18 +257,18 @@ func _spotlight_rect() -> Rect2:
 		0:
 			hole = _local_rect(_game.interaction_mode_toggle).grow(10.0)
 		1:
-			hole = _local_rect(_game.status_hud).grow(8.0)
-		2:
 			for note in _sample_notes:
 				var note_rect := _note_visual_rect(note)
 				hole = note_rect if hole.size == Vector2.ZERO else hole.merge(note_rect)
 			hole = hole.grow(12.0)
-		3:
+		2:
 			hole = _local_rect(_game.dialogue_panel.current_speech_bubble)
 			for button in [_game.choice_panel.choice_button_1, _game.choice_panel.choice_button_2]:
 				if button != null and button.visible:
 					hole = hole.merge(_local_rect(button))
 			hole = hole.grow(12.0)
+		3:
+			hole = _local_rect(_game.status_hud).grow(8.0)
 	hole = hole.intersection(Rect2(Vector2.ZERO, size))
 	return hole
 
