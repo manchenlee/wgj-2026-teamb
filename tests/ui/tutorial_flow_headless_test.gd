@@ -13,6 +13,9 @@ func _run() -> void:
 	await process_frame
 	var overlay := game.get_node_or_null("TutorialOverlay") as TutorialOverlay
 	assert(overlay != null)
+	assert(game.tutorial_character.visible)
+	assert(not game.background_anchor.visible)
+	assert(game.tutorial_character.texture.resource_path == "res://assets/art/character/opening/neutral.tres")
 	assert(overlay._tutorial_steps.size() == TutorialOverlay.STEP_COUNT)
 	assert(overlay._heading.text == "生心理切換")
 	var toggle_rect: Rect2 = overlay._local_rect(game.interaction_mode_toggle)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqjifxskxou0v" path="res://scripts/core/game_session_controller.gd" id="1_game"]
 [ext_resource type="PackedScene" path="res://scenes/components/CharacterArea.tscn" id="2_character"]
 [ext_resource type="Texture2D" path="res://assets/art/character/sitting/default.png" id="2_pbayp"]
+[ext_resource type="Texture2D" path="res://assets/art/character/opening/neutral.tres" id="2_tutorial_neutral"]
 [ext_resource type="PackedScene" path="res://scenes/components/StatusHUD.tscn" id="4_hud"]
 [ext_resource type="Script" uid="uid://d3bshm1tk5r8n" path="res://scripts/ui/TwoFrameOverlayAnimator.gd" id="6_overlay"]
 [ext_resource type="Script" uid="uid://7lsklnfonwr6" path="res://scripts/ui/LocalizedMeshBreathing.gd" id="7_breathing"]
@@ -42,6 +43,18 @@ grow_vertical = 2
 texture = ExtResource("11_game_bg")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="TutorialCharacter" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_tutorial_neutral")
+expand_mode = 1
 
 [node name="CharacterAlignmentRoot" type="Control" parent="." unique_id=707856629]
 layout_mode = 1

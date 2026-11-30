@@ -61,6 +61,7 @@ var tutorial_mode: bool = false
 @export var shared_character_alignment_offset: Vector2 = Vector2.ZERO
 
 @onready var character_alignment_root: Control = $CharacterAlignmentRoot
+@onready var tutorial_character: TextureRect = $TutorialCharacter
 @onready var background_anchor: Control = $CharacterAlignmentRoot/BackgroundAnchor
 @onready var interaction_mask_anchor: Control = $CharacterAlignmentRoot/InteractionMaskAnchor
 @onready var background_placeholder: TextureRect = $CharacterAlignmentRoot/BackgroundAnchor/BackgroundPlaceholder
@@ -1045,6 +1046,8 @@ func _sync_interaction_mode_state(preserve_note_audio: bool = false) -> void:
 func _start_tutorial() -> void:
 	run_active = false
 	_stop_runtime_timers()
+	background_anchor.hide()
+	tutorial_character.show()
 	var overlay := TUTORIAL_OVERLAY_SCENE.instantiate() as TutorialOverlay
 	add_child(overlay)
 	overlay.finished.connect(func() -> void: tutorial_finished.emit())
