@@ -67,4 +67,5 @@ theme_override_font_sizes/font_size = 30
 text = "Dialogue"
 horizontal_alignment = 0
 vertical_alignment = 0
+language = "zh_TW"
 autowrap_mode = 3

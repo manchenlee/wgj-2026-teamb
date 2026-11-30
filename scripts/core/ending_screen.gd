@@ -3,6 +3,7 @@ extends Control
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
 const ENDING_TEXTS_PATH := "res://assets/dialogue/endings.json"
 const VISUAL_NOVEL_SCENE := preload("res://scenes/screens/OpeningScreen.tscn")
+const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 const ENDING_IMAGE_FADE_DURATION := 0.4
 const ROMAN_NUMERALS_BY_TYPE := {
 	Config.PEAK_DEPLETION_FAILURE_ENDING: "I",
@@ -14,19 +15,19 @@ const ROMAN_NUMERALS_BY_TYPE := {
 const DEFAULT_ENDING_TEXTS := {
 	Config.SUCCESS_ENDING: {
 		"title": "整體興奮值滿",
-		"body": "隨著一聲悠揚的嗚鳴，你的觸手撥動琴弦，在四弦上掃出漂亮的弧度。"
+		"body": "隨著一聲悠揚的嗚鳴，\n你的觸手撥動琴弦，\n在四弦上掃出漂亮的弧度。"
 	},
 	Config.PEAK_DEPLETION_FAILURE_ENDING: {
 		"title": "整體興奮度歸零",
-		"body": "糟糕的手法、不稱職的愛撫與言語，讓你與小提琴的氣氛降到了冰點。"
+		"body": "糟糕的手法、不稱職的愛撫與言語，\n讓你與小提琴的氣氛降到了冰點。"
 	},
 	Config.PHYSICAL_IMBALANCE_FAILURE_ENDING: {
 		"title": "生理滿但心理未到 threshold",
-		"body": "激烈的愛撫一路失控，最後只剩下失衡後的空虛弦鳴。"
+		"body": "激烈的愛撫一路失控，\n最後只剩下失衡後的空虛弦鳴。"
 	},
 	Config.EMOTIONAL_IMBALANCE_FAILURE_ENDING: {
 		"title": "心理滿但生理未到 threshold",
-		"body": "你們在尷尬與遺憾裡暫時停下，等待下一次更好的調音。"
+		"body": "你們在尷尬與遺憾裡暫時停下，\n等待下一次更好的調音。"
 	}
 }
 
@@ -60,6 +61,7 @@ func is_ending_novel_active() -> bool:
 
 func _ready() -> void:
 	ending_texts_by_type = _load_ending_texts()
+	TextLayout.configure_label(body_label)
 
 	if restart_button == null:
 		push_error("EndingScreen: RestartButton node not found.")

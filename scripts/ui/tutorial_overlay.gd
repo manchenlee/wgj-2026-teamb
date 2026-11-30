@@ -16,6 +16,7 @@ const STEP_MOVE_DURATION := 0.24
 const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
 const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
 const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
+const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 
 @export var card_widths := PackedFloat32Array([530.0, 655.0, 610.0, 715.0])
 @export var navigation_right_inset := 8.0
@@ -47,6 +48,7 @@ func _ready() -> void:
 	_previous_button.pressed.connect(_previous)
 	_next_button.pressed.connect(_advance)
 	_skip_button.get_node("Button").pressed.connect(_skip)
+	TextLayout.configure_rich_text(_body)
 	_load_tutorial_steps()
 	resized.connect(_layout)
 	_show_step()

@@ -5,6 +5,7 @@ extends Control
 signal advance_requested()
 
 const STREAM_CHARACTERS_PER_SECOND := 40.0
+const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 
 @export var max_width: float = 420.0:
 	set(value):
@@ -28,6 +29,7 @@ var _stream_progress: float = 0.0
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	set_process(false)
+	TextLayout.configure_label(text_label)
 	_refresh_layout()
 
 func _process(delta: float) -> void:

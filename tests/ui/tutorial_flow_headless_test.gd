@@ -60,7 +60,7 @@ func _run() -> void:
 			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
 			assert(game.dialogue_panel.visible)
 			assert(game.dialogue_panel.current_speech_bubble.visible)
-			assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。【他喘著氣，略帶埋怨地看著你。】")
+			assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。\n【他喘著氣，略帶埋怨地看著你。】")
 			assert(game.choice_panel._choice_data.size() == 2)
 			assert(game.psychological_dialogue_controller.get_current_line().is_empty())
 			var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)

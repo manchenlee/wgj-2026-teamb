@@ -51,7 +51,7 @@
         },
         {
           "speaker": "主角",
-          "text": "（哇，完全不理人。但仔細想想，是我的技術太差勁了，又不懂哄人開心……）",
+          "text": "（哇，完全不理人。\n但仔細想想，是我的技術太差勁了，又不懂哄人開心……）",
           "source_row": 6,
           "character": {
             "base": "res://assets/art/character/sitting/look_away.png",
@@ -126,7 +126,7 @@
         },
         {
           "speaker": "小提琴",
-          "text": "咳、咳嗯……不過你技術還是很糟、很爛，這是事實，今天你也搞砸了，這也是事實。只是……",
+          "text": "咳、咳嗯……不過你技術還是很糟、很爛，這是事實，\n今天你也搞砸了，這也是事實。只是……",
           "source_row": 11,
           "character": {
             "base": "res://assets/art/character/sitting/neutral_talking.png",
@@ -155,7 +155,7 @@
           }
         },
         {
-          "text": "沒有顧慮對象的情緒與不稱職的愛撫，你無疑搞砸了今夜的美好時光，但幸好，你並沒有在他真的很不舒服時選擇強迫對方……",
+          "text": "沒有顧慮對象的情緒與不稱職的愛撫，\n你無疑搞砸了今夜的美好時光，但幸好，\n你並沒有在他真的很不舒服時選擇強迫對方……",
           "source_row": 13,
           "character": {
             "base": "res://assets/art/character/sitting/look_away.png",
@@ -169,7 +169,7 @@
           }
         },
         {
-          "text": "多虧如此，這把小提琴雖然不滿，卻沒有憤怒，性愛中的失敗不過尋常，但你很清楚，只要彼此願意，你們隨時都可以進行新的「調音」——",
+          "text": "多虧如此，這把小提琴雖然不滿，卻沒有憤怒，\n性愛中的失敗不過尋常，但你很清楚，\n只要彼此願意，你們隨時都可以進行新的「調音」——",
           "source_row": 14,
           "character": {
             "base": "res://assets/art/character/sitting/look_away.png",
@@ -309,7 +309,7 @@
           }
         },
         {
-          "text": "剛剛的聲音，比其合奏，更像是哀號……這真的是舒服的嗎？還是說，其實他不想要這樣的感覺？",
+          "text": "剛剛的聲音，比其合奏，更像是哀號……\n這真的是舒服的嗎？還是說，其實他不想要這樣的感覺？",
           "source_row": 27,
           "character": {
             "base": "res://assets/art/character/sitting/negative.png",
@@ -353,7 +353,7 @@
           }
         },
         {
-          "text": "小提琴的聲音愈發高亢、走調、哀鳴，都被你視若無物，等回過神來時，他已經如同崩斷的琴弦，整個人軟趴趴的癱倒在床上，彷彿昏了過去。",
+          "text": "小提琴的聲音愈發高亢、走調、哀鳴，都被你視若無物，\n等回過神來時，他已經如同崩斷的琴弦，\n整個人軟趴趴的癱倒在床上，彷彿昏了過去。",
           "source_row": 30,
           "character": {
             "base": "res://assets/art/character/sitting/negative.png",
@@ -367,7 +367,7 @@
           }
         },
         {
-          "text": "你被迫停了下來，心中慾火難消，然而眼前的小提琴已經承受不了任何「憐愛」，猶如死物一樣躺在白色床單上，奄奄一息。",
+          "text": "你被迫停了下來，心中慾火難消，\n然而眼前的小提琴已經承受不了任何「憐愛」，\n猶如死物一樣躺在白色床單上，奄奄一息。",
           "source_row": 31,
           "character": {
             "base": "res://assets/art/character/sitting/negative.png",
@@ -432,7 +432,7 @@
         },
         {
           "speaker": "小提琴",
-          "text": "……是沒有，話說你幹嘛這樣畏畏縮縮的，我又不是玻璃人偶，一碰就破。",
+          "text": "……是沒有，話說你幹嘛這樣畏畏縮縮的，\n我又不是玻璃人偶，一碰就破。",
           "source_row": 38,
           "character": {
             "base": "res://assets/art/character/sitting/neutral_talking.png",
@@ -566,7 +566,7 @@
         },
         {
           "speaker": "主角",
-          "text": "吼！氣氛都沒了啦……算了算了，走，去吃宵夜！",
+          "text": "吼！氣氛都沒了啦……\n算了算了，走，去吃宵夜！",
           "source_row": 47,
           "character": {
             "base": "res://assets/art/character/sitting/psychological_positive.png",
@@ -580,7 +580,7 @@
           }
         },
         {
-          "text": "不知是運氣不好，或者純粹是因技術不足，你雖盡自己所能，卻終究沒能讓小提琴完全沉浸其中。",
+          "text": "不知是運氣不好，或者純粹是因技術不足，\n你雖盡自己所能，卻終究沒能讓小提琴完全沉浸其中。",
           "source_row": 48,
           "character": {
             "base": "res://assets/art/character/sitting/psychological_positive.png",
@@ -608,7 +608,7 @@
           }
         },
         {
-          "text": "你們一邊吃著消夜，一邊有一搭沒一搭地聊起了天，彼此間沒有半點床地情事失敗的窘迫。",
+          "text": "你們一邊吃著消夜，一邊有一搭沒一搭地聊起了天，\n彼此間沒有半點床地情事失敗的窘迫。",
           "source_row": 50,
           "character": {
             "base": "res://assets/art/character/sitting/psychological_positive.png",
@@ -673,7 +673,7 @@
         },
         {
           "speaker": "主角",
-          "text": "（能夠感受到他那全身心的重量都靠在自己身上，水乳交融，彷彿我與他本該就是一體。）",
+          "text": "（能夠感受到他那全身心的重量都靠在自己身上，\n水乳交融，彷彿我與他本該就是一體。）",
           "source_row": 58,
           "character": {
             "base": "res://assets/art/character/sitting/default.png",
@@ -761,7 +761,7 @@
           }
         },
         {
-          "text": "他抽噎了幾聲，隨後像是想起你還在場，立刻拉了旁邊的枕頭遮住自己的臉。即便如此，也能聽到枕頭下依稀的聲響……",
+          "text": "他抽噎了幾聲，隨後像是想起你還在場，\n立刻拉了旁邊的枕頭遮住自己的臉。\n即便如此，也能聽到枕頭下依稀的聲響……",
           "source_row": 64,
           "character": {
             "base": "res://assets/art/character/sitting/smile.png",
@@ -775,7 +775,7 @@
           }
         },
         {
-          "text": "你微微一笑，似乎忘記了這只是一場為了演奏會而促成的調音，輕挑慢捻，專注尋找著小提琴那隱蔽的，未能被開發的音色。",
+          "text": "你微微一笑，似乎忘記了這只是一場為了演奏會而促成的調音，\n輕挑慢捻，專注尋找著小提琴那隱蔽的，未能被開發的音色。",
           "source_row": 65,
           "character": {
             "base": "res://assets/art/character/sitting/smile.png",
@@ -834,7 +834,7 @@
           }
         },
         {
-          "text": "他完全褪去了之前的戒備，全身放鬆，毫無保留的將自己交給了你，而在這場緩慢的演奏中，你只想享受與他那難分難捨的纏綿——",
+          "text": "他完全褪去了之前的戒備，全身放鬆，\n毫無保留的將自己交給了你，\n而在這場緩慢的演奏中，你只想享受與他那難分難捨的纏綿——",
           "source_row": 69,
           "character": {
             "base": "res://assets/art/character/sitting/default.png",
@@ -899,7 +899,7 @@
           }
         },
         {
-          "text": "隨著你撫弄的速度加快、力道加深，他的悲鳴終於從求饒變成嗚咽，從抗拒變成無奈——",
+          "text": "隨著你撫弄的速度加快、力道加深，\n他的悲鳴終於從求饒變成嗚咽，從抗拒變成無奈——",
           "source_row": 77,
           "character": {
             "base": "res://assets/art/character/sitting/negative.png",
@@ -958,7 +958,7 @@
           }
         },
         {
-          "text": "小提琴不再發出刺耳難耐的嘶鳴，轉而變成悅耳的、毫無牴觸的低語。",
+          "text": "小提琴不再發出刺耳難耐的嘶鳴，\n轉而變成悅耳的、毫無牴觸的低語。",
           "source_row": 81,
           "character": {
             "base": "res://assets/art/character/sitting/negative.png",
