@@ -17,6 +17,10 @@ config/icon="res://assets/art/ui/icon.png"
 config/macos_native_icon="res://assets/art/ui/icon.icns"
 config/windows_native_icon="res://assets/art/ui/icon.ico"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/soundfont_export/plugin.cfg")
+
 [display]
 
 window/size/viewport_width=1440
