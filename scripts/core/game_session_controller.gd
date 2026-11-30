@@ -1011,7 +1011,7 @@ func _set_interaction_mode(next_mode: InteractionMode, force_sync: bool = false,
 	var entering_psychological_mode := interaction_mode != next_mode \
 			and next_mode == InteractionMode.PSYCHOLOGICAL
 	interaction_mode = next_mode
-	if entering_psychological_mode and pending_ending_type.is_empty():
+	if entering_psychological_mode and pending_ending_type.is_empty() and not tutorial_mode:
 		_start_new_psychological_dialogue()
 	_sync_interaction_mode_state(preserve_note_audio)
 	interaction_mode_changed.emit(interaction_mode)
@@ -1038,7 +1038,7 @@ func _sync_interaction_mode_state(preserve_note_audio: bool = false) -> void:
 			spot_manager.suspend(not preserve_note_audio)
 		else:
 			spot_manager.resume()
-	if psychological_active and pending_ending_type.is_empty():
+	if psychological_active and pending_ending_type.is_empty() and not tutorial_mode:
 		_restore_or_initialize_active_dialogue()
 
 func _start_tutorial() -> void:

@@ -22,11 +22,11 @@ func _run() -> void:
 	assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
 	for step in range(1, 4):
 		overlay._advance()
-		await process_frame
-		await process_frame
-		await process_frame
+		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
 		assert(overlay._step == step)
+		assert(not overlay._transitioning)
 		_assert_card_clearance(overlay)
+		assert(absf(overlay._card.position.x + overlay._card.size.x - overlay._spotlight_rect().end.x) < 1.0)
 		if step == 1:
 			assert(overlay._heading.text == "調音")
 			assert(overlay._sample_notes.size() == 3)
@@ -34,6 +34,8 @@ func _run() -> void:
 			for note in overlay._sample_notes:
 				assert(note.scale == Vector2.ONE)
 				assert(note.lifetime_timer.is_stopped())
+				assert(note.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+				assert(not note.is_processing_input())
 			var click := overlay._sample_notes[0] as ClickNote
 			assert(click.target_radius == (overlay._sample_notes[1] as SlideNote).checkpoint_radius)
 			var visual_rect: Rect2 = overlay._note_visual_rect(click)
@@ -44,6 +46,8 @@ func _run() -> void:
 			assert(game.dialogue_panel.visible)
 			assert(game.dialogue_panel.current_speech_bubble.visible)
 			assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。【他喘著氣，略帶埋怨地看著你。】")
+			assert(game.choice_panel._choice_data.size() == 2)
+			assert(game.psychological_dialogue_controller.get_current_line().is_empty())
 			var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)
 			assert(bubble_rect.size.x > 0.0)
 		if step == 3:

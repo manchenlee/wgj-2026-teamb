@@ -38,6 +38,9 @@ func setup(config: Dictionary) -> void:
 	spot_lifetime = float(config.get("spot_lifetime", 7.0))
 	approach_start_scale = float(config.get("approach_start_scale", 2.0))
 
+func set_input_enabled(enabled: bool) -> void:
+	_set_note_input_enabled(enabled)
+
 
 func set_suspended(suspended: bool) -> void:
 	if _suspended == suspended:

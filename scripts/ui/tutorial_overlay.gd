@@ -13,6 +13,7 @@ const STEP_COUNT := 4
 const MASK_COLOR := Color(0.04, 0.025, 0.04, 0.74)
 const CARD_HOLE_MARGIN := 28.0
 const SCREEN_MARGIN := 18.0
+const STEP_MOVE_DURATION := 0.24
 const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
 const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
 const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
@@ -26,6 +27,12 @@ var _next_button: TextureButton
 var _button_label: Label
 var _sample_notes: Array[InteractionNote] = []
 var _tutorial_steps: Array = []
+var _display_hole := Rect2():
+	set(value):
+		_display_hole = value
+		queue_redraw()
+var _step_tween: Tween
+var _transitioning := false
 
 func _ready() -> void:
 	_game = get_parent()
@@ -36,6 +43,7 @@ func _ready() -> void:
 	_load_tutorial_steps()
 	resized.connect(_layout)
 	_show_step()
+	_display_hole = _spotlight_rect()
 
 func _load_tutorial_steps() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TUTORIAL_DATA_PATH))
@@ -108,13 +116,15 @@ func _layout() -> void:
 	_card.reset_size()
 	if not _sample_notes.is_empty():
 		_position_notes()
+	if _transitioning:
+		return
 	_card.position = _card_position_for_hole(_spotlight_rect(), _card.size.x, _card.size.y + _next_button.custom_minimum_size.y)
 	_next_button.position = Vector2(_card.position.x + _card.size.x - _next_button.custom_minimum_size.x - 8.0, _card.position.y + _card.size.y)
 	_next_button.size = _next_button.custom_minimum_size
 	queue_redraw()
 
 func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float) -> Vector2:
-	var aligned_x := hole.position.x if _step == 2 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
+	var aligned_x := hole.end.x - card_width if _step > 0 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
 	var centered_y := hole.get_center().y - total_height * 0.5
 	var sides: Array[String] = ["right", "above", "below", "left"]
 	match _step:
@@ -143,11 +153,41 @@ func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float
 	return Vector2(SCREEN_MARGIN, SCREEN_MARGIN)
 
 func _advance() -> void:
+	if _transitioning:
+		return
+	var old_card_position := _card.position
+	var old_button_position := _next_button.position
+	var old_hole := _display_hole
 	_step += 1
 	if _step >= STEP_COUNT:
 		finished.emit()
 		return
 	_show_step()
+	_animate_step_change(old_card_position, old_button_position, old_hole)
+
+func _animate_step_change(card_from: Vector2, button_from: Vector2, hole_from: Rect2) -> void:
+	if _step_tween != null:
+		_step_tween.kill()
+	var card_to := _card.position
+	var button_to := _next_button.position
+	var hole_to := _spotlight_rect()
+	_card.position = card_from
+	_next_button.position = button_from
+	_display_hole = hole_from
+	_card.modulate.a = 0.65
+	_next_button.modulate.a = 0.65
+	_transitioning = true
+	_step_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_step_tween.tween_property(_card, "position", card_to, STEP_MOVE_DURATION)
+	_step_tween.tween_property(_next_button, "position", button_to, STEP_MOVE_DURATION)
+	_step_tween.tween_property(self, "_display_hole", hole_to, STEP_MOVE_DURATION)
+	_step_tween.tween_property(_card, "modulate:a", 1.0, STEP_MOVE_DURATION)
+	_step_tween.tween_property(_next_button, "modulate:a", 1.0, STEP_MOVE_DURATION)
+	_step_tween.chain().tween_callback(func() -> void:
+		_transitioning = false
+		_step_tween = null
+		_layout()
+	)
 
 func _show_step() -> void:
 	_clear_samples()
@@ -178,7 +218,15 @@ func _layout_after_choices() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if is_inside_tree() and _step == 2:
-		_layout()
+		if _transitioning:
+			var card_from := _card.position
+			var button_from := _next_button.position
+			var hole_from := _display_hole
+			_transitioning = false
+			_layout()
+			_animate_step_change(card_from, button_from, hole_from)
+		else:
+			_layout()
 
 func _show_feedback_sample() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FEEDBACK_DATA_PATH))
@@ -221,7 +269,7 @@ func _make_samples() -> void:
 			note.setup({"spot_lifetime": 120.0, "target_center": Vector2(164, 164), "target_radius": Config.RUB_TARGET_RADIUS})
 		add_child(note)
 		note.lifetime_timer.stop()
-		note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		note.set_input_enabled(false)
 		_sample_notes.append(note)
 	_position_notes()
 
@@ -245,7 +293,7 @@ func _clear_samples() -> void:
 	_sample_notes.clear()
 
 func _draw() -> void:
-	var hole := _spotlight_rect()
+	var hole := _display_hole
 	draw_rect(Rect2(0, 0, size.x, hole.position.y), MASK_COLOR)
 	draw_rect(Rect2(0, hole.position.y, hole.position.x, hole.size.y), MASK_COLOR)
 	draw_rect(Rect2(hole.end.x, hole.position.y, size.x - hole.end.x, hole.size.y), MASK_COLOR)
