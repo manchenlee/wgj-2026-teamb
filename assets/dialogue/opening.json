@@ -573,7 +573,7 @@
     {
       "id": "r61",
       "speaker": "主角",
-      "text": "（又不理我了……好吧，\n既然安全詞設定好了的話，接下來要直接開始嗎？）",
+      "text": "（又不理我了……\n好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",
       "source_row": 61,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
