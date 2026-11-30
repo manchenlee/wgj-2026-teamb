@@ -15,40 +15,69 @@ func _run() -> void:
 	assert(overlay != null)
 	var toggle_rect: Rect2 = overlay._local_rect(game.interaction_mode_toggle)
 	assert(toggle_rect.size.x > 0.0)
+	_assert_card_clearance(overlay)
 	assert(not game.run_active)
 	assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
 	for step in range(1, 4):
 		overlay._advance()
 		await process_frame
+		await process_frame
+		await process_frame
 		assert(overlay._step == step)
+		_assert_card_clearance(overlay)
 		if step == 2:
 			assert(overlay._sample_notes.size() == 3)
+			assert((overlay._sample_notes[1] as SlideNote).checkpoints.size() == 3)
 			for note in overlay._sample_notes:
 				assert(note.scale == Vector2.ONE)
 				assert(note.lifetime_timer.is_stopped())
+			var click := overlay._sample_notes[0] as ClickNote
+			assert(click.target_radius == (overlay._sample_notes[1] as SlideNote).checkpoint_radius)
+			var visual_rect: Rect2 = overlay._note_visual_rect(click)
+			assert(visual_rect.size == Vector2(104, 104))
 	assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
 	assert(game.dialogue_panel.visible)
 	assert(game.dialogue_panel.current_speech_bubble.visible)
+	assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。【他喘著氣，略帶埋怨地看著你。】")
 	var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)
 	assert(bubble_rect.size.x > 0.0)
 	var completed := [false]
 	game.tutorial_finished.connect(func() -> void: completed[0] = true)
 	overlay._advance()
 	assert(completed[0])
-	game.queue_free()
-	await process_frame
 	var main := MAIN_SCENE.instantiate()
 	root.add_child(main)
+	game.queue_free()
 	await process_frame
 	main._show_opening()
+	var opening_before_tutorial: Control = main.current_screen
 	main._show_tutorial()
-	await create_timer(0.75).timeout
+	assert(main.screen_transition_overlay.visible)
+	await create_timer(0.4).timeout
+	assert(opening_before_tutorial.modulate.a < 0.8)
+	await create_timer(1.3).timeout
 	assert(main.current_screen_id == "tutorial")
 	assert(main.current_screen.tutorial_mode)
 	main._return_from_tutorial()
-	await create_timer(0.75).timeout
+	await create_timer(1.7).timeout
 	assert(main.current_screen_id == "opening")
-	assert(main.current_screen._current_step_id() == "r37")
-	assert(main.current_screen._choice_buttons.get_child_count() == 2)
+	assert(main.current_screen._current_step_id() == "r45")
+	main.current_screen.dialogue_bubble.finish_dialogue_stream()
+	main.safe_word_completed = true
+	main._show_tutorial()
+	await create_timer(1.7).timeout
+	var game_before_story: Control = main.current_screen
+	main._return_from_tutorial()
+	assert(main.screen_transition_overlay.visible)
+	await create_timer(0.4).timeout
+	assert(game_before_story.modulate.a < 0.8)
+	await create_timer(1.3).timeout
+	assert(main.current_screen_id == "opening")
+	assert(main.current_screen._current_step_id() == "r63")
+	print("Tutorial flow headless tests passed.")
 	main.queue_free()
 	quit(0)
+
+func _assert_card_clearance(overlay: TutorialOverlay) -> void:
+	var card_rect := Rect2(overlay._card.position, Vector2(overlay._card.size.x, overlay._card.size.y + overlay._next_button.size.y))
+	assert(not card_rect.intersects(overlay._spotlight_rect().grow(TutorialOverlay.CARD_HOLE_MARGIN - 1.0)))

@@ -11,6 +11,10 @@ const SLIDE_SCENE := preload("res://scenes/components/SlideNote.tscn")
 const RUB_SCENE := preload("res://scenes/components/RubNote.tscn")
 const STEP_COUNT := 4
 const MASK_COLOR := Color(0.04, 0.025, 0.04, 0.74)
+const CARD_HOLE_MARGIN := 28.0
+const SCREEN_MARGIN := 18.0
+const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
+const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
 
 var _step := 0
 var _game: Control
@@ -92,14 +96,41 @@ func _layout() -> void:
 	_body.custom_minimum_size.x = card_width - 56.0
 	_card.custom_minimum_size = Vector2(card_width, 0.0)
 	_card.reset_size()
-	var card_x := maxf(18.0, size.x * (0.16 if _step == 0 else 0.12))
-	var card_y := size.y * (0.16 if _step == 2 else 0.29)
-	_card.position = Vector2(minf(card_x, size.x - _card.size.x - 18.0), clampf(card_y, 110.0, size.y - _card.size.y - 120.0))
-	_next_button.position = Vector2(_card.position.x + (_card.size.x - _next_button.custom_minimum_size.x) * 0.5, _card.position.y + _card.size.y)
-	_next_button.size = _next_button.custom_minimum_size
 	if not _sample_notes.is_empty():
 		_position_notes()
+	_card.position = _card_position_for_hole(_spotlight_rect(), _card.size.x, _card.size.y + _next_button.custom_minimum_size.y)
+	_next_button.position = Vector2(_card.position.x + _card.size.x - _next_button.custom_minimum_size.x - 8.0, _card.position.y + _card.size.y)
+	_next_button.size = _next_button.custom_minimum_size
 	queue_redraw()
+
+func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float) -> Vector2:
+	var aligned_x := hole.position.x if _step == 3 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
+	var centered_y := hole.get_center().y - total_height * 0.5
+	var sides: Array[String] = ["right", "above", "below", "left"]
+	match _step:
+		1:
+			sides = ["below", "left", "right", "above"]
+		2, 3:
+			sides = ["above", "left", "right", "below"]
+	for side in sides:
+		match side:
+			"right":
+				var x := hole.end.x + CARD_HOLE_MARGIN
+				if x + card_width <= size.x - SCREEN_MARGIN:
+					return Vector2(x, clampf(centered_y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
+			"left":
+				var x := hole.position.x - CARD_HOLE_MARGIN - card_width
+				if x >= SCREEN_MARGIN:
+					return Vector2(x, clampf(centered_y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
+			"above":
+				var y := hole.position.y - CARD_HOLE_MARGIN - total_height
+				if y >= SCREEN_MARGIN:
+					return Vector2(clampf(aligned_x, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.x - card_width - SCREEN_MARGIN)), y)
+			"below":
+				var y := hole.end.y + CARD_HOLE_MARGIN
+				if y + total_height <= size.y - SCREEN_MARGIN:
+					return Vector2(clampf(aligned_x, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.x - card_width - SCREEN_MARGIN)), y)
+	return Vector2(SCREEN_MARGIN, SCREEN_MARGIN)
 
 func _advance() -> void:
 	_step += 1
@@ -117,11 +148,8 @@ func _show_step() -> void:
 	_game.dialogue_panel.visible = psychological
 	_game.choice_panel.visible = psychological
 	if psychological:
-		_game.dialogue_panel.clear_history()
-		_game.dialogue_panel.append_history("你覺得這段旋律，該怎麼繼續？", "companion")
-		_game.dialogue_panel.current_speech_bubble.finish_dialogue_stream()
-		_game.choice_panel.show_choices({"good": "先聽聽你的想法。", "bad": "隨便，快點結束。"})
-		get_tree().process_frame.connect(queue_redraw, CONNECT_ONE_SHOT)
+		_show_feedback_sample()
+		_layout_after_choices()
 	else:
 		_game.dialogue_panel.clear_history()
 		_game.choice_panel.clear_choices()
@@ -141,7 +169,43 @@ func _show_step() -> void:
 			_body.text = "根據對話內容，選擇最合適的回覆。\n一段對話結束後，親密度會略微減少。避免一味地說話，適時切換模式吧！"
 	_button_label.text = "回到故事" if _step == STEP_COUNT - 1 else "下一步"
 	_layout()
-	get_tree().process_frame.connect(_layout, CONNECT_ONE_SHOT)
+	if not get_tree().process_frame.is_connected(_layout):
+		get_tree().process_frame.connect(_layout, CONNECT_ONE_SHOT)
+
+func _layout_after_choices() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_inside_tree() and _step == 3:
+		_layout()
+
+func _show_feedback_sample() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FEEDBACK_DATA_PATH))
+	if not parsed is Dictionary:
+		push_error("Tutorial feedback data is missing or invalid.")
+		return
+	for entry_variant in (parsed as Dictionary).get("entries", []):
+		if not entry_variant is Dictionary:
+			continue
+		var entry := entry_variant as Dictionary
+		if str(entry.get("id", "")) != SAMPLE_FEEDBACK_ID:
+			continue
+		var lines := entry.get("feedback", []) as Array
+		var choices := entry.get("choice", []) as Array
+		var speakers := entry.get("feedback_speakers", []) as Array
+		if lines.is_empty() or choices.size() < 2:
+			push_error("Tutorial feedback sample has no dialogue or choices.")
+			return
+		var speaker := str(speakers[lines.size() - 1]) if speakers.size() >= lines.size() else ""
+		_game.dialogue_panel.clear_history()
+		_game.dialogue_panel.append_history(str(lines.back()), _game._dialogue_speaker_type(speaker))
+		_game.dialogue_panel.current_speech_bubble.finish_dialogue_stream()
+		var choice_texts := {"good": "", "bad": ""}
+		for choice_variant in choices:
+			var choice := choice_variant as Dictionary
+			choice_texts["good" if str(choice.get("effect", "")) == "positive" else "bad"] = str(choice.get("text", ""))
+		_game.choice_panel.show_choices(choice_texts)
+		return
+	push_error("Tutorial feedback sample was not found.")
 
 func _make_samples() -> void:
 	for scene in [CLICK_SCENE, SLIDE_SCENE, RUB_SCENE]:
@@ -163,9 +227,9 @@ func _position_notes() -> void:
 	if _sample_notes.size() != 3:
 		return
 	var positions := [
-		Vector2(size.x * 0.70, size.y * 0.36),
+		Vector2(size.x * 0.55, size.y * 0.34),
 		Vector2(size.x * 0.50, size.y * 0.50),
-		Vector2(size.x * 0.43, size.y * 0.59),
+		Vector2(size.x * 0.44, size.y * 0.62),
 	]
 	for index in range(3):
 		var note := _sample_notes[index]
@@ -179,6 +243,13 @@ func _clear_samples() -> void:
 	_sample_notes.clear()
 
 func _draw() -> void:
+	var hole := _spotlight_rect()
+	draw_rect(Rect2(0, 0, size.x, hole.position.y), MASK_COLOR)
+	draw_rect(Rect2(0, hole.position.y, hole.position.x, hole.size.y), MASK_COLOR)
+	draw_rect(Rect2(hole.end.x, hole.position.y, size.x - hole.end.x, hole.size.y), MASK_COLOR)
+	draw_rect(Rect2(0, hole.end.y, size.x, size.y - hole.end.y), MASK_COLOR)
+
+func _spotlight_rect() -> Rect2:
 	var hole := Rect2()
 	match _step:
 		0:
@@ -187,7 +258,7 @@ func _draw() -> void:
 			hole = _local_rect(_game.status_hud).grow(8.0)
 		2:
 			for note in _sample_notes:
-				var note_rect := Rect2(note.position, note.size * note.scale)
+				var note_rect := _note_visual_rect(note)
 				hole = note_rect if hole.size == Vector2.ZERO else hole.merge(note_rect)
 			hole = hole.grow(12.0)
 		3:
@@ -197,10 +268,21 @@ func _draw() -> void:
 					hole = hole.merge(_local_rect(button))
 			hole = hole.grow(12.0)
 	hole = hole.intersection(Rect2(Vector2.ZERO, size))
-	draw_rect(Rect2(0, 0, size.x, hole.position.y), MASK_COLOR)
-	draw_rect(Rect2(0, hole.position.y, hole.position.x, hole.size.y), MASK_COLOR)
-	draw_rect(Rect2(hole.end.x, hole.position.y, size.x - hole.end.x, hole.size.y), MASK_COLOR)
-	draw_rect(Rect2(0, hole.end.y, size.x, size.y - hole.end.y), MASK_COLOR)
+	return hole
 
 func _local_rect(control: Control) -> Rect2:
 	return Rect2(control.global_position - global_position, control.size * control.get_global_transform().get_scale())
+
+func _note_visual_rect(note: InteractionNote) -> Rect2:
+	if note is SlideNote:
+		var slide := note as SlideNote
+		var rect := Rect2()
+		for checkpoint in slide.checkpoints:
+			var circle_rect := Rect2(note.position + checkpoint - Vector2.ONE * slide.checkpoint_radius, Vector2.ONE * slide.checkpoint_radius * 2.0)
+			rect = circle_rect if rect.size == Vector2.ZERO else rect.merge(circle_rect)
+		return rect
+	if note is ClickNote:
+		var click := note as ClickNote
+		return Rect2(note.position + click.target_center - Vector2.ONE * click.target_radius, Vector2.ONE * click.target_radius * 2.0)
+	var rub := note as RubNote
+	return Rect2(note.position + rub.target_center - Vector2.ONE * rub.target_radius, Vector2.ONE * rub.target_radius * 2.0)

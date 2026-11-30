@@ -41,6 +41,7 @@ var current_screen: Control
 var current_screen_id: String = ""
 var current_safe_word: String = Config.SAFE_WORD_DEFAULT
 var safe_word_completed := false
+var _tutorial_resume_step_id: String = "r45"
 var bg_music_secondary: AudioStreamPlayer
 var active_bgm_player: AudioStreamPlayer
 var inactive_bgm_player: AudioStreamPlayer
@@ -163,26 +164,27 @@ func _on_opening_skip() -> void:
 func _show_tutorial() -> void:
 	if current_screen_id != Config.SCREEN_OPENING:
 		return
+	_tutorial_resume_step_id = "r63" if safe_word_completed else "r45"
 	current_screen_id = "tutorial"
 	var screen := GAME_SCENE.instantiate()
 	screen.tutorial_mode = true
 	screen.safe_word = current_safe_word
 	screen.tutorial_finished.connect(_return_from_tutorial)
-	_swap_screen(screen, ScreenTransition.BLACKOUT)
+	_swap_screen(screen, ScreenTransition.CONTENT_BLACKOUT, STORY_TRANSITION_DURATION)
 
 func _return_from_tutorial() -> void:
 	if current_screen_id != "tutorial":
 		return
 	current_screen_id = Config.SCREEN_OPENING
 	var screen := OPENING_SCENE.instantiate()
-	screen.start_step_id = "r37"
+	screen.start_step_id = _tutorial_resume_step_id
 	screen.safe_word_completed = safe_word_completed
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.skip_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
 	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
 	screen.tutorial_requested.connect(_show_tutorial)
-	_swap_screen(screen, ScreenTransition.BLACKOUT)
+	_swap_screen(screen, ScreenTransition.CONTENT_BLACKOUT, STORY_TRANSITION_DURATION)
 
 func _show_safe_word() -> void:
 	current_screen_id = Config.SCREEN_SAFE_WORD
