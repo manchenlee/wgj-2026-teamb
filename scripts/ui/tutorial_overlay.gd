@@ -14,6 +14,7 @@ const MASK_COLOR := Color(0.04, 0.025, 0.04, 0.74)
 const CARD_HOLE_MARGIN := 28.0
 const SCREEN_MARGIN := 18.0
 const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
+const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
 const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
 
 var _step := 0
@@ -24,6 +25,7 @@ var _body: RichTextLabel
 var _next_button: TextureButton
 var _button_label: Label
 var _sample_notes: Array[InteractionNote] = []
+var _tutorial_steps: Array = []
 
 func _ready() -> void:
 	_game = get_parent()
@@ -31,8 +33,16 @@ func _ready() -> void:
 	z_index = 120
 	z_as_relative = false
 	_build_card()
+	_load_tutorial_steps()
 	resized.connect(_layout)
 	_show_step()
+
+func _load_tutorial_steps() -> void:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TUTORIAL_DATA_PATH))
+	if parsed is Dictionary and (parsed as Dictionary).get("steps", []) is Array:
+		_tutorial_steps = (parsed as Dictionary)["steps"]
+	if _tutorial_steps.size() != STEP_COUNT:
+		push_error("Tutorial data must contain %d steps: %s" % [STEP_COUNT, TUTORIAL_DATA_PATH])
 
 func _build_card() -> void:
 	_card = PanelContainer.new()
@@ -153,21 +163,13 @@ func _show_step() -> void:
 	else:
 		_game.dialogue_panel.clear_history()
 		_game.choice_panel.clear_choices()
-	match _step:
-		0:
-			_heading.text = "生心理切換"
-			_body.text = "點擊左方按鈕，或按 Q，自由切換遊玩模式。\n[color=#1766b1]調音[/color]：節奏遊戲\n[color=#be2537]對話[/color]：文字選項"
-		1:
-			_heading.text = "分數條"
-			_body.text = "[color=#1766b1]快感度[/color]：調音模式中，正確操作會加分，反之扣分；快感度也會隨時間減少。\n[color=#be2537]親密度[/color]：對話模式中，選擇合適回覆會加分，反之扣分。\n兩者任一過低或過高都會進入不同結局。試著調整分數，解開所有結局吧！"
-		2:
-			_heading.text = "音遊"
-			_body.text = "請在圓圈縮小時操作三種音符：\n[color=#dc313b]紅色「click」[/color]：單次點擊。\n[color=#347db4]藍色「slide」[/color]：按住並沿軌跡滑動。\n[color=#d88a00]黃色「👆」[/color]：在圓形內按住，左右滑動。"
-			_make_samples()
-		3:
-			_heading.text = "對話"
-			_body.text = "根據對話內容，選擇最合適的回覆。\n一段對話結束後，親密度會略微減少。避免一味地說話，適時切換模式吧！"
-	_button_label.text = "回到故事" if _step == STEP_COUNT - 1 else "下一步"
+	if _step < _tutorial_steps.size() and _tutorial_steps[_step] is Dictionary:
+		var step_data := _tutorial_steps[_step] as Dictionary
+		_heading.text = str(step_data.get("heading", ""))
+		_body.text = str(step_data.get("body", ""))
+		_button_label.text = str(step_data.get("button", ""))
+	if _step == 2:
+		_make_samples()
 	_layout()
 	if not get_tree().process_frame.is_connected(_layout):
 		get_tree().process_frame.connect(_layout, CONNECT_ONE_SHOT)

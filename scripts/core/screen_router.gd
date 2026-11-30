@@ -170,7 +170,7 @@ func _show_tutorial() -> void:
 	screen.tutorial_mode = true
 	screen.safe_word = current_safe_word
 	screen.tutorial_finished.connect(_return_from_tutorial)
-	_swap_screen(screen, ScreenTransition.CONTENT_BLACKOUT, STORY_TRANSITION_DURATION)
+	_swap_screen(screen)
 
 func _return_from_tutorial() -> void:
 	if current_screen_id != "tutorial":
@@ -184,7 +184,7 @@ func _return_from_tutorial() -> void:
 	screen.safe_word_requested.connect(_show_opening_safe_word)
 	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
 	screen.tutorial_requested.connect(_show_tutorial)
-	_swap_screen(screen, ScreenTransition.CONTENT_BLACKOUT, STORY_TRANSITION_DURATION)
+	_swap_screen(screen)
 
 func _show_safe_word() -> void:
 	current_screen_id = Config.SCREEN_SAFE_WORD

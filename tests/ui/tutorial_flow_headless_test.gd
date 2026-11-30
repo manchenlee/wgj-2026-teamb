@@ -13,6 +13,8 @@ func _run() -> void:
 	await process_frame
 	var overlay := game.get_node_or_null("TutorialOverlay") as TutorialOverlay
 	assert(overlay != null)
+	assert(overlay._tutorial_steps.size() == TutorialOverlay.STEP_COUNT)
+	assert(overlay._heading.text == "生心理切換")
 	var toggle_rect: Rect2 = overlay._local_rect(game.interaction_mode_toggle)
 	assert(toggle_rect.size.x > 0.0)
 	_assert_card_clearance(overlay)
@@ -52,26 +54,22 @@ func _run() -> void:
 	main._show_opening()
 	var opening_before_tutorial: Control = main.current_screen
 	main._show_tutorial()
-	assert(main.screen_transition_overlay.visible)
-	await create_timer(0.4).timeout
-	assert(opening_before_tutorial.modulate.a < 0.8)
-	await create_timer(1.3).timeout
+	assert(not opening_before_tutorial.visible)
+	assert(not main.screen_transition_overlay.visible)
 	assert(main.current_screen_id == "tutorial")
 	assert(main.current_screen.tutorial_mode)
+	assert(main.current_screen.get_node("TutorialOverlay") != null)
 	main._return_from_tutorial()
-	await create_timer(1.7).timeout
+	assert(not main.screen_transition_overlay.visible)
 	assert(main.current_screen_id == "opening")
 	assert(main.current_screen._current_step_id() == "r45")
 	main.current_screen.dialogue_bubble.finish_dialogue_stream()
 	main.safe_word_completed = true
 	main._show_tutorial()
-	await create_timer(1.7).timeout
 	var game_before_story: Control = main.current_screen
 	main._return_from_tutorial()
-	assert(main.screen_transition_overlay.visible)
-	await create_timer(0.4).timeout
-	assert(game_before_story.modulate.a < 0.8)
-	await create_timer(1.3).timeout
+	assert(not game_before_story.visible)
+	assert(not main.screen_transition_overlay.visible)
 	assert(main.current_screen_id == "opening")
 	assert(main.current_screen._current_step_id() == "r63")
 	print("Tutorial flow headless tests passed.")
