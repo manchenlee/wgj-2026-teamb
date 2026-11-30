@@ -617,7 +617,7 @@
     {
       "id": "r65",
       "speaker": "主角",
-      "text": "（就這樣，迫在眉睫的音樂發表會，\n突然變成男人的小提琴，還有雖然不明所以，\n但內心深去卻了然於心的「調音」儀式……）",
+      "text": "（就這樣，迫在眉睫的音樂發表會，突然變成男人的小提琴，\n還有雖然不明所以，但內心深去卻了然於心的「調音」儀式……）",
       "source_row": 65,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -627,7 +627,7 @@
     {
       "id": "r66",
       "speaker": "主角",
-      "text": "（雖然不知道接下來的相處中，\n能不能讓眼前的男人稍稍放下心防，\n但無論如何，為了我的音樂發表會，我都要「調教」你！）",
+      "text": "（雖然不知道接下來的相處中，能不能讓眼前的男人稍稍放下心防，\n但無論如何，為了我的音樂發表會，我都要「調教」你！）",
       "source_row": 66,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
