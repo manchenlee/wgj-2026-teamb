@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dciplojifgx0t"
-path="res://.godot/imported/ShipporiMincho-Regular.ttf-6eda6d83d3c79b9231397c32dd46a186.fontdata"
+uid="uid://b1mcqh0dfshke"
+path="res://.godot/imported/GenRyuMin2TW-B.otf-f6f5ed479938c3c2f988b5d7816b7cef.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/ShipporiMincho-Regular.ttf"
-dest_files=["res://.godot/imported/ShipporiMincho-Regular.ttf-6eda6d83d3c79b9231397c32dd46a186.fontdata"]
+source_file="res://assets/fonts/GenRyuMin2TW-B.otf"
+dest_files=["res://.godot/imported/GenRyuMin2TW-B.otf-f6f5ed479938c3c2f988b5d7816b7cef.fontdata"]
 
 [params]
 
@@ -22,7 +22,7 @@ msdf_size=48
 allow_system_fallback=true
 force_autohinter=false
 modulate_color_glyphs=false
-hinting=3
+hinting=1
 subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0

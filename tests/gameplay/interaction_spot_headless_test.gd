@@ -4,6 +4,7 @@ const SLIDE_NOTE_SCENE := preload("res://scenes/components/SlideNote.tscn")
 const CLICK_NOTE_SCENE := preload("res://scenes/components/ClickNote.tscn")
 const RUB_NOTE_SCENE := preload("res://scenes/components/RubNote.tscn")
 const SPOT_MANAGER_SCRIPT := preload("res://scripts/gameplay/interaction_spot_manager.gd")
+const CURSOR_HIT_AREA := preload("res://scripts/gameplay/cursor_hit_area.gd")
 const PHASE_CONFIG_SCRIPT := preload("res://data/phases/phase_config.gd")
 const CONFIG := preload("res://scripts/gameplay/GameConfig.gd")
 var test_points := PackedVector2Array([
@@ -46,6 +47,8 @@ func _run() -> void:
 	await _test_click_suspend_resume()
 	await _test_click_force_resolution()
 	await _test_rub_input_and_progress()
+	await _test_rub_sample_rate_independence()
+	await _test_rub_swept_boundary_and_release()
 	await _test_rub_completion_and_scoring()
 	await _test_rub_touch_input()
 	await _test_rub_timeout_and_failure()
@@ -53,6 +56,7 @@ func _run() -> void:
 	await _test_rub_force_resolution()
 	await _test_expression_hit_signals()
 	await _test_ordered_progression_and_fast_crossing()
+	await _test_slide_overlapping_hit_areas()
 	await _test_slide_drag_continues_from_unfinished_segment()
 	await _test_slide_resume_from_next_checkpoint()
 	await _test_suspend_resume_requires_fresh_crossing()
@@ -79,6 +83,7 @@ func _make_spot(lifetime: float = 30.0) -> SlideNote:
 	spot.setup({
 		"spot_lifetime": lifetime,
 		"checkpoint_radius": 40.0,
+		"mouse_hit_radius": 0.0,
 		"checkpoints": test_points,
 	})
 	root.add_child(spot)
@@ -91,6 +96,7 @@ func _make_click_note(lifetime: float = 30.0) -> ClickNote:
 		"spot_lifetime": lifetime,
 		"target_center": Vector2(84.0, 84.0),
 		"target_radius": 40.0,
+		"mouse_hit_radius": 0.0,
 	})
 	root.add_child(note)
 	return note
@@ -105,6 +111,7 @@ func _make_rub_note(lifetime: float = 30.0, required_distance: float = 600.0) ->
 		"max_delta_per_event": 24.0,
 		"target_center": Vector2(108.0, 108.0),
 		"target_radius": 52.0,
+		"mouse_hit_radius": 0.0,
 	})
 	root.add_child(note)
 	return note
@@ -122,11 +129,11 @@ func _test_expression_hit_signals() -> void:
 	manager._on_spot_audio_motion_valid(rub)
 	manager._on_spot_audio_motion_valid(rub)
 	manager._on_spot_audio_note_reached(click)
-	_assert(counts.hits == 3, "Slide checkpoints and rub motion did not trigger positive hits independently of click audio.")
+	_assert(counts.hits == 2, "Slide checkpoints and the first rub motion did not trigger positive hits independently of click audio.")
 	manager._suspended = true
 	manager._on_spot_audio_note_reached(slide)
 	manager._on_spot_audio_motion_valid(rub)
-	_assert(counts.hits == 3, "Suspended notes triggered a positive hit.")
+	_assert(counts.hits == 2, "Suspended notes triggered a positive hit.")
 	slide.queue_free()
 	rub.queue_free()
 	click.queue_free()
@@ -175,7 +182,10 @@ func _test_click_input_and_scoring() -> void:
 	motion.position = note.target_center
 	note._gui_input(motion)
 	note._gui_input(_mouse_button_event(note.target_center, false))
-	note._gui_input(_mouse_button_event(note.target_center + Vector2(note.target_radius + 1.0, 0.0), true))
+	note._gui_input(_mouse_button_event(
+		note.target_center + Vector2(note.target_radius + 1.0, 0.0),
+		true
+	))
 	note._gui_input(_mouse_button_event(note.target_center, true, MOUSE_BUTTON_RIGHT))
 	_assert(counts.completed == 0, "Movement, release, outside click, or secondary click completed ClickNote.")
 
@@ -187,6 +197,23 @@ func _test_click_input_and_scoring() -> void:
 	note.force_expire()
 	_assert(counts.completed == 1, "ClickNote resolved again after successful input.")
 	note.queue_free()
+	await process_frame
+
+	var cursor_edge_note := _make_click_note()
+	cursor_edge_note.mouse_hit_radius = CURSOR_HIT_AREA.NOTE_HIT_MARGIN
+	var cursor_edge_counts := {"completed": 0}
+	cursor_edge_note.completed.connect(func() -> void: cursor_edge_counts.completed += 1)
+	cursor_edge_note._gui_input(_mouse_button_event(
+		cursor_edge_note.target_center + Vector2(cursor_edge_note.target_radius + CURSOR_HIT_AREA.NOTE_HIT_MARGIN + 1.0, 0.0), true
+	))
+	_assert(cursor_edge_counts.completed == 0, "ClickNote accepted a press beyond its hit margin.")
+	cursor_edge_note._gui_input(_mouse_button_event(
+		cursor_edge_note.target_center
+			+ Vector2(cursor_edge_note.target_radius + CURSOR_HIT_AREA.NOTE_HIT_MARGIN - 1.0, 0.0),
+		true
+	))
+	_assert(cursor_edge_counts.completed == 1, "ClickNote hit area rejected a press near its visible boundary.")
+	cursor_edge_note.queue_free()
 	await process_frame
 
 	var scoring_note := _make_click_note()
@@ -300,7 +327,7 @@ func _test_click_force_resolution() -> void:
 
 
 func _test_rub_input_and_progress() -> void:
-	var note := _make_rub_note(30.0, 100.0)
+	var note := _make_rub_note(30.0, 250.0)
 	var manager := SPOT_MANAGER_SCRIPT.new()
 	var normalized_counts := {"completed": 0}
 	manager.physiological_spot_completed.connect(func() -> void: normalized_counts.completed += 1)
@@ -315,35 +342,105 @@ func _test_rub_input_and_progress() -> void:
 	var center := note.target_center
 
 	note._gui_input(_mouse_motion_event(center + Vector2(10.0, 0.0)))
-	note._gui_input(_mouse_button_event(center + Vector2(note.target_radius + 1.0, 0.0), true))
+	note._gui_input(_mouse_button_event(
+		center + Vector2(note.target_radius + 1.0, 0.0), true
+	))
 	note._gui_input(_mouse_motion_event(center))
 	note._gui_input(_mouse_button_event(center, true, MOUSE_BUTTON_RIGHT))
 	_assert(not note.is_rubbing(), "Outside press, secondary click, or movement started RubNote.")
 	_assert(absf(note.get_progress_ratio()) < 0.001, "Movement without an active Rub press added progress.")
 
+	var initial_input_accumulation := Input.use_accumulated_input
 	note._gui_input(_mouse_button_event(center, true))
 	_assert(note.is_rubbing(), "Primary press inside did not start RubNote.")
+	_assert(Input.use_accumulated_input == initial_input_accumulation,
+		"Rub disabled Godot's mouse event accumulation during a drag.")
 	_assert(counts.started == 1, "RubNote did not emit one interaction-started signal.")
 	note._gui_input(_mouse_motion_event(center + Vector2(2.0, 0.0)))
 	_assert(absf(note.accumulated_scrub_distance) < 0.001, "Sub-threshold Rub movement added progress.")
 	note._gui_input(_mouse_motion_event(center + Vector2(20.0, 0.0)))
-	_assert(absf(note.accumulated_scrub_distance - 18.0) < 0.001, "Valid Rub movement used the wrong distance.")
+	_assert(absf(note.accumulated_scrub_distance - 20.0) < 0.001, "Valid Rub movement used the wrong distance.")
 	note._gui_input(_mouse_motion_event(center + Vector2(-20.0, 0.0)))
-	_assert(absf(note.accumulated_scrub_distance - 42.0) < 0.001, "Large Rub movement was not capped at 24 px.")
+	_assert(absf(note.accumulated_scrub_distance - 60.0) < 0.001, "Large Rub movement lost valid in-circle distance.")
 
-	note._gui_input(_mouse_motion_event(center + Vector2(note.target_radius + 10.0, 0.0)))
+	note._gui_input(_mouse_motion_event(
+		center + Vector2(note.target_radius + 10.0, 0.0)
+	))
 	note._gui_input(_mouse_motion_event(center))
-	_assert(absf(note.accumulated_scrub_distance - 42.0) < 0.001, "Leaving or first re-entering the Rub circle added progress.")
+	_assert(absf(note.accumulated_scrub_distance - 184.0) < 0.001, "Rub crossing lost the in-circle part of a boundary motion.")
 	note._gui_input(_mouse_motion_event(center + Vector2(10.0, 0.0)))
-	_assert(absf(note.accumulated_scrub_distance - 52.0) < 0.001, "Fresh inside movement after re-entry did not progress.")
-	_assert(absf(counts.delta - 0.52) < 0.001, "RubNote emitted incorrect normalized progress deltas.")
+	_assert(absf(note.accumulated_scrub_distance - 194.0) < 0.001, "Fresh inside movement after re-entry did not progress.")
+	_assert(absf(counts.delta - 194.0 / 250.0) < 0.001, "RubNote emitted incorrect normalized progress deltas.")
 	_assert(normalized_counts.completed == 0, "Rub progress emitted a normalized physiological completion.")
 
 	note._gui_input(_mouse_button_event(center, false))
 	_assert(not note.is_rubbing(), "Primary release did not stop RubNote.")
 	_assert(counts.ended == 1, "RubNote did not emit one interaction-ended signal.")
 	note._gui_input(_mouse_motion_event(center + Vector2(-10.0, 0.0)))
-	_assert(absf(note.accumulated_scrub_distance - 52.0) < 0.001, "Movement after release added Rub progress.")
+	_assert(absf(note.accumulated_scrub_distance - 204.0) < 0.001, "Release motion or later hover used the wrong Rub distance.")
+	note.queue_free()
+	await process_frame
+
+	var cursor_edge_note := _make_rub_note()
+	cursor_edge_note.mouse_hit_radius = CURSOR_HIT_AREA.NOTE_HIT_MARGIN
+	cursor_edge_note._gui_input(_mouse_button_event(
+		cursor_edge_note.target_center + Vector2(cursor_edge_note.target_radius + CURSOR_HIT_AREA.NOTE_HIT_MARGIN + 1.0, 0.0), true
+	))
+	_assert(not cursor_edge_note.is_rubbing(), "RubNote accepted a press beyond its hit margin.")
+	var cursor_edge := cursor_edge_note.target_center \
+		+ Vector2(cursor_edge_note.target_radius + CURSOR_HIT_AREA.NOTE_HIT_MARGIN - 1.0, 0.0)
+	cursor_edge_note._gui_input(_mouse_button_event(cursor_edge, true))
+	_assert(cursor_edge_note.is_rubbing(), "RubNote hit area rejected a press near its visible boundary.")
+	cursor_edge_note._gui_input(_mouse_button_event(cursor_edge, false))
+	cursor_edge_note.queue_free()
+	await process_frame
+
+	var missed_release_note := _make_rub_note()
+	var restart_count := [0]
+	missed_release_note.interaction_started.connect(func() -> void: restart_count[0] += 1)
+	missed_release_note._gui_input(_mouse_button_event(missed_release_note.target_center, true))
+	missed_release_note._gui_input(_mouse_button_event(missed_release_note.target_center, true))
+	_assert(missed_release_note.is_rubbing() and restart_count[0] == 2,
+		"A new press could not restart Rub after a lost mouse release.")
+	missed_release_note._gui_input(_mouse_button_event(missed_release_note.target_center, false))
+	missed_release_note.queue_free()
+	await process_frame
+
+
+func _test_rub_sample_rate_independence() -> void:
+	var fine_note := _make_rub_note(30.0, 100.0)
+	var center := fine_note.target_center
+	fine_note._gui_input(_mouse_button_event(center, true))
+	for offset in range(1, 11):
+		fine_note._gui_input(_mouse_motion_event(center + Vector2(float(offset), 0.0)))
+	_assert(absf(fine_note.accumulated_scrub_distance - 9.0) < 0.001,
+		"Small mouse samples never accumulated into Rub progress.")
+	fine_note.queue_free()
+	await process_frame
+
+	var coarse_note := _make_rub_note(30.0, 100.0)
+	center = coarse_note.target_center
+	coarse_note._gui_input(_mouse_button_event(center, true))
+	coarse_note._gui_input(_mouse_motion_event(center + Vector2(50.0, 0.0)))
+	_assert(absf(coarse_note.accumulated_scrub_distance - 50.0) < 0.001,
+		"A coarse mouse sample lost valid Rub movement.")
+	coarse_note.queue_free()
+	await process_frame
+
+
+func _test_rub_swept_boundary_and_release() -> void:
+	var note := _make_rub_note(30.0, 300.0)
+	var center := note.target_center
+	note._gui_input(_mouse_button_event(center, true))
+	note._gui_input(_mouse_motion_event(center + Vector2(100.0, 0.0)))
+	_assert(absf(note.accumulated_scrub_distance - note.target_radius) < 0.001,
+		"Rub dropped motion between the center and its boundary.")
+	note._gui_input(_mouse_motion_event(center + Vector2(-100.0, 0.0)))
+	_assert(absf(note.accumulated_scrub_distance - note.target_radius * 3.0) < 0.001,
+		"Rub missed an in-circle crossing with both samples outside.")
+	note._gui_input(_mouse_button_event(center, false))
+	_assert(absf(note.accumulated_scrub_distance - note.target_radius * 4.0) < 0.001,
+		"Rub missed the final movement carried by mouse release.")
 	note.queue_free()
 	await process_frame
 
@@ -441,8 +538,8 @@ func _test_rub_timeout_and_failure() -> void:
 	await create_timer(0.12).timeout
 	_assert(partial_counts.expired == 1, "Partially rubbed note did not expire once.")
 	_assert(partial_counts.failed == 1, "Partial Rub timeout did not emit one normalized physiological failure.")
-	_assert(absf(partial_counts.ratio - 0.24) < 0.001, "Partial Rub timeout reported incorrect normalized progress.")
-	_assert(absf(partial_model.physical - (40.0 + 0.24 * CONFIG.SPOT_PROGRESS_GAIN_TOTAL - CONFIG.SPOT_EXPIRY_PENALTY_PARTIAL)) < 0.001, "Partial Rub scoring or penalty routing changed unexpectedly.")
+	_assert(absf(partial_counts.ratio - 0.30) < 0.001, "Partial Rub timeout reported incorrect normalized progress.")
+	_assert(absf(partial_model.physical - (40.0 + 0.30 * CONFIG.SPOT_PROGRESS_GAIN_TOTAL - CONFIG.SPOT_EXPIRY_PENALTY_PARTIAL)) < 0.001, "Partial Rub scoring or penalty routing changed unexpectedly.")
 	partial_note.queue_free()
 	await process_frame
 
@@ -620,6 +717,20 @@ func _test_ordered_progression_and_fast_crossing() -> void:
 	_assert(normalized_counts.completed == 1, "Full Slide did not emit exactly one normalized physiological completion.")
 	spot.force_complete()
 	_assert(counts.completed == 1, "Resolved success emitted more than once.")
+	spot.queue_free()
+	await process_frame
+
+
+func _test_slide_overlapping_hit_areas() -> void:
+	var spot := _make_spot()
+	spot.mouse_hit_radius = 21.0
+	var overlapping_start := Vector2(160.0, 100.0)
+	spot._input(_mouse_button_event(overlapping_start, true))
+	_assert(spot.is_armed() and spot.get_next_checkpoint_index() == 1,
+		"Overlapping Slide hit areas did not arm the start checkpoint.")
+	spot._input(_mouse_motion_event(overlapping_start + Vector2(5.0, 0.0)))
+	_assert(spot.get_next_checkpoint_index() == 2,
+		"Slide ignored a checkpoint already under the pointer after arming.")
 	spot.queue_free()
 	await process_frame
 

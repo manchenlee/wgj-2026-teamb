@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp25y7akrxxh3"
-path="res://.godot/imported/heart.png-cb3eff942d447f425a534382eed9be37.ctex"
+uid="uid://kmtxdas7shj0"
+path="res://.godot/imported/dialogue_badge_no_text.png-f2c37d11c4a2e8a20b7599d6b9c05fdb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/heart.png"
-dest_files=["res://.godot/imported/heart.png-cb3eff942d447f425a534382eed9be37.ctex"]
+source_file="res://assets/art/ui/gameplay/dialogue_badge_no_text.png"
+dest_files=["res://.godot/imported/dialogue_badge_no_text.png-f2c37d11c4a2e8a20b7599d6b9c05fdb.ctex"]
 
 [params]
 

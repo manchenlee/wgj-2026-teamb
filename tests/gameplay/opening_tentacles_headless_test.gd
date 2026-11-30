@@ -1,6 +1,7 @@
 extends SceneTree
 
 const OPENING_SCENE := preload("res://scenes/screens/OpeningScreen.tscn")
+const MAIN_SCENE := preload("res://scenes/Main.tscn")
 
 var failures: Array[String] = []
 
@@ -16,20 +17,21 @@ func _run() -> void:
 	await process_frame
 	await create_timer(0.5).timeout
 	_check(finale.opening_tentacles.visible and finale.opening_tentacles.modulate.a > 0.99, "Final cue must fade in the tentacles.")
+	finale.queue_free()
+	await process_frame
+	finale = OPENING_SCENE.instantiate()
+	finale.start_step_id = "r69"
+	root.add_child(finale)
+	await process_frame
 	var game_requests := [0]
 	finale.game_requested.connect(func() -> void: game_requests[0] += 1)
 	finale.dialogue_bubble.finish_dialogue_stream()
 	finale.advance_input_handled()
-	await create_timer(0.22).timeout
-	_check(finale.ending_blackout.visible and finale.ending_blackout.color.a > 0.0 and finale.ending_blackout.color.a < 1.0, "Final fade must cover the whole opening screen with black.")
-	_check(finale.ending_blackout.z_index > finale.opening_tentacles.z_index and finale.ending_blackout.z_index > finale.get_node("DialogueUi").z_index, "Blackout must cover tentacles and dialogue together.")
-	_check(finale.opening_tentacles.visible and finale.dialogue_bubble.visible and finale.modulate.a == 1.0, "Final fade must keep the opening opaque behind the blackout.")
-	_check(game_requests[0] == 0, "Game must wait for the final fade.")
-	await create_timer(0.3).timeout
-	_check(finale.ending_blackout.color.a > 0.99 and game_requests[0] == 1, "Game must start after the screen reaches black.")
+	_check(game_requests[0] == 1, "Final action must request the router transition once.")
 	finale.queue_free()
 	await process_frame
-	await _check_skip_to_game_fade()
+	await _check_skip_to_game_transition()
+	await _check_router_game_transition()
 	if failures.is_empty():
 		print("Opening tentacles headless test passed.")
 		quit(0)
@@ -38,7 +40,7 @@ func _run() -> void:
 		push_error(failure)
 	quit(1)
 
-func _check_skip_to_game_fade() -> void:
+func _check_skip_to_game_transition() -> void:
 	var opening := OPENING_SCENE.instantiate()
 	opening.start_step_id = "r66"
 	opening.safe_word_completed = true
@@ -51,13 +53,23 @@ func _check_skip_to_game_fade() -> void:
 	opening.skip_pressed.connect(func() -> void: skip_requests[0] += 1)
 	opening._on_skip_pressed()
 	opening._on_skip_pressed()
-	await create_timer(0.22).timeout
-	_check(opening.ending_blackout.visible and opening.ending_blackout.color.a > 0.0 and opening.ending_blackout.color.a < 1.0, "Skip must use the same black fade as advancing the last line.")
-	_check(opening.opening_tentacles.visible and opening.dialogue_bubble.visible, "Skip fade must cover tentacles and dialogue together.")
-	_check(game_requests[0] == 0 and skip_requests[0] == 0, "Skip must wait for the fade before requesting game.")
-	await create_timer(0.3).timeout
-	_check(opening.ending_blackout.color.a > 0.99 and game_requests[0] == 1 and skip_requests[0] == 0, "Skip must request game once after reaching black.")
+	_check(game_requests[0] == 1 and skip_requests[0] == 0, "Skip must request the router transition once.")
 	opening.queue_free()
+	await process_frame
+
+func _check_router_game_transition() -> void:
+	var main := MAIN_SCENE.instantiate()
+	root.add_child(main)
+	await process_frame
+	main._show_opening()
+	var opening: Control = main.current_screen
+	main._show_game(main.current_safe_word, true)
+	await create_timer(0.22).timeout
+	_check(main.current_screen == opening, "Opening must remain visible while the router fades to black.")
+	_check(main.screen_transition_overlay.visible and main.screen_transition_overlay.color.a > 0.0, "Router must fade its overlay over the opening.")
+	await create_timer(1.5).timeout
+	_check(main.current_screen_id == "game" and main.current_screen != opening, "Router must show the game after the fade.")
+	main.queue_free()
 	await process_frame
 
 func _check_interlude(line_id: String, cue_id: String, next_id: String, check_violin: bool) -> void:

@@ -15,12 +15,11 @@ const LOW_SCORE_WARNING_THRESHOLD: float = 20.0
 const SCORE_IMBALANCE_WARNING_THRESHOLD: float = 10.0
 
 # Shared dialogue defaults.
-const PSYCHOLOGICAL_GROUP_GAP_MIN: float = 0.5
-const PSYCHOLOGICAL_GROUP_GAP_MAX: float = 1.5
+const PSYCHOLOGICAL_GROUP_GAP_SECONDS: float = 1.5
 const FEEDBACK_MESSAGE_TEXT: String = "……"
 const RESPONSE_BUTTON_TEXT: String = "……"
 const SAFE_WORD_DEFAULT: String = "紅色"
-const SAFE_WORD_MAX_LENGTH: int = 16
+const SAFE_WORD_MAX_LENGTH: int = 10
 
 static func normalize_safe_word(value: String) -> String:
 	var cleaned := ""
@@ -73,8 +72,8 @@ const RUB_TARGET_RADIUS: float = 80.0
 
 # Total incremental Physical Arousal earned across all checkpoints.
 # Applied by InteractionSpotManager from normalized checkpoint progress.
-# Three completed checkpoints grant +0.5 incremental in total.
-const SPOT_PROGRESS_GAIN_TOTAL: float = 0.5
+# Three completed checkpoints grant +1.0 incremental in total.
+const SPOT_PROGRESS_GAIN_TOTAL: float = 1.0
 
 # Extra Physical Arousal bonus on sequence completion.
 const SPOT_COMPLETION_BONUS: float = 1.0
@@ -177,11 +176,12 @@ const SUCCESS_ENDING: String = "success"
 const PEAK_DEPLETION_FAILURE_ENDING: String = "peak_depletion_failure"
 const PHYSICAL_IMBALANCE_FAILURE_ENDING: String = "physical_imbalance_failure"
 const EMOTIONAL_IMBALANCE_FAILURE_ENDING: String = "emotional_imbalance_failure"
-const PHYSICAL_FAILURE_ENDING: String = PEAK_DEPLETION_FAILURE_ENDING
-const EMOTIONAL_FAILURE_ENDING: String = PEAK_DEPLETION_FAILURE_ENDING
+const PHYSICAL_FAILURE_ENDING: String = PHYSICAL_IMBALANCE_FAILURE_ENDING
+const EMOTIONAL_FAILURE_ENDING: String = EMOTIONAL_IMBALANCE_FAILURE_ENDING
 const SAFEWORD_IGNORED_FAILURE_ENDING: String = "safeword_ignored_failure"
 
 const SCREEN_TITLE: String = "title"
+const SCREEN_CREDITS: String = "credits"
 const SCREEN_WARNING: String = "warning"
 const SCREEN_OPENING: String = "opening"
 const SCREEN_SAFE_WORD: String = "safe_word"

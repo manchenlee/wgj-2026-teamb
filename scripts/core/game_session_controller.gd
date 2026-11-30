@@ -43,7 +43,6 @@ enum CharacterExpressionSource {
 
 @export var show_layout_debug_bounds: bool = false
 @export var show_phase2_editor_reference: bool = true
-@export var show_legacy_arousal_visualization: bool = false
 @export var debug_start_phase_id: String = ""
 @export var safe_word: String = Config.SAFE_WORD_DEFAULT
 @export var violin_pizzicato_sample: AudioStream
@@ -52,7 +51,7 @@ enum CharacterExpressionSource {
 @export_range(0, 127) var violin_pizzicato_preset: int = 45
 @export_range(0, 127) var violin_arco_preset: int = 40
 @export_range(36, 96) var violin_sample_root_pitch: int = 69
-@export_range(0.1, 0.15, 0.005) var violin_rub_inactivity_seconds: float = 0.125
+@export_range(0.1, 0.5, 0.01) var violin_rub_inactivity_seconds: float = 0.3
 @export_range(-24.0, 18.0, 0.5) var violin_gain_db: float = -6.0
 @export var shared_character_alignment_offset: Vector2 = Vector2.ZERO
 
@@ -74,7 +73,6 @@ enum CharacterExpressionSource {
 @onready var speech_bubble_anchor: Control = $CharacterAlignmentRoot/MainCharacterArea/SpeechBubbleAnchor
 @onready var left_choice_anchor_root: Control = $CharacterAlignmentRoot/MainCharacterArea/ChoiceAnchorRegion/LeftChoiceAnchors
 @onready var right_choice_anchor_root: Control = $CharacterAlignmentRoot/MainCharacterArea/ChoiceAnchorRegion/RightChoiceAnchors
-@onready var arousal_visualization = $CharacterAlignmentRoot/MainCharacterArea/CentralArousalVisualization
 @onready var dialogue_panel = $ConversationViewport
 @onready var choice_panel: ChoicePanel = %ChoicePanel
 @onready var status_hud: StatusHUD = %StatusHUD
@@ -131,7 +129,7 @@ var active_character_profile = null
 var pose_profiles: Dictionary = {}
 var has_switched_to_game_bgm: bool = false
 var last_requested_bgm_key: String = ""
-var interaction_mode: InteractionMode = InteractionMode.PSYCHOLOGICAL
+var interaction_mode: InteractionMode = InteractionMode.PHYSIOLOGICAL
 var current_visual_band: int = -1
 var current_presentation_phase: int = 1
 var shooting_tail_active: bool = false
@@ -173,8 +171,6 @@ func _ready() -> void:
 	physiological_dialogue_controller.configure("physiological_dialogue_data_source", false)
 	_build_phase_sequence()
 	_apply_phase_by_index(_get_initial_phase_index())
-	for phase in range(1, PHYSIOLOGICAL_VISUAL_BAND_COUNT + 1):
-		_begin_character_presentation_prefetch(phase)
 	_update_character_visual_state()
 	_apply_overlay_motion_set()
 	_bind_breathing_targets()
@@ -184,7 +180,6 @@ func _ready() -> void:
 		_get_choice_anchor_children(right_choice_anchor_root)
 	)
 	_update_layout_debug_regions()
-	arousal_visualization.visible = show_legacy_arousal_visualization
 
 	if Engine.is_editor_hint():
 		set_process(false)
@@ -691,8 +686,11 @@ func _update_phase_specific_visual_layers(
 func _apply_phase_layer_texture(layer: TextureRect, next_texture: Texture2D) -> void:
 	if layer == null:
 		return
-	layer.texture = next_texture
-	layer.visible = next_texture != null
+	if layer.texture != next_texture:
+		layer.texture = next_texture
+	var should_show := next_texture != null
+	if layer.visible != should_show:
+		layer.visible = should_show
 
 func _get_phase_layer_texture(layer_key: String) -> Texture2D:
 	if character_layer_textures.has(layer_key):
@@ -898,6 +896,10 @@ func _sync_character_presentation_phase_for_visual_band(visual_band: int) -> boo
 	if spot_manager != null:
 		spot_manager.restore_active_note_global_positions(active_note_positions)
 		spot_manager.remove_notes_outside_interaction_mask()
+	# Load only the next pose ahead of time. Requesting every later pose here
+	# starts dozens of texture loads while the first notes are appearing.
+	if next_phase < PHYSIOLOGICAL_VISUAL_BAND_COUNT:
+		_begin_character_presentation_prefetch(next_phase + 1)
 	return true
 
 
@@ -927,6 +929,28 @@ func _sync_physiological_visual_band(emit_crossing: bool = true) -> void:
 		current_visual_band,
 		direction
 	)
+
+
+func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint() or not run_active or not pending_ending_type.is_empty() \
+			or interaction_mode != InteractionMode.PSYCHOLOGICAL:
+		return
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.pressed):
+		return
+	var bubble: CurrentSpeechBubble = dialogue_panel.current_speech_bubble
+	if not _group_gap_active and (not bubble.is_visible_in_tree() \
+			or (not bubble.is_streaming() \
+			and (not _reading_step_active or _has_pending_psychological_choice()))):
+		return
+	var click_position: Vector2 = event.position
+	for button: BaseButton in [interaction_mode_toggle.talk_button,
+			interaction_mode_toggle.music_button, interaction_mode_toggle.toggle_button,
+			phase_skip_button]:
+		if button.is_visible_in_tree() and button.get_global_rect().has_point(click_position):
+			return
+	get_viewport().set_input_as_handled()
+	_on_dialogue_bubble_advance_requested()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -965,11 +989,6 @@ func set_interaction_mode(next_mode: InteractionMode) -> void:
 	_set_interaction_mode(next_mode)
 
 
-func set_legacy_arousal_visualization_visible(legacy_visible: bool) -> void:
-	show_legacy_arousal_visualization = legacy_visible
-	if arousal_visualization != null:
-		arousal_visualization.visible = legacy_visible
-
 func _set_interaction_mode(next_mode: InteractionMode, force_sync: bool = false, preserve_note_audio: bool = false) -> void:
 	if interaction_mode == next_mode and not force_sync:
 		return
@@ -979,6 +998,8 @@ func _set_interaction_mode(next_mode: InteractionMode, force_sync: bool = false,
 		_safe_word_pending = true
 	if interaction_mode != next_mode:
 		_invalidate_reading_step()
+		if next_mode == InteractionMode.PHYSIOLOGICAL:
+			_clear_dialogue_expression()
 	var entering_psychological_mode := interaction_mode != next_mode \
 			and next_mode == InteractionMode.PSYCHOLOGICAL
 	interaction_mode = next_mode
@@ -1071,7 +1092,7 @@ func _reset_run_for_phase_index(phase_index: int) -> void:
 	has_left_overall_init_visual = false
 	has_switched_to_game_bgm = false
 	last_requested_bgm_key = ""
-	interaction_mode = InteractionMode.PSYCHOLOGICAL
+	interaction_mode = InteractionMode.PHYSIOLOGICAL
 	_last_spot_telemetry = {}
 	_stop_runtime_timers()
 	if spot_manager != null:
@@ -1086,7 +1107,6 @@ func _reset_run_for_phase_index(phase_index: int) -> void:
 		overlay_animator.play_idle()
 	if breathing_controller != null and breathing_controller.has_method("start_breathing"):
 		breathing_controller.start_breathing()
-	_push_next_dialogue_event(InteractionMode.PSYCHOLOGICAL)
 	if spot_manager != null:
 		spot_manager.start()
 	_set_interaction_mode(interaction_mode, true)
@@ -1168,7 +1188,7 @@ func _on_spot_telemetry_updated(telemetry: Dictionary) -> void:
 		return
 	_last_spot_telemetry = telemetry
 	_track_safe_word_threshold()
-	if debug_overlay != null:
+	if debug_overlay != null and debug_overlay.visible:
 		debug_overlay.sync_live_readout(get_debug_state())
 
 
@@ -1217,12 +1237,14 @@ func _show_pending_safe_word_after_spot(preserve_note_audio: bool = false) -> vo
 # ---------------------------------------------------------------------------
 
 func _on_psychological_dialogue_timer_timeout(generation: int) -> void:
-	_advance_psychological_dialogue(generation)
+	if _group_gap_active:
+		_advance_psychological_dialogue(generation)
 
 func _on_dialogue_bubble_advance_requested() -> void:
 	if not pending_ending_type.is_empty():
 		return
-	if not dialogue_panel.current_speech_bubble.is_visible_in_tree():
+	if _group_gap_active:
+		_advance_psychological_dialogue(_reading_step_generation)
 		return
 	if dialogue_panel.current_speech_bubble.is_streaming():
 		dialogue_panel.current_speech_bubble.finish_dialogue_stream()
@@ -1249,7 +1271,7 @@ func _advance_psychological_dialogue(generation: int) -> void:
 		dialogue_panel.hide_current_line()
 		_clear_dialogue_expression()
 		_start_psychological_dialogue_timer(
-			randf_range(Config.PSYCHOLOGICAL_GROUP_GAP_MIN, Config.PSYCHOLOGICAL_GROUP_GAP_MAX), true
+			Config.PSYCHOLOGICAL_GROUP_GAP_SECONDS, true
 		)
 	else:
 		_push_next_dialogue_event(InteractionMode.PSYCHOLOGICAL)
@@ -1313,7 +1335,7 @@ func _on_choice_timeout() -> void:
 		var penalty := maxf(0.0, active_phase_config.choice_timeout_emotional_penalty)
 		arousal_model.apply_emotional(-penalty)
 	_start_psychological_dialogue_timer(
-		randf_range(Config.PSYCHOLOGICAL_GROUP_GAP_MIN, Config.PSYCHOLOGICAL_GROUP_GAP_MAX), true
+		Config.PSYCHOLOGICAL_GROUP_GAP_SECONDS, true
 	)
 	_update_presentation()
 
@@ -1386,14 +1408,17 @@ func _dialogue_speaker_type(authored_speaker: String) -> String:
 			return "unassigned"
 
 func _schedule_next_dialogue_message(mode: InteractionMode, displayed_text: String = "") -> void:
-	var wait_time := active_phase_config.reading_duration_for_text(displayed_text)
 	if mode == InteractionMode.PSYCHOLOGICAL:
-		wait_time = maxf(wait_time, dialogue_panel.current_speech_bubble.get_stream_duration() + 0.5)
-		_start_psychological_dialogue_timer(wait_time, false)
+		_wait_for_psychological_dialogue_click()
 		return
+	var wait_time := active_phase_config.reading_duration_for_text(displayed_text)
 	var timer := _get_dialogue_timer(mode)
 	timer.start(wait_time)
 	timer.set_paused(interaction_mode != mode)
+
+func _wait_for_psychological_dialogue_click() -> void:
+	_invalidate_reading_step()
+	_reading_step_active = true
 
 func _start_psychological_dialogue_timer(wait_time: float, group_gap: bool) -> void:
 	_invalidate_reading_step()
@@ -1604,7 +1629,6 @@ func _update_presentation() -> void:
 	_update_character_visual_state()
 	_update_bgm_state()
 	character_area.update_emotion_state(arousal_model.get_emotion_state())
-	arousal_visualization.set_values(arousal_model.physical, arousal_model.emotional, arousal_model.peak)
 	status_hud.update_values(
 		arousal_model.physical,
 		arousal_model.emotional,
@@ -1612,7 +1636,7 @@ func _update_presentation() -> void:
 	)
 	_update_score_warning_state()
 	_update_phase_debug_label()
-	if debug_overlay != null:
+	if debug_overlay != null and debug_overlay.visible:
 		debug_overlay.sync_live_readout(get_debug_state())
 
 
@@ -1638,7 +1662,7 @@ func _update_score_warning_state() -> void:
 
 	var difference: float = absf(arousal_model.physical - arousal_model.emotional)
 	var next_imbalance_active: bool = (
-		difference >= Config.SCORE_IMBALANCE_WARNING_THRESHOLD
+		difference > Config.SCORE_IMBALANCE_WARNING_THRESHOLD
 		and not is_equal_approx(arousal_model.physical, arousal_model.emotional)
 	)
 	var next_lower_mode: int = -1

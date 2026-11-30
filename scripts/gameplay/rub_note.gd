@@ -1,6 +1,7 @@
 class_name RubNote
 extends InteractionNote
 
+const CursorHitAreaClass := preload("res://scripts/gameplay/cursor_hit_area.gd")
 const HEART_TEXTURE := preload("res://assets/art/ui/gameplay/img_heart.png")
 const HINT_ORBIT_RADIUS: float = 12.0
 const HINT_ORBIT_PERIOD: float = 1.6
@@ -10,13 +11,16 @@ var valid_motion_threshold: float = 3.0
 var max_delta_per_event: float = 24.0
 var target_center: Vector2 = Vector2(212.0, 212.0)
 var target_radius: float = 104.0
+var mouse_hit_radius: float = CursorHitAreaClass.NOTE_HIT_MARGIN
 var accumulated_scrub_distance: float = 0.0
 
 var _mouse_held: bool = false
 var _active_touch_index: int = -1
 var _has_pointer_sample: bool = false
 var _last_pointer_pos: Vector2 = Vector2.ZERO
+var _pending_motion_distance: float = 0.0
 var _hint_orbit_angle: float = -PI * 0.5
+var _last_feedback_frame: int = -1
 
 @onready var friction_hint: TextureRect = $FrictionHint
 
@@ -36,6 +40,7 @@ func setup(config: Dictionary) -> void:
 	max_delta_per_event = float(config.get("max_delta_per_event", 24.0))
 	target_center = config.get("target_center", Vector2(212.0, 212.0)) as Vector2
 	target_radius = float(config.get("target_radius", 104.0))
+	mouse_hit_radius = float(config.get("mouse_hit_radius", CursorHitAreaClass.NOTE_HIT_MARGIN))
 	if is_node_ready():
 		friction_hint.size = Vector2.ONE * target_radius * 0.95
 		_update_friction_hint_position()
@@ -63,8 +68,7 @@ func is_rubbing() -> bool:
 func _input(event: InputEvent) -> void:
 	# GUI focus can belong to a sibling Control on the first visible frame.
 	# Match SlideNote's viewport route, then validate against the Rub circle.
-	if _handle_input(event, true):
-		get_viewport().set_input_as_handled()
+	_handle_input(event, true)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -82,12 +86,19 @@ func _handle_input(event: InputEvent, global_coordinates: bool) -> bool:
 			return false
 		var pointer_position := _to_local_pointer_position(mouse_button.position) if global_coordinates else mouse_button.position
 		if mouse_button.pressed:
-			if _active_touch_index < 0 and _is_inside_target(pointer_position):
+			# A new press proves an earlier release was lost (for example after
+			# leaving the window). Do not leave the old drag blocking this one.
+			if _mouse_held:
+				_stop_rubbing()
+			if _active_touch_index < 0 and _is_inside_target(pointer_position, mouse_hit_radius):
 				_mouse_held = true
+				_last_feedback_frame = -1
 				_set_pointer_sample(pointer_position)
 				_begin_interaction()
+				queue_redraw()
 				return true
 		elif _mouse_held:
+			_process_pointer_move(pointer_position)
 			_stop_rubbing()
 			return true
 		return false
@@ -101,10 +112,13 @@ func _handle_input(event: InputEvent, global_coordinates: bool) -> bool:
 		if screen_touch.pressed:
 			if not _mouse_held and _active_touch_index < 0 and _is_inside_target(pointer_position):
 				_active_touch_index = screen_touch.index
+				_last_feedback_frame = -1
 				_set_pointer_sample(pointer_position)
 				_begin_interaction()
+				queue_redraw()
 				return true
 		elif screen_touch.index == _active_touch_index:
+			_process_pointer_move(pointer_position)
 			_stop_rubbing()
 			return true
 		return false
@@ -116,46 +130,41 @@ func _handle_input(event: InputEvent, global_coordinates: bool) -> bool:
 	return false
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_MOUSE_EXIT and _mouse_held:
-		_clear_pointer_sample()
-
-
 func _draw() -> void:
-	var progress := get_progress_ratio()
 	_draw_approach_circle()
 	_draw_note_circle(
 		target_center,
 		target_radius,
-		Color(1.0, 0.73, 0.22, lerpf(0.94, 0.76, progress))
+		Color(1.0, 0.87, 0.40, 1.0) if is_rubbing() else Color(1.0, 0.73, 0.22, 0.94)
 	)
 
 
 func _process_pointer_move(new_pos: Vector2) -> void:
 	if _resolved or _suspended or not is_rubbing():
 		return
-	if not _is_inside_target(new_pos):
-		_clear_pointer_sample()
-		return
+	var hit_margin := mouse_hit_radius if _mouse_held else 0.0
 	if not _has_pointer_sample:
 		_set_pointer_sample(new_pos)
 		return
-	if not _is_inside_target(_last_pointer_pos):
-		_set_pointer_sample(new_pos)
-		return
-
-	var movement := new_pos - _last_pointer_pos
-	var raw_distance := movement.length()
+	var previous_pos := _last_pointer_pos
+	var movement := new_pos - previous_pos
 	_last_pointer_pos = new_pos
-	if raw_distance < valid_motion_threshold:
+	_pending_motion_distance += _distance_inside_target(previous_pos, new_pos, target_radius + hit_margin)
+	if _pending_motion_distance < valid_motion_threshold:
 		return
 	var remaining_distance := maxf(required_scrub_distance - accumulated_scrub_distance, 0.0)
-	var credited_distance := minf(minf(raw_distance, max_delta_per_event), remaining_distance)
+	# Both samples are inside a convex circle, so their entire connecting
+	# segment is valid. A per-event cap discards movement on low frame rates.
+	var credited_distance := minf(_pending_motion_distance, remaining_distance)
+	_pending_motion_distance = 0.0
 	if credited_distance <= 0.0:
 		return
 	accumulated_scrub_distance += credited_distance
 	audio_motion_valid.emit()
-	visual_motion.emit(movement.normalized(), credited_distance / maxf(max_delta_per_event, 0.001))
+	var frame := Engine.get_process_frames()
+	if frame != _last_feedback_frame:
+		_last_feedback_frame = frame
+		visual_motion.emit(movement.normalized(), credited_distance / maxf(max_delta_per_event, 0.001))
 	progressed.emit(credited_distance / maxf(required_scrub_distance, 0.001))
 	queue_redraw()
 	if fmod(accumulated_scrub_distance, 60.0) < credited_distance:
@@ -164,18 +173,38 @@ func _process_pointer_move(new_pos: Vector2) -> void:
 		_resolve_completed()
 
 
-func _is_inside_target(position_to_test: Vector2) -> bool:
-	return position_to_test.distance_squared_to(target_center) <= target_radius * target_radius
+func _distance_inside_target(start: Vector2, end: Vector2, radius: float) -> float:
+	var segment := end - start
+	var length_squared := segment.length_squared()
+	if length_squared <= 0.0001:
+		return 0.0
+	var offset := start - target_center
+	var projection := -offset.dot(segment) / length_squared
+	var closest_distance_squared := (offset + segment * projection).length_squared()
+	var radius_squared := radius * radius
+	if closest_distance_squared >= radius_squared:
+		return 0.0
+	var half_span := sqrt((radius_squared - closest_distance_squared) / length_squared)
+	var entry := maxf(0.0, projection - half_span)
+	var exit := minf(1.0, projection + half_span)
+	return maxf(exit - entry, 0.0) * sqrt(length_squared)
+
+
+func _is_inside_target(position_to_test: Vector2, hit_margin: float = 0.0) -> bool:
+	var hit_radius := target_radius + hit_margin
+	return position_to_test.distance_squared_to(target_center) <= hit_radius * hit_radius
 
 
 func _set_pointer_sample(position: Vector2) -> void:
 	_has_pointer_sample = true
 	_last_pointer_pos = position
+	_pending_motion_distance = 0.0
 
 
 func _clear_pointer_sample() -> void:
 	_has_pointer_sample = false
 	_last_pointer_pos = Vector2.ZERO
+	_pending_motion_distance = 0.0
 
 
 func _stop_rubbing() -> void:
@@ -183,6 +212,12 @@ func _stop_rubbing() -> void:
 	_active_touch_index = -1
 	_clear_pointer_sample()
 	_end_interaction()
+	queue_redraw()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and is_rubbing():
+		_stop_rubbing()
 
 
 func _spawn_heart_particle() -> void:

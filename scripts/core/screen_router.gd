@@ -1,7 +1,9 @@
 extends Control
 
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
+const CursorHitAreaClass := preload("res://scripts/gameplay/cursor_hit_area.gd")
 const TITLE_SCENE := preload("res://scenes/screens/TitleScreen.tscn")
+const CREDITS_SCENE := preload("res://scenes/screens/CreditsScreen.tscn")
 const WARNING_SCENE := preload("res://scenes/screens/WarningScreen.tscn")
 const OPENING_SCENE := preload("res://scenes/screens/OpeningScreen.tscn")
 const SAFE_WORD_SCENE := preload("res://scenes/screens/SafeWordScreen.tscn")
@@ -12,17 +14,20 @@ const BGM_DEFAULT := preload("res://assets/audio/bgm/default.mp3")
 const BGM_GAMEPLAY := preload("res://assets/audio/bgm/piano_gameplay.ogg")
 const BGM_ENDING := preload("res://assets/audio/bgm/ending.mp3")
 const TENTACLE_CURSOR := preload("res://assets/art/ui/gameplay/img_tentacle.png")
-# Match the 52 px gameplay checkpoint radius so the cursor and notes keep the
-# same visual scale as the viewport stretches across different window sizes.
-const TENTACLE_CURSOR_SIZE := Vector2i(104, 104)
+# Keep the native cursor at its original design size; note hit areas are tuned separately.
+const TENTACLE_CURSOR_SIZE := Vector2i(
+	int(CursorHitAreaClass.DIAMETER), int(CursorHitAreaClass.DIAMETER)
+)
 const MAX_CURSOR_SIZE := 256
 const BGM_TARGET_VOLUME_DB := -6.0
 const BGM_SILENT_VOLUME_DB := -40.0
 const BGM_CROSSFADE_DURATION := 1.0
 const SCREEN_TRANSITION_DURATION := 0.3
-const OPENING_TRANSITION_DURATION := 0.2
+const STORY_TRANSITION_DURATION := 0.8
 const ENDING_FADE_IN_DURATION := 0.55
 const SCREEN_TRANSITION_COLOR := Color(0, 0, 0, 1)
+
+enum ScreenTransition { IMMEDIATE, BLACKOUT, CONTENT_BLACKOUT }
 
 @export var midi_rest_default_open_string_pitch: int = 69
 
@@ -30,6 +35,7 @@ const SCREEN_TRANSITION_COLOR := Color(0, 0, 0, 1)
 @onready var debug_overlay = $DebugOverlay
 @onready var bg_music: AudioStreamPlayer = $BgMusic
 @onready var screen_transition_overlay: ColorRect = $ScreenTransitionOverlay
+@onready var pause_menu: PauseMenu = $PauseLayer/PauseMenu
 
 var current_screen: Control
 var current_screen_id: String = ""
@@ -62,6 +68,7 @@ func _ready() -> void:
 	debug_overlay.force_spawn_spot_requested.connect(_force_spawn_spot)
 	debug_overlay.force_complete_spot_requested.connect(_force_complete_spot)
 	debug_overlay.force_expire_spot_requested.connect(_force_expire_spot)
+	pause_menu.exit_requested.connect(get_tree().quit)
 	if screen_transition_overlay != null:
 		screen_transition_overlay.visible = false
 		screen_transition_overlay.color = Color(
@@ -75,6 +82,8 @@ func _ready() -> void:
 	_show_title()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
 	if event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F1:
 		debug_overlay.toggle()
 
@@ -84,12 +93,19 @@ func _show_title(fade_from_ending: bool = false) -> void:
 	current_screen_id = Config.SCREEN_TITLE
 	var screen := TITLE_SCENE.instantiate()
 	screen.start_pressed.connect(_show_warning)
+	screen.credits_pressed.connect(_show_credits)
 	screen.skip_pressed.connect(_show_safe_word)
 	screen.debug_requested.connect(func() -> void: debug_overlay.visible = true)
-	_swap_screen(screen, fade_from_ending)
+	_swap_screen(screen, ScreenTransition.BLACKOUT if fade_from_ending else ScreenTransition.IMMEDIATE)
 	if fade_from_ending:
 		bgm_playback_positions["default"] = 0.0
 	_play_bgm("default", fade_from_ending)
+
+func _show_credits() -> void:
+	current_screen_id = Config.SCREEN_CREDITS
+	var screen := CREDITS_SCENE.instantiate()
+	screen.back_pressed.connect(_show_title)
+	_swap_screen(screen)
 
 func _show_warning() -> void:
 	current_screen_id = Config.SCREEN_WARNING
@@ -107,7 +123,7 @@ func _show_opening() -> void:
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.skip_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
-	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true, true))
+	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
 	_swap_screen(screen)
 	_play_bgm("default", false)
 
@@ -130,7 +146,7 @@ func _resume_opening_after_safe_word(safe_word: String) -> void:
 	screen.safe_word_completed = true
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
-	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true, true))
+	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))
 	screen.skip_pressed.connect(_on_opening_skip)
 	_swap_screen(screen)
 
@@ -155,8 +171,7 @@ func _complete_direct_safe_word(safe_word: String) -> void:
 	safe_word_completed = true
 	_show_game(safe_word)
 
-func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening: bool = false, opening_already_black: bool = false) -> void:
-	var from_opening := current_screen_id == Config.SCREEN_OPENING
+func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening: bool = false) -> void:
 	current_screen_id = Config.SCREEN_GAME
 	var screen := GAME_SCENE.instantiate()
 	var trimmed_safe_word := safe_word.strip_edges()
@@ -169,20 +184,30 @@ func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening:
 	screen.ending_requested.connect(_show_ending)
 	screen.bgm_requested.connect(_on_game_bgm_requested)
 	screen.debug_overlay = debug_overlay
-	if from_opening and opening_already_black:
-		_swap_screen_with_fade_in(screen, Color.BLACK, OPENING_TRANSITION_DURATION)
-	else:
-		_swap_screen(screen, fade_from_opening, OPENING_TRANSITION_DURATION if from_opening else SCREEN_TRANSITION_DURATION)
-	debug_overlay.sync_live_readout(screen.get_debug_state())
+	screen.ready.connect(func() -> void: debug_overlay.sync_live_readout(screen.get_debug_state()))
+	_swap_screen(
+		screen,
+		ScreenTransition.CONTENT_BLACKOUT if fade_from_opening else ScreenTransition.IMMEDIATE,
+		STORY_TRANSITION_DURATION
+	)
+
+func can_open_pause_menu() -> bool:
+	if current_screen_id == Config.SCREEN_GAME or current_screen_id == Config.SCREEN_OPENING:
+		return true
+	return current_screen_id == Config.SCREEN_ENDING \
+		and current_screen != null \
+		and current_screen.has_method("is_ending_novel_active") \
+		and current_screen.is_ending_novel_active()
 
 func _show_ending(ending_type: String) -> void:
 	current_screen_id = Config.SCREEN_ENDING
 	var screen := ENDING_SCENE.instantiate()
 	screen.safe_word = current_safe_word
 	screen.set_result(ending_type)
-	screen.restart_pressed.connect(func() -> void: _show_game(current_safe_word, true))
-	screen.back_to_title_pressed.connect(func() -> void: _show_title(true))
+	screen.restart_pressed.connect(_replay_from_ending)
+	screen.back_to_title_pressed.connect(_return_to_title_from_ending)
 	_swap_screen_with_fade_in(screen, Color.WHITE if ending_type == Config.SUCCESS_ENDING else Color.BLACK)
+	bgm_playback_positions["ending"] = 0.0
 	_play_bgm("ending", true)
 	debug_overlay.sync_live_readout({
 		"screen": "%s:%s" % [Config.SCREEN_ENDING, ending_type],
@@ -197,11 +222,27 @@ func _show_ending(ending_type: String) -> void:
 		"spot_net": "-"
 	})
 
-func _swap_screen(next_screen: Control, fade_to_black: bool = false, fade_duration: float = SCREEN_TRANSITION_DURATION) -> void:
+func _replay_from_ending() -> void:
+	_reset_run_bgm_positions()
+	_show_game(current_safe_word, true)
+
+func _return_to_title_from_ending() -> void:
+	_reset_run_bgm_positions()
+	_show_title(true)
+
+func _reset_run_bgm_positions() -> void:
+	for track_key in bgm_playback_positions.keys():
+		bgm_playback_positions[track_key] = 0.0
+
+func _swap_screen(
+	next_screen: Control,
+	transition: ScreenTransition = ScreenTransition.IMMEDIATE,
+	duration: float = SCREEN_TRANSITION_DURATION
+) -> void:
 	if screen_transition_tween != null:
 		screen_transition_tween.kill()
 		screen_transition_tween = null
-	if not fade_to_black or current_screen == null or screen_transition_overlay == null:
+	if transition == ScreenTransition.IMMEDIATE or current_screen == null or screen_transition_overlay == null:
 		if screen_transition_overlay != null:
 			screen_transition_overlay.visible = false
 			screen_transition_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -222,8 +263,10 @@ func _swap_screen(next_screen: Control, fade_to_black: bool = false, fade_durati
 		screen_transition_overlay,
 		"color:a",
 		1.0,
-		fade_duration
+		duration
 	)
+	if transition == ScreenTransition.CONTENT_BLACKOUT:
+		screen_transition_tween.parallel().tween_property(current_screen, "modulate:a", 0.0, duration)
 	screen_transition_tween.tween_callback(func() -> void:
 		_swap_screen_immediately(next_screen)
 	)
@@ -231,7 +274,7 @@ func _swap_screen(next_screen: Control, fade_to_black: bool = false, fade_durati
 		screen_transition_overlay,
 		"color:a",
 		0.0,
-		fade_duration
+		duration
 	)
 	screen_transition_tween.tween_callback(func() -> void:
 		screen_transition_overlay.visible = false
@@ -262,6 +305,7 @@ func _swap_screen_with_fade_in(next_screen: Control, fade_color: Color, fade_dur
 
 func _swap_screen_immediately(next_screen: Control) -> void:
 	if current_screen != null:
+		current_screen.hide()
 		current_screen.queue_free()
 	current_screen = next_screen
 	screen_container.add_child(current_screen)

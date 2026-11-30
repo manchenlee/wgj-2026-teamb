@@ -1,16 +1,18 @@
 class_name SlideNote
 extends InteractionNote
 
+const CursorHitAreaClass := preload("res://scripts/gameplay/cursor_hit_area.gd")
+const NoteInputSamplingClass := preload("res://scripts/gameplay/note_input_sampling.gd")
 const HEART_TEXTURE := preload("res://assets/art/ui/gameplay/img_heart.png")
-const NOTE_LABEL_FONT := preload("res://assets/fonts/ShipporiMincho-Bold.ttf")
+const NOTE_LABEL_FONT := preload("res://assets/fonts/GenRyuMin2TW-B.otf")
 const SLIDE_COLOR := Color("#85CCFFE0")
 const SLIDE_COMPLETED_COLOR := Color("#85CCFFF5")
-
-static var _precision_input_users: int = 0
-static var _previous_accumulated_input: bool = true
+const HEAD_NOTE_ACCENT := Color("#DC4DBB")
+const COMPLETED_FADE_DURATION: float = 0.16
 
 var checkpoint_radius: float = 40.0
 var checkpoints: PackedVector2Array = PackedVector2Array()
+var mouse_hit_radius: float = CursorHitAreaClass.NOTE_HIT_MARGIN
 
 var _next_checkpoint_index: int = 0
 var _armed: bool = false
@@ -19,32 +21,45 @@ var _last_pointer_pos: Vector2 = Vector2.ZERO
 var _pointer_was_inside_target: bool = false
 var _mouse_held: bool = false
 var _active_touch_index: int = -1
+var _precision_input_active: bool = false
+var _checkpoint_fade_remaining: PackedFloat32Array = PackedFloat32Array()
 
 
 func _ready() -> void:
-	if _precision_input_users == 0:
-		_previous_accumulated_input = Input.use_accumulated_input
-		Input.use_accumulated_input = false
-	_precision_input_users += 1
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	super._ready()
 
 
 func _exit_tree() -> void:
-	_precision_input_users -= 1
-	if _precision_input_users == 0:
-		Input.use_accumulated_input = _previous_accumulated_input
+	if _precision_input_active:
+		NoteInputSamplingClass.release()
+		_precision_input_active = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT and is_dragging():
+		_stop_dragging()
 
 
 func setup(config: Dictionary) -> void:
 	super.setup(config)
 	checkpoint_radius = float(config.get("checkpoint_radius", 40.0))
+	mouse_hit_radius = float(config.get("mouse_hit_radius", CursorHitAreaClass.NOTE_HIT_MARGIN))
 	var configured_checkpoints: Variant = config.get("checkpoints", PackedVector2Array())
 	if configured_checkpoints is PackedVector2Array:
 		checkpoints = configured_checkpoints
 	elif configured_checkpoints is Array:
 		checkpoints = PackedVector2Array(configured_checkpoints)
+	_checkpoint_fade_remaining.resize(checkpoints.size())
+	_checkpoint_fade_remaining.fill(0.0)
 	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	for index in range(_checkpoint_fade_remaining.size()):
+		if _checkpoint_fade_remaining[index] > 0.0:
+			_checkpoint_fade_remaining[index] = maxf(_checkpoint_fade_remaining[index] - delta, 0.0)
 
 
 func get_progress_ratio() -> float:
@@ -74,10 +89,13 @@ func _input(event: InputEvent) -> void:
 			return
 		var local_position := _to_local_pointer_position(mouse_button.position)
 		if mouse_button.pressed:
+			if _mouse_held:
+				_stop_dragging()
 			if _active_touch_index < 0:
 				_start_drag(local_position, -1)
 		else:
 			if _mouse_held:
+				_process_pointer_move(local_position)
 				_stop_dragging()
 		return
 	if event is InputEventMouseMotion:
@@ -93,6 +111,7 @@ func _input(event: InputEvent) -> void:
 			if not _mouse_held and _active_touch_index < 0:
 				_start_drag(local_position, screen_touch.index)
 		elif screen_touch.index == _active_touch_index:
+			_process_pointer_move(local_position)
 			_stop_dragging()
 		return
 	if event is InputEventScreenDrag:
@@ -109,17 +128,25 @@ func _draw() -> void:
 
 	for index in range(checkpoints.size() - 1):
 		var segment_completed := _armed and index < _next_checkpoint_index - 1
-		var line_color := SLIDE_COMPLETED_COLOR if segment_completed else Color("#85CCFFB8")
+		var segment_alpha := _checkpoint_alpha(index)
+		if segment_alpha <= 0.0:
+			continue
+		var line_color := SLIDE_COMPLETED_COLOR if segment_completed else SLIDE_COLOR
+		line_color.a = 0.5 * segment_alpha
 		draw_line(checkpoints[index], checkpoints[index + 1], line_color, checkpoint_radius * 2.0, true)
 
 	var target_index := _get_target_index()
 	for index in range(checkpoints.size()):
+		var checkpoint_alpha := _checkpoint_alpha(index)
+		if checkpoint_alpha <= 0.0:
+			continue
 		var is_completed := _armed if index == 0 else _armed and index < _next_checkpoint_index
 		var is_current := index == target_index
 		var fill_color := SLIDE_COMPLETED_COLOR if is_completed else SLIDE_COLOR
 		if is_current:
 			fill_color = SLIDE_COMPLETED_COLOR
-		_draw_note_circle(checkpoints[index], checkpoint_radius, fill_color)
+		var accent_color := HEAD_NOTE_ACCENT if index == target_index else Color.WHITE
+		_draw_note_circle(checkpoints[index], checkpoint_radius, fill_color, checkpoint_alpha, accent_color)
 		var font_size := maxi(16, int(round(checkpoint_radius * 0.58)))
 		var label_size := NOTE_LABEL_FONT.get_string_size(
 			"slide", HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size
@@ -131,27 +158,41 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1.0,
 			font_size,
-			Color.WHITE
+			Color(accent_color.r, accent_color.g, accent_color.b, checkpoint_alpha)
 		)
+
+
+func _checkpoint_alpha(index: int) -> float:
+	if not _armed or index >= _next_checkpoint_index:
+		return 1.0
+	return _checkpoint_fade_remaining[index] / COMPLETED_FADE_DURATION
+
 
 func _process_pointer_move(new_pos: Vector2) -> void:
 	if _resolved or _suspended or not is_dragging() or checkpoints.size() < 2:
 		return
+	var hit_margin := mouse_hit_radius if _mouse_held else 0.0
 	if not _has_pointer_sample:
 		_has_pointer_sample = true
 		_last_pointer_pos = new_pos
-		_pointer_was_inside_target = _is_inside_target(new_pos)
+		_pointer_was_inside_target = _is_inside_target(new_pos, hit_margin)
 		return
 
 	var previous_pos := _last_pointer_pos
 	_last_pointer_pos = new_pos
+	# A newly selected checkpoint can already contain the pointer when hit
+	# areas overlap. Count that checkpoint on the next drag sample instead of
+	# waiting for the pointer to leave and enter it again.
+	if _pointer_was_inside_target:
+		_activate_current_target()
+		_pointer_was_inside_target = false
 	var last_crossing_fraction := -1.0
 	while not _resolved:
 		var target_index := _get_target_index()
 		if target_index < 0 or target_index >= checkpoints.size():
 			break
 		var crossing_fraction := _segment_circle_entry_fraction(
-			previous_pos, new_pos, checkpoints[target_index], checkpoint_radius
+			previous_pos, new_pos, checkpoints[target_index], checkpoint_radius + hit_margin
 		)
 		if _pointer_was_inside_target or crossing_fraction < 0.0 \
 				or crossing_fraction < last_crossing_fraction:
@@ -160,7 +201,7 @@ func _process_pointer_move(new_pos: Vector2) -> void:
 		_activate_current_target()
 		# The next target must be entered after this one on the same motion segment.
 		_pointer_was_inside_target = false
-	_pointer_was_inside_target = _is_inside_target(new_pos)
+	_pointer_was_inside_target = _is_inside_target(new_pos, hit_margin)
 
 
 func _activate_current_target() -> void:
@@ -168,6 +209,7 @@ func _activate_current_target() -> void:
 	if not _armed:
 		_armed = true
 		_next_checkpoint_index = 1
+		_checkpoint_fade_remaining[0] = COMPLETED_FADE_DURATION
 		audio_note_reached.emit()
 		_restart_lifetime()
 		queue_redraw()
@@ -176,6 +218,7 @@ func _activate_current_target() -> void:
 	if _next_checkpoint_index <= 0 or _next_checkpoint_index >= checkpoints.size():
 		return
 	_next_checkpoint_index += 1
+	_checkpoint_fade_remaining[_next_checkpoint_index - 1] = COMPLETED_FADE_DURATION
 	audio_note_reached.emit()
 	var segment_direction := (checkpoints[_next_checkpoint_index - 1] - checkpoints[_next_checkpoint_index - 2]).normalized()
 	visual_motion.emit(segment_direction, 1.0)
@@ -210,11 +253,12 @@ func _get_approach_color() -> Color:
 	return SLIDE_COMPLETED_COLOR
 
 
-func _is_inside_target(position_to_test: Vector2) -> bool:
+func _is_inside_target(position_to_test: Vector2, hit_margin: float = 0.0) -> bool:
 	var target_index := _get_target_index()
 	if target_index < 0 or target_index >= checkpoints.size():
 		return false
-	return position_to_test.distance_squared_to(checkpoints[target_index]) <= checkpoint_radius * checkpoint_radius
+	var hit_radius := checkpoint_radius + hit_margin
+	return position_to_test.distance_squared_to(checkpoints[target_index]) <= hit_radius * hit_radius
 
 
 func _segment_circle_entry_fraction(
@@ -255,33 +299,40 @@ func _on_resumed() -> void:
 
 
 func _start_drag(local_position: Vector2, touch_index: int) -> void:
-	if is_dragging() or checkpoints.is_empty() or not _is_inside_drag_start(local_position):
+	var hit_margin := mouse_hit_radius if touch_index < 0 else 0.0
+	if is_dragging() or checkpoints.is_empty() or not _is_inside_drag_start(local_position, hit_margin):
 		return
 	_mouse_held = touch_index < 0
 	_active_touch_index = touch_index
+	NoteInputSamplingClass.acquire()
+	_precision_input_active = true
 	_has_pointer_sample = true
 	_last_pointer_pos = local_position
-	_pointer_was_inside_target = _is_inside_target(local_position)
+	_pointer_was_inside_target = _is_inside_target(local_position, hit_margin)
 	_begin_interaction()
 	if not _armed:
 		_activate_current_target()
-		_pointer_was_inside_target = _is_inside_target(local_position)
+		_pointer_was_inside_target = _is_inside_target(local_position, hit_margin)
 	elif _pointer_was_inside_target:
 		# Pressing the next unvisited checkpoint resumes at that checkpoint.
 		_activate_current_target()
-		_pointer_was_inside_target = _is_inside_target(local_position)
+		_pointer_was_inside_target = _is_inside_target(local_position, hit_margin)
 
 
 func _stop_dragging() -> void:
 	_mouse_held = false
 	_active_touch_index = -1
+	if _precision_input_active:
+		NoteInputSamplingClass.release()
+		_precision_input_active = false
 	_clear_pointer_sample()
 	_end_interaction()
 
 
-func _is_inside_drag_start(position_to_test: Vector2) -> bool:
+func _is_inside_drag_start(position_to_test: Vector2, hit_margin: float = 0.0) -> bool:
+	var hit_radius := checkpoint_radius + hit_margin
 	if not _armed:
-		return position_to_test.distance_squared_to(checkpoints[0]) <= checkpoint_radius * checkpoint_radius
+		return position_to_test.distance_squared_to(checkpoints[0]) <= hit_radius * hit_radius
 	if _next_checkpoint_index <= 0 or _next_checkpoint_index >= checkpoints.size():
 		return false
 	# A released drag can resume anywhere on the unfinished segment.
@@ -290,10 +341,10 @@ func _is_inside_drag_start(position_to_test: Vector2) -> bool:
 	var segment := segment_end - segment_start
 	var segment_length_squared := segment.length_squared()
 	if segment_length_squared <= 0.0001:
-		return position_to_test.distance_squared_to(segment_start) <= checkpoint_radius * checkpoint_radius
+		return position_to_test.distance_squared_to(segment_start) <= hit_radius * hit_radius
 	var projection := clampf((position_to_test - segment_start).dot(segment) / segment_length_squared, 0.0, 1.0)
 	var closest_point := segment_start + segment * projection
-	return position_to_test.distance_squared_to(closest_point) <= checkpoint_radius * checkpoint_radius
+	return position_to_test.distance_squared_to(closest_point) <= hit_radius * hit_radius
 
 
 func _to_local_pointer_position(global_position: Vector2) -> Vector2:
