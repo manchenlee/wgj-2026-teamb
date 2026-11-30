@@ -68,7 +68,9 @@ func _run() -> void:
 		if step == 3:
 			assert(overlay._heading.text == "分數條")
 			assert(overlay._next_button.text == "回到故事")
-			assert(game.interaction_mode == game.InteractionMode.PHYSIOLOGICAL)
+			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
+			assert(game.dialogue_panel.visible)
+			assert(game.choice_panel._choice_data.size() == 2)
 	for step in [2, 1, 0]:
 		overlay._previous_button.pressed.emit()
 		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout

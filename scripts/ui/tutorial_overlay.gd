@@ -158,16 +158,16 @@ func _animate_step_change(card_from: Vector2, hole_from: Rect2) -> void:
 func _show_step() -> void:
 	_clear_samples()
 	_previous_button.visible = _step > 0
-	var psychological := _step == 2
+	var psychological := _step >= 2
 	_game._set_interaction_mode(0 if psychological else 1)
 	_game.psychological_dialogue_timer.stop()
 	_game.choice_timeout_timer.stop()
 	_game.dialogue_panel.visible = psychological
 	_game.choice_panel.visible = psychological
-	if psychological:
+	if _step == 2:
 		_show_feedback_sample()
 		_layout_after_choices()
-	else:
+	elif not psychological:
 		_game.dialogue_panel.clear_history()
 		_game.choice_panel.clear_choices()
 	if _step < _tutorial_steps.size() and _tutorial_steps[_step] is Dictionary:
