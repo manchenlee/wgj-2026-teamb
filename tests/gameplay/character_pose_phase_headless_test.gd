@@ -31,8 +31,8 @@ func _run() -> void:
         var sitting_profile = POSE_PROFILE.new(phase)
         for index in range(3):
             var tail_number: int = [2, 1, 3][index]
-            _check(sitting_profile.get_tail_frame_paths()[index].ends_with("tail_%d.png" % tail_number), "Phase %d uses the wrong tail at stage %d." % [phase, index])
-            _check(sitting_profile.get_tail_tentacle_paths()[index][0].ends_with("tail_%d_1.png" % tail_number), "Phase %d uses the wrong tail tentacle at stage %d." % [phase, index])
+            _check(sitting_profile.get_tail_frame_paths()[index].ends_with("tail_%d.tres" % tail_number), "Phase %d uses the wrong tail at stage %d." % [phase, index])
+            _check(sitting_profile.get_tail_tentacle_paths()[index][0].ends_with("tail_%d_1.tres" % tail_number), "Phase %d uses the wrong tail tentacle at stage %d." % [phase, index])
     for phase in range(1, 5):
         var profile = POSE_PROFILE.new(phase)
         _check(profile.get_tail_frame_paths().size() == 3, "Phase %d tail is not mapped to three frames." % phase)
@@ -64,17 +64,17 @@ func _run() -> void:
     game._sync_physiological_visual_band()
     game._advance_tail_animation(0.1)
     _check(game._tail_frame_index == 0, "Score below 15 did not select the first sitting tail stage.")
-    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_2.png"), "Score below 15 did not show tail_2.")
+    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_2.tres"), "Score below 15 did not show tail_2.")
     _check(game.tentacle_layer._tail_tracks[0]["layer"].texture.resource_path.contains("tail_2_"), "Score below 15 did not show the tail_2 tentacle.")
     _check(game.current_presentation_phase == 1, "Physiology decay regressed the pose.")
     game.arousal_model.physical = 15.0
     game._advance_tail_animation(0.1)
-    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_1.png"), "Score 15 did not show tail_1.")
+    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_1.tres"), "Score 15 did not show tail_1.")
     _check(game.tentacle_layer._tail_tracks[1]["layer"].texture.resource_path.contains("tail_1_"), "Score 15 did not show the tail_1 tentacle.")
     game.arousal_model.physical = 20.0
     game._advance_tail_animation(0.1)
     _check(game._tail_frame_index == 2, "Score 20 did not select the third sitting tail stage.")
-    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_3.png"), "Score 20 did not show tail_3.")
+    _check(game.pose_tail_layer.texture.resource_path.ends_with("tail_3.tres"), "Score 20 did not show tail_3.")
     _check(game.tentacle_layer._tail_tracks[2]["layer"].texture.resource_path.contains("tail_3_"), "Score 20 did not show the tail_3 tentacle.")
     for step in range(30):
         game.tentacle_layer.advance(0.15)
@@ -106,9 +106,9 @@ func _run() -> void:
         for track in game.tentacle_layer._tracks + game.tentacle_layer._tail_tracks:
             _check(track["layer"].visible, "A lying tentacle disappeared while animating.")
         for track in game.tentacle_layer._tail_tracks:
-            _check(track["layer"].texture.resource_path.ends_with("_%d.png" % (game._tail_frame_index + 1)),
+            _check(track["layer"].texture.resource_path.ends_with("_%d.tres" % (game._tail_frame_index + 1)),
                 "A lying tail tentacle frame lost sync with the base tail.")
-    _check(game.active_character_profile.get_shooting_tail_path().ends_with("tail_shooting.png"), "Lying shooting tail is unavailable.")
+    _check(game.active_character_profile.get_shooting_tail_path().ends_with("tail_shooting.tres"), "Lying shooting tail is unavailable.")
     game.set_shooting_tail_active(true)
     _check(game.pose_tail_layer.texture != null, "Shooting tail was not displayed by the presentation API.")
     game.set_shooting_tail_active(false)

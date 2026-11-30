@@ -402,7 +402,7 @@ func _test_physical_100_endings_hold_shooting_tail() -> void:
 		game._check_ending()
 		_assert(game.current_presentation_phase == 4, "Physical 100 did not reach Phase 4.")
 		_assert(game.shooting_tail_active, "%s did not switch to tail state 4." % entry[1])
-		_assert(game.pose_tail_layer.texture.resource_path.ends_with("tail_shooting.png"), "%s did not show the shooting tail." % entry[1])
+		_assert(game.pose_tail_layer.texture.resource_path.ends_with("tail_shooting.tres"), "%s did not show the shooting tail." % entry[1])
 		_assert(not game.phase_transition_overlay.visible, "%s faded before the tail hold." % entry[1])
 		await create_timer(CONTROLLER_SCRIPT.ENDING_SHOOTING_TAIL_HOLD_SECONDS / 2.0).timeout
 		_assert(not game.phase_transition_overlay.visible, "%s hid tail state 4 during its visible hold." % entry[1])

@@ -30,7 +30,7 @@ func _test_expression_inheritance() -> void:
 	opening._advance_script()
 	_check(_step_id(opening) == "r19" and opening._current_expression == "neutral_talking", "Opening expression did not carry to the next dialogue.")
 	var texture: Texture2D = opening._base_sprite.texture
-	_check(texture != null and texture.resource_path.ends_with("/neutral_talking.png"), "Inherited opening expression did not display its image.")
+	_check(texture != null and texture.resource_path.ends_with("/neutral_talking.tres"), "Inherited opening expression did not display its image.")
 	_advance_to(opening, "r20")
 	_check(opening._current_expression == "neutral", "Explicit opening expression did not replace the inherited expression.")
 	opening.queue_free()

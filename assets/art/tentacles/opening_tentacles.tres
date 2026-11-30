@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/tentacles/opening_tentacles.png" id="1_crop"]
+
+[resource]
+atlas = ExtResource("1_crop")
+region = Rect2(0, 0, 1440, 348)
+margin = Rect2(0, 357, 0, 676)

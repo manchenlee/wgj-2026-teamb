@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/tentacles/lying/tail_right_1.png" id="1_crop"]
+
+[resource]
+atlas = ExtResource("1_crop")
+region = Rect2(0, 0, 165, 140)
+margin = Rect2(541, 518, 1275, 884)

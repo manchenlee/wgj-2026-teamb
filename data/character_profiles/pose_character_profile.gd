@@ -92,9 +92,9 @@ func get_tail_frame_paths() -> Array[String]:
 	if pose_name == "sitting":
 		var paths: Array[String] = []
 		for stage in SITTING_TAIL_STAGE_ORDER:
-			paths.append(root + "tail_%d.png" % stage)
+			paths.append(root + "tail_%d.tres" % stage)
 		return paths
-	return [root + "tail_1.png", root + "tail_2.png", root + "tail_3.png"]
+	return [root + "tail_1.tres", root + "tail_2.tres", root + "tail_3.tres"]
 
 func get_tentacle_part_paths() -> Array:
 	var paths: Array = []
@@ -102,7 +102,7 @@ func get_tentacle_part_paths() -> Array:
 	for part in range(1, part_count + 1):
 		var frames: Array[String] = []
 		for frame in range(1, 4):
-			frames.append("res://assets/art/tentacles/%s/part_%d_%d.png" % [pose_name, part, frame])
+			frames.append("res://assets/art/tentacles/%s/part_%d_%d.tres" % [pose_name, part, frame])
 		paths.append(frames)
 	return paths
 
@@ -112,13 +112,13 @@ func get_tail_tentacle_paths() -> Array:
 		for stage in SITTING_TAIL_STAGE_ORDER:
 			var frames: Array[String] = []
 			for frame in range(1, 4):
-				frames.append("res://assets/art/tentacles/sitting/tail_%d_%d.png" % [stage, frame])
+				frames.append("res://assets/art/tentacles/sitting/tail_%d_%d.tres" % [stage, frame])
 			paths.append(frames)
 	elif pose_name == "lying":
 		for side in ["left", "center", "right"]:
 			var frames: Array[String] = []
 			for frame in range(1, 4):
-				frames.append("res://assets/art/tentacles/lying/tail_%s_%d.png" % [side, frame])
+				frames.append("res://assets/art/tentacles/lying/tail_%s_%d.tres" % [side, frame])
 			paths.append(frames)
 	return paths
 
@@ -127,5 +127,5 @@ func get_interaction_mask_path() -> String:
 
 func get_shooting_tail_path() -> String:
 	if pose_name == "lying":
-		return "res://assets/art/character/lying/tail_shooting.png"
+		return "res://assets/art/character/lying/tail_shooting.tres"
 	return ""

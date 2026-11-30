@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/character/sitting/tail_1.png" id="1_crop"]
+
+[resource]
+atlas = ExtResource("1_crop")
+region = Rect2(0, 0, 200, 216)
+margin = Rect2(652, 641, 1240, 808)

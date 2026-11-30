@@ -14,7 +14,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -29,7 +29,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -44,7 +44,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -59,7 +59,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -74,7 +74,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -89,7 +89,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -104,7 +104,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -119,7 +119,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -134,7 +134,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -149,7 +149,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -163,7 +163,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -177,7 +177,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_2.png"
+                "path": "res://assets/art/character/sitting/tail_2.tres"
               }
             ]
           }
@@ -198,7 +198,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -213,7 +213,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -228,7 +228,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -243,7 +243,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -258,7 +258,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -273,7 +273,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -288,7 +288,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -303,7 +303,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -317,7 +317,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -332,7 +332,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -347,7 +347,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -361,7 +361,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -375,7 +375,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -389,7 +389,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -410,7 +410,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -425,7 +425,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -440,7 +440,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -455,7 +455,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -470,7 +470,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -485,7 +485,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -500,7 +500,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -514,7 +514,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -529,7 +529,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -544,7 +544,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -559,7 +559,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -574,7 +574,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -588,7 +588,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -602,7 +602,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -616,7 +616,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -630,7 +630,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -651,7 +651,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -666,7 +666,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -681,7 +681,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -695,7 +695,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -710,7 +710,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -725,7 +725,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -740,7 +740,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -755,7 +755,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -769,7 +769,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -783,7 +783,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -798,7 +798,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -813,7 +813,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -828,7 +828,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -842,7 +842,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_3.png"
+                "path": "res://assets/art/character/sitting/tail_3.tres"
               }
             ]
           }
@@ -863,7 +863,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -878,7 +878,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -893,7 +893,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -907,7 +907,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -922,7 +922,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -937,7 +937,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -952,7 +952,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -966,7 +966,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
@@ -981,7 +981,7 @@
             "layers": [
               {
                 "id": "tail",
-                "path": "res://assets/art/character/sitting/tail_1.png"
+                "path": "res://assets/art/character/sitting/tail_1.tres"
               }
             ]
           }
