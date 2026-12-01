@@ -165,8 +165,9 @@ assets/theme/dialogue_theme.tres
 
 `art/ui/gameplay/` 內這批素材依 1920×1080 參考稿分工如下：
 
-- `btn_talk_clicked.png`、`btn_talk_unclicked.png`、`btn_talk_warning.png`：心理／對話模式按鈕的選取、未選取、失衡警告狀態。
-- `btn_music_clicked.png`、`btn_music_unclicked.png`、`btn_music_warning.png`：生理／調音模式按鈕的選取、未選取、失衡警告狀態。
+- `btn_talk_normal.png`、`btn_music_normal.png`：目前模式的大型文字按鈕。
+- `dialogue_badge_no_text.png`、`tuning_badge_no_text.png`：另一模式的小型無文字按鈕。
+- `warning.png`：數值失衡時疊在較低模式按鈕右上角的警示圖。
 - `img_score.png`：遊戲畫面左上角整體興奮度計量圖示，搭配橫向進度條與 `/100` 數值。
 - `img_dialogue.png`：心理階段下方角色台詞框。
 - `btn_choose.png`、`btn_unchoose.png`：心理階段對話選項的 hover／按下與一般狀態。

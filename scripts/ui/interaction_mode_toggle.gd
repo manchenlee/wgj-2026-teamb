@@ -5,9 +5,9 @@ signal toggle_requested()
 
 const PSYCHOLOGICAL_MODE := 0
 const PHYSIOLOGICAL_MODE := 1
-const TALK_CLICKED := preload("res://assets/art/ui/gameplay/btn_talk_clicked.png")
+const TALK_NORMAL := preload("res://assets/art/ui/gameplay/btn_talk_normal.png")
 const TALK_BADGE := preload("res://assets/art/ui/gameplay/dialogue_badge_no_text.png")
-const MUSIC_CLICKED := preload("res://assets/art/ui/gameplay/btn_music_clicked.png")
+const MUSIC_NORMAL := preload("res://assets/art/ui/gameplay/btn_music_normal.png")
 const MUSIC_BADGE := preload("res://assets/art/ui/gameplay/tuning_badge_no_text.png")
 const CURRENT_POSITION := Vector2(26.0, 67.0)
 const CURRENT_SIZE := Vector2(148.0, 148.0)
@@ -37,6 +37,8 @@ const WARNING_SCALE_MAX := 1.08
 @onready var key_letter: Label = $SwitchHintGroup/ToggleButton/KeyLetter
 @onready var talk_button: TextureButton = $TalkButton
 @onready var music_button: TextureButton = $MusicButton
+@onready var talk_warning_overlay: TextureRect = $TalkButton/WarningOverlay
+@onready var music_warning_overlay: TextureRect = $MusicButton/WarningOverlay
 
 var _interaction_mode: int = PHYSIOLOGICAL_MODE
 var _imbalance_warning_active: bool = false
@@ -61,9 +63,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_warning_pulse_time += delta
 	var pulse_ratio := (cos(_warning_pulse_time * WARNING_PULSE_SPEED) + 1.0) * 0.5
-	var warning_button := talk_button if _lower_score_mode == PSYCHOLOGICAL_MODE else music_button
-	warning_button.modulate.a = lerpf(WARNING_ALPHA_MIN, WARNING_ALPHA_MAX, pulse_ratio)
-	warning_button.scale = Vector2.ONE * lerpf(WARNING_SCALE_MIN, WARNING_SCALE_MAX, pulse_ratio)
+	var warning_overlay := talk_warning_overlay if _lower_score_mode == PSYCHOLOGICAL_MODE else music_warning_overlay
+	warning_overlay.modulate.a = lerpf(WARNING_ALPHA_MIN, WARNING_ALPHA_MAX, pulse_ratio)
+	warning_overlay.scale = Vector2.ONE * lerpf(WARNING_SCALE_MIN, WARNING_SCALE_MAX, pulse_ratio)
 
 
 func set_interaction_mode(mode: int) -> void:
@@ -114,10 +116,7 @@ func _on_toggle_button_pressed() -> void:
 func _animate_switch(previous_mode: int) -> void:
 	set_process(false)
 	_set_q_switching(true)
-	talk_button.modulate = Color.WHITE
-	music_button.modulate = Color.WHITE
-	talk_button.scale = Vector2.ONE
-	music_button.scale = Vector2.ONE
+	_reset_warning_overlays()
 	_apply_textures(previous_mode)
 	var current_button := music_button if previous_mode == PHYSIOLOGICAL_MODE else talk_button
 	var other_button := talk_button if previous_mode == PHYSIOLOGICAL_MODE else music_button
@@ -150,11 +149,16 @@ func _sync_presentation() -> void:
 	switch_hint_group.position = _switch_hint_position
 	for button: TextureButton in [talk_button, music_button]:
 		button.disabled = false
-		button.modulate = Color.WHITE
-		button.scale = Vector2.ONE
-		button.pivot_offset = button.size * 0.5
+	_reset_warning_overlays()
 	_apply_textures(_interaction_mode)
-	set_process(_imbalance_warning_active and _lower_score_mode != _interaction_mode)
+	set_process(_imbalance_warning_active)
+
+
+func _reset_warning_overlays() -> void:
+	for overlay: TextureRect in [talk_warning_overlay, music_warning_overlay]:
+		overlay.modulate = Color.WHITE
+		overlay.scale = Vector2.ONE
+		overlay.pivot_offset = overlay.size * 0.5
 
 
 func _calculate_vertical_layout() -> void:
@@ -196,11 +200,17 @@ func _set_q_switching(switching: bool) -> void:
 
 func _apply_textures(current_mode: int) -> void:
 	var talk_is_current := current_mode == PSYCHOLOGICAL_MODE
-	talk_button.texture_normal = TALK_CLICKED if talk_is_current else TALK_BADGE
-	talk_button.texture_hover = TALK_CLICKED if talk_is_current else TALK_BADGE
-	talk_button.texture_pressed = TALK_CLICKED if talk_is_current else TALK_BADGE
-	music_button.texture_normal = MUSIC_BADGE if talk_is_current else MUSIC_CLICKED
-	music_button.texture_hover = MUSIC_BADGE if talk_is_current else MUSIC_CLICKED
-	music_button.texture_pressed = MUSIC_BADGE if talk_is_current else MUSIC_CLICKED
+	var talk_is_lower := _imbalance_warning_active and _lower_score_mode == PSYCHOLOGICAL_MODE
+	var music_is_lower := _imbalance_warning_active and _lower_score_mode == PHYSIOLOGICAL_MODE
+	var talk_texture: Texture2D = TALK_NORMAL if talk_is_current else TALK_BADGE
+	var music_texture: Texture2D = MUSIC_BADGE if talk_is_current else MUSIC_NORMAL
+	talk_button.texture_normal = talk_texture
+	talk_button.texture_hover = talk_texture
+	talk_button.texture_pressed = talk_texture
+	music_button.texture_normal = music_texture
+	music_button.texture_hover = music_texture
+	music_button.texture_pressed = music_texture
+	talk_warning_overlay.visible = talk_is_lower
+	music_warning_overlay.visible = music_is_lower
 	talk_button.tooltip_text = "目前：對話模式（Q 切換）" if talk_is_current else "切換至對話模式（Q）"
 	music_button.tooltip_text = "切換至調音模式（Q）" if talk_is_current else "目前：調音模式（Q 切換）"

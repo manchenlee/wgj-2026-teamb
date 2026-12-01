@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ujmu6hskb3y6"
-path="res://.godot/imported/btn_music_clicked.png-729c3e791c6b35bc90e8fe1faf6565fe.ctex"
+uid="uid://coe5xieffnivp"
+path="res://.godot/imported/img_tentacle_preview.png-49127f0573d20ea9b335a6354b38e1ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/gameplay/btn_music_clicked.png"
-dest_files=["res://.godot/imported/btn_music_clicked.png-729c3e791c6b35bc90e8fe1faf6565fe.ctex"]
+source_file="res://assets/art/ui/gameplay/img_tentacle_preview.png"
+dest_files=["res://.godot/imported/img_tentacle_preview.png-49127f0573d20ea9b335a6354b38e1ae.ctex"]
 
 [params]
 

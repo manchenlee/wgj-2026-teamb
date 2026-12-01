@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/interaction_mode_toggle.gd" id="1_toggle"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/btn_talk_clicked.png" id="2_talk_clicked"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/btn_music_clicked.png" id="4_music_clicked"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/btn_music_normal.png" id="4_music_normal"]
 [ext_resource type="FontFile" path="res://assets/fonts/GenRyuMin2TW-B.otf" id="8_bold"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/dialogue_badge_no_text.png" id="9_talk_badge"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/tuning_badge_no_text.png" id="10_music_badge"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/gameplay/warning.png" id="11_warning"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q_key"]
 bg_color = Color(0, 0, 0, 0)
@@ -39,6 +39,17 @@ ignore_texture_size = true
 stretch_mode = 0
 tooltip_text = "切換至對話模式（Q）"
 
+[node name="WarningOverlay" type="TextureRect" parent="TalkButton"]
+visible = false
+layout_mode = 0
+anchor_left = 0.416667
+anchor_top = 0.017391
+anchor_right = 1.016667
+anchor_bottom = 0.617391
+mouse_filter = 2
+texture = ExtResource("11_warning")
+expand_mode = 1
+
 [node name="MusicButton" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = 26.0
@@ -47,12 +58,23 @@ offset_right = 174.0
 offset_bottom = 215.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("4_music_clicked")
-texture_hover = ExtResource("4_music_clicked")
-texture_pressed = ExtResource("4_music_clicked")
+texture_normal = ExtResource("4_music_normal")
+texture_hover = ExtResource("4_music_normal")
+texture_pressed = ExtResource("4_music_normal")
 ignore_texture_size = true
 stretch_mode = 0
 tooltip_text = "切換至對話模式（Q）"
+
+[node name="WarningOverlay" type="TextureRect" parent="MusicButton"]
+visible = false
+layout_mode = 0
+anchor_left = 0.416667
+anchor_top = 0.017391
+anchor_right = 1.016667
+anchor_bottom = 0.617391
+mouse_filter = 2
+texture = ExtResource("11_warning")
+expand_mode = 1
 
 [node name="SwitchHintGroup" type="Control" parent="."]
 layout_mode = 0

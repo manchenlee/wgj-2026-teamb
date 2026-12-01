@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ufl8is12ym8s"
-path="res://.godot/imported/btn_talk_warning.png-986d7720b5108696e9e0d4608fed40a2.ctex"
+uid="uid://cwe8rm7r0v0de"
+path="res://.godot/imported/warning.png-6b97a3c7dced7a15ca711b013306daea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/gameplay/btn_talk_warning.png"
-dest_files=["res://.godot/imported/btn_talk_warning.png-986d7720b5108696e9e0d4608fed40a2.ctex"]
+source_file="res://assets/art/ui/gameplay/warning.png"
+dest_files=["res://.godot/imported/warning.png-6b97a3c7dced7a15ca711b013306daea.ctex"]
 
 [params]
 
