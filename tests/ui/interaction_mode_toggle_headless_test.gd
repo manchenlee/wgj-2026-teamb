@@ -21,12 +21,15 @@ func _run() -> void:
 	_check(mode_toggle.get_interaction_mode() == PHYSIOLOGICAL_MODE, "Initial mode must be physiological.")
 	_check(music_button.texture_normal == InteractionModeToggle.MUSIC_NORMAL, "Current music mode must show the new normal art.")
 	_check(talk_button.texture_normal == InteractionModeToggle.TALK_BADGE, "Other talk mode must show no-text art.")
+	_check(is_equal_approx(talk_button.self_modulate.a, InteractionModeToggle.OTHER_ALPHA_IDLE), "Other talk mode must start semi-transparent.")
+	_check(is_equal_approx(music_button.self_modulate.a, 1.0), "Current music mode must remain opaque.")
 	_check(not mode_toggle.talk_warning_overlay.visible and not mode_toggle.music_warning_overlay.visible, "Warning overlays must start hidden.")
 	_check_geometry(mode_toggle, PHYSIOLOGICAL_MODE)
 
 	mode_toggle.set_imbalance_warning(true, PHYSIOLOGICAL_MODE)
 	_check(music_button.texture_normal == InteractionModeToggle.MUSIC_NORMAL, "Lower current music mode must retain normal art.")
 	_check(not mode_toggle.music_warning_overlay.visible and not mode_toggle.is_processing(), "Lower current music mode must not show a warning or pulse.")
+	_check(is_equal_approx(talk_button.self_modulate.a, InteractionModeToggle.OTHER_ALPHA_IDLE), "Other talk mode must stay semi-transparent when the current mode is lower.")
 
 	mode_toggle.set_imbalance_warning(true, PSYCHOLOGICAL_MODE)
 	_check(music_button.texture_normal == InteractionModeToggle.MUSIC_NORMAL, "Higher current music mode must retain normal art.")
@@ -34,7 +37,10 @@ func _run() -> void:
 	_check(mode_toggle.talk_warning_overlay.visible and mode_toggle.is_processing(), "Lower other talk mode must show a pulsing warning overlay.")
 	await create_timer(0.2).timeout
 	_check(talk_button.scale == Vector2.ONE and talk_button.modulate == Color.WHITE, "Warning pulse must not animate the talk button.")
+	_check(talk_button.self_modulate.a > InteractionModeToggle.OTHER_ALPHA_IDLE and talk_button.self_modulate.a < 1.0, "Other talk mode must pulse toward opaque without scaling.")
 	_check(mode_toggle.talk_warning_overlay.modulate.a < 1.0, "Warning overlay must pulse its opacity.")
+	var talk_pulse_ratio := (mode_toggle.talk_warning_overlay.modulate.a - InteractionModeToggle.WARNING_ALPHA_MIN) / (InteractionModeToggle.WARNING_ALPHA_MAX - InteractionModeToggle.WARNING_ALPHA_MIN)
+	_check(is_equal_approx(talk_button.self_modulate.a, lerpf(InteractionModeToggle.OTHER_ALPHA_IDLE, 1.0, talk_pulse_ratio)), "Other talk mode and warning must pulse in sync.")
 	_check(mode_toggle.talk_warning_overlay.scale != Vector2.ONE, "Warning overlay must pulse its size.")
 	_check(mode_toggle.talk_warning_overlay.texture.get_size() == Vector2(144, 144), "Warning overlay must load the warning image.")
 	_check(InteractionModeToggle.MUSIC_NORMAL.get_size() == Vector2(240, 230), "Music mode must load the new normal image.")
@@ -46,6 +52,8 @@ func _run() -> void:
 	await create_timer(InteractionModeToggle.SWITCH_DURATION + 0.1).timeout
 	_check(talk_button.texture_normal == InteractionModeToggle.TALK_NORMAL, "Lower current talk mode must show normal art after switching.")
 	_check(not mode_toggle.talk_warning_overlay.visible and not mode_toggle.is_processing(), "Warning must disappear when talk becomes the current mode.")
+	_check(is_equal_approx(talk_button.self_modulate.a, 1.0), "Current talk mode must become opaque.")
+	_check(is_equal_approx(music_button.self_modulate.a, InteractionModeToggle.OTHER_ALPHA_IDLE), "Other music mode must become semi-transparent.")
 	_check(is_equal_approx(mode_toggle.talk_warning_overlay.size.x, 88.8), "Talk warning must resize with the large button.")
 	_check(talk_button.scale == Vector2.ONE and talk_button.modulate == Color.WHITE, "Warning pulse must not animate the talk button.")
 	_check_geometry(mode_toggle, PSYCHOLOGICAL_MODE)
@@ -54,11 +62,16 @@ func _run() -> void:
 	_check(talk_button.texture_normal == InteractionModeToggle.TALK_NORMAL, "Higher current talk mode must retain normal art.")
 	_check(music_button.texture_normal == InteractionModeToggle.MUSIC_BADGE, "Lower other music mode must keep no-text art.")
 	_check(mode_toggle.music_warning_overlay.visible and mode_toggle.is_processing(), "Lower other music mode must show a pulsing warning overlay.")
+	await create_timer(0.2).timeout
+	_check(music_button.scale == Vector2.ONE and music_button.self_modulate.a > InteractionModeToggle.OTHER_ALPHA_IDLE, "Other music mode must pulse opacity without scaling.")
+	var music_pulse_ratio := (mode_toggle.music_warning_overlay.modulate.a - InteractionModeToggle.WARNING_ALPHA_MIN) / (InteractionModeToggle.WARNING_ALPHA_MAX - InteractionModeToggle.WARNING_ALPHA_MIN)
+	_check(is_equal_approx(music_button.self_modulate.a, lerpf(InteractionModeToggle.OTHER_ALPHA_IDLE, 1.0, music_pulse_ratio)), "Other music mode and warning must pulse in sync.")
 	_check(is_equal_approx(music_button.size.x, 100.8), "Other music mode button must use the enlarged size.")
 	_check(is_equal_approx(mode_toggle.music_warning_overlay.size.x, 60.48), "Other music mode warning must scale with its button.")
 
 	mode_toggle.set_imbalance_warning(false, -1)
 	_check(not mode_toggle.music_warning_overlay.visible and not mode_toggle.is_processing(), "Clearing imbalance must hide the warning and stop the pulse.")
+	_check(is_equal_approx(music_button.self_modulate.a, InteractionModeToggle.OTHER_ALPHA_IDLE), "Clearing imbalance must restore the other mode's fixed transparency.")
 	_check(talk_button.texture_normal == InteractionModeToggle.TALK_NORMAL and music_button.texture_normal == InteractionModeToggle.MUSIC_BADGE, "Clearing imbalance must restore normal art.")
 
 	mode_toggle.queue_free()

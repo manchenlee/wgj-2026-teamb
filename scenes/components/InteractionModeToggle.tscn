@@ -25,6 +25,7 @@ mouse_filter = 2
 script = ExtResource("1_toggle")
 
 [node name="TalkButton" type="TextureButton" parent="."]
+self_modulate = Color(1, 1, 1, 0.5)
 layout_mode = 0
 offset_left = 44.1354
 offset_top = 0.0

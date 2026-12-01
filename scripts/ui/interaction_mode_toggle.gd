@@ -32,6 +32,7 @@ void fragment() {
 }
 """
 const SWITCH_DURATION := 0.32
+const OTHER_ALPHA_IDLE := 0.5
 const WARNING_PULSE_SPEED := 6.0
 const WARNING_ALPHA_MIN := 0.25
 const WARNING_ALPHA_MAX := 1.0
@@ -69,7 +70,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_warning_pulse_time += delta
 	var pulse_ratio := (cos(_warning_pulse_time * WARNING_PULSE_SPEED) + 1.0) * 0.5
+	var other_button := talk_button if _interaction_mode == PHYSIOLOGICAL_MODE else music_button
 	var warning_overlay := talk_warning_overlay if _lower_score_mode == PSYCHOLOGICAL_MODE else music_warning_overlay
+	other_button.self_modulate.a = lerpf(OTHER_ALPHA_IDLE, 1.0, pulse_ratio)
 	warning_overlay.modulate.a = lerpf(WARNING_ALPHA_MIN, WARNING_ALPHA_MAX, pulse_ratio)
 	warning_overlay.scale = Vector2.ONE * lerpf(WARNING_SCALE_MIN, WARNING_SCALE_MAX, pulse_ratio)
 
@@ -225,6 +228,8 @@ func _apply_textures(current_mode: int) -> void:
 	music_button.texture_normal = music_texture
 	music_button.texture_hover = music_texture
 	music_button.texture_pressed = music_texture
+	talk_button.self_modulate = Color.WHITE if talk_is_current else Color(1.0, 1.0, 1.0, OTHER_ALPHA_IDLE)
+	music_button.self_modulate = Color(1.0, 1.0, 1.0, OTHER_ALPHA_IDLE) if talk_is_current else Color.WHITE
 	talk_warning_overlay.visible = talk_is_lower and not talk_is_current
 	music_warning_overlay.visible = music_is_lower and talk_is_current
 	talk_button.tooltip_text = "目前：對話模式（Q 切換）" if talk_is_current else "切換至對話模式（Q）"
