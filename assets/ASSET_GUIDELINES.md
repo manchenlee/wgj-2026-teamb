@@ -167,7 +167,7 @@ assets/theme/dialogue_theme.tres
 
 - `btn_talk_normal.png`、`btn_music_normal.png`：目前模式的大型文字按鈕。
 - `dialogue_badge_no_text.png`、`tuning_badge_no_text.png`：另一模式的小型無文字按鈕。
-- `warning.png`：數值失衡時疊在較低模式按鈕右上角的警示圖。
+- `warning.png`：數值失衡且較低模式是另一模式時，疊在該按鈕右上角的警示圖。
 - `img_score.png`：遊戲畫面左上角整體興奮度計量圖示，搭配橫向進度條與 `/100` 數值。
 - `img_dialogue.png`：心理階段下方角色台詞框。
 - `btn_choose.png`、`btn_unchoose.png`：心理階段對話選項的 hover／按下與一般狀態。

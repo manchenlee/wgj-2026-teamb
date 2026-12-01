@@ -13,12 +13,9 @@ const MidiPitchTimelineClass := preload("res://scripts/gameplay/midi_pitch_timel
 const BGM_DEFAULT := preload("res://assets/audio/bgm/default.mp3")
 const BGM_GAMEPLAY := preload("res://assets/audio/bgm/piano_gameplay.ogg")
 const BGM_ENDING := preload("res://assets/audio/bgm/ending.mp3")
-const TENTACLE_CURSOR_ORIGINAL := preload("res://assets/art/ui/gameplay/img_tentacle.png")
-const TENTACLE_CURSOR_PREVIEW := preload("res://assets/art/ui/gameplay/img_tentacle_preview.png")
-const USE_TENTACLE_CURSOR_PREVIEW := true
-# Tip positions are measured in each source image, before fitting it to the cursor canvas.
-const TENTACLE_CURSOR_ORIGINAL_TIP := Vector2(194.0, 208.0)
-const TENTACLE_CURSOR_PREVIEW_TIP := Vector2(60.0, 78.0)
+const TENTACLE_CURSOR := preload("res://assets/art/ui/gameplay/img_tentacle.png")
+# Tip position is measured in the source image, before fitting it to the cursor canvas.
+const TENTACLE_CURSOR_TIP := Vector2(48.0, 17.0)
 # Keep the native cursor at its original design size; note hit areas are tuned separately.
 const TENTACLE_CURSOR_SIZE := Vector2i(
 	int(CursorHitAreaClass.DIAMETER), int(CursorHitAreaClass.DIAMETER)
@@ -372,9 +369,7 @@ func _update_mouse_cursor() -> void:
 	if cursor_size == _current_cursor_size:
 		return
 	_current_cursor_size = cursor_size
-	var cursor_source: Texture2D = TENTACLE_CURSOR_PREVIEW if USE_TENTACLE_CURSOR_PREVIEW else TENTACLE_CURSOR_ORIGINAL
-	var tip_position: Vector2 = TENTACLE_CURSOR_PREVIEW_TIP if USE_TENTACLE_CURSOR_PREVIEW else TENTACLE_CURSOR_ORIGINAL_TIP
-	var cursor_image := cursor_source.get_image()
+	var cursor_image := TENTACLE_CURSOR.get_image()
 	var source_size := cursor_image.get_size()
 	var fit_scale := minf(
 		float(cursor_size.x) / float(source_size.x),
@@ -393,7 +388,7 @@ func _update_mouse_cursor() -> void:
 		canvas_offset
 	)
 	var cursor_texture := ImageTexture.create_from_image(cursor_canvas)
-	var hotspot := Vector2(canvas_offset) + tip_position * fit_scale
+	var hotspot := Vector2(canvas_offset) + TENTACLE_CURSOR_TIP * fit_scale
 	Input.set_custom_mouse_cursor(cursor_texture, Input.CURSOR_ARROW, hotspot)
 	Input.set_custom_mouse_cursor(cursor_texture, Input.CURSOR_POINTING_HAND, hotspot)
 

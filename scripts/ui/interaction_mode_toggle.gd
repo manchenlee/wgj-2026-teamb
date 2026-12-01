@@ -11,7 +11,14 @@ const MUSIC_NORMAL := preload("res://assets/art/ui/gameplay/btn_music_normal.png
 const MUSIC_BADGE := preload("res://assets/art/ui/gameplay/tuning_badge_no_text.png")
 const CURRENT_POSITION := Vector2(26.0, 67.0)
 const CURRENT_SIZE := Vector2(148.0, 148.0)
-const OTHER_SIZE := Vector2(84.0, 84.0)
+const OTHER_SIZE := Vector2(100.8, 100.8)
+const MUSIC_ART_CENTER_X_RATIO := 110.5 / 240.0
+const TALK_ART_CENTER_X_RATIO := 110.0 / 240.0
+const BADGE_ART_CENTER_X_RATIO := 127.0 / 256.0
+const MUSIC_ART_TOP_Y_RATIO := 36.0 / 230.0
+const TALK_ART_TOP_Y_RATIO := 39.0 / 230.0
+const TALK_BADGE_BOTTOM_Y_RATIO := 209.0 / 256.0
+const MUSIC_BADGE_BOTTOM_Y_RATIO := 208.0 / 256.0
 const Q_RIGHT_OFFSET_RATIO := 0.15
 const Q_CENTER_IN_HINT := Vector2(39.0, 11.0)
 const Q_PRESSED_SHADER := """
@@ -52,7 +59,6 @@ var _q_switch_overlay: ColorRect
 
 
 func _ready() -> void:
-	_calculate_vertical_layout()
 	_setup_q_switch_overlay()
 	toggle_button.pressed.connect(_on_toggle_button_pressed)
 	talk_button.pressed.connect(_on_toggle_button_pressed)
@@ -137,6 +143,7 @@ func _animate_switch(previous_mode: int) -> void:
 
 func _sync_presentation() -> void:
 	_set_q_switching(false)
+	_calculate_vertical_layout()
 	var current_button := music_button if _interaction_mode == PHYSIOLOGICAL_MODE else talk_button
 	var other_button := talk_button if _interaction_mode == PHYSIOLOGICAL_MODE else music_button
 	current_button.z_index = 1
@@ -151,7 +158,7 @@ func _sync_presentation() -> void:
 		button.disabled = false
 	_reset_warning_overlays()
 	_apply_textures(_interaction_mode)
-	set_process(_imbalance_warning_active)
+	set_process(_imbalance_warning_active and _lower_score_mode != _interaction_mode)
 
 
 func _reset_warning_overlays() -> void:
@@ -162,10 +169,18 @@ func _reset_warning_overlays() -> void:
 
 
 func _calculate_vertical_layout() -> void:
-	var current_center_x := CURRENT_POSITION.x + CURRENT_SIZE.x * 0.5
-	_other_position = Vector2(current_center_x - OTHER_SIZE.x * 0.5, 0.0)
-	var gap_center_y := (_other_position.y + OTHER_SIZE.y + CURRENT_POSITION.y) * 0.5
-	var q_center := Vector2(current_center_x + CURRENT_SIZE.x * Q_RIGHT_OFFSET_RATIO, gap_center_y)
+	# The visible diamonds are offset within their texture canvases.
+	var current_center_ratio := MUSIC_ART_CENTER_X_RATIO if _interaction_mode == PHYSIOLOGICAL_MODE else TALK_ART_CENTER_X_RATIO
+	var current_art_center_x := CURRENT_POSITION.x + CURRENT_SIZE.x * current_center_ratio
+	_other_position = Vector2(current_art_center_x - OTHER_SIZE.x * BADGE_ART_CENTER_X_RATIO, 0.0)
+	var current_top_ratio := MUSIC_ART_TOP_Y_RATIO if _interaction_mode == PHYSIOLOGICAL_MODE else TALK_ART_TOP_Y_RATIO
+	var other_bottom_ratio := TALK_BADGE_BOTTOM_Y_RATIO if _interaction_mode == PHYSIOLOGICAL_MODE else MUSIC_BADGE_BOTTOM_Y_RATIO
+	var current_art_top_y := CURRENT_POSITION.y + CURRENT_SIZE.y * current_top_ratio
+	var other_art_bottom_y := _other_position.y + OTHER_SIZE.y * other_bottom_ratio
+	var q_center := Vector2(
+		CURRENT_POSITION.x + CURRENT_SIZE.x * (0.5 + Q_RIGHT_OFFSET_RATIO),
+		(other_art_bottom_y + current_art_top_y) * 0.5
+	)
 	_switch_hint_position = q_center - Q_CENTER_IN_HINT
 
 
@@ -210,7 +225,7 @@ func _apply_textures(current_mode: int) -> void:
 	music_button.texture_normal = music_texture
 	music_button.texture_hover = music_texture
 	music_button.texture_pressed = music_texture
-	talk_warning_overlay.visible = talk_is_lower
-	music_warning_overlay.visible = music_is_lower
+	talk_warning_overlay.visible = talk_is_lower and not talk_is_current
+	music_warning_overlay.visible = music_is_lower and talk_is_current
 	talk_button.tooltip_text = "目前：對話模式（Q 切換）" if talk_is_current else "切換至對話模式（Q）"
 	music_button.tooltip_text = "切換至調音模式（Q）" if talk_is_current else "目前：調音模式（Q 切換）"

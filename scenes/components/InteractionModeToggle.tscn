@@ -26,10 +26,10 @@ script = ExtResource("1_toggle")
 
 [node name="TalkButton" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 58.0
+offset_left = 44.1354
 offset_top = 0.0
-offset_right = 142.0
-offset_bottom = 84.0
+offset_right = 144.9354
+offset_bottom = 100.8
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("9_talk_badge")
@@ -79,9 +79,9 @@ expand_mode = 1
 [node name="SwitchHintGroup" type="Control" parent="."]
 layout_mode = 0
 offset_left = 83.2
-offset_top = 64.5
+offset_top = 75.2295
 offset_right = 165.2
-offset_bottom = 86.5
+offset_bottom = 97.2295
 mouse_filter = 2
 
 [node name="SwitchHint" type="Label" parent="SwitchHintGroup"]
