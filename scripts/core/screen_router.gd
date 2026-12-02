@@ -72,6 +72,7 @@ func _ready() -> void:
 	debug_overlay.force_complete_spot_requested.connect(_force_complete_spot)
 	debug_overlay.force_expire_spot_requested.connect(_force_expire_spot)
 	pause_menu.exit_requested.connect(get_tree().quit)
+	pause_menu.title_requested.connect(_return_to_title_from_pause)
 	if screen_transition_overlay != null:
 		screen_transition_overlay.visible = false
 		screen_transition_overlay.color = Color(
@@ -90,7 +91,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F1:
 		debug_overlay.toggle()
 
-func _show_title(fade_from_ending: bool = false) -> void:
+func _show_title(fade_from_ending: bool = false, restart_bgm: bool = true) -> void:
+	if restart_bgm:
+		bgm_playback_positions["default"] = 0.0
+		if current_bgm_key == "default" and active_bgm_player != null:
+			active_bgm_player.stop()
 	safe_word_completed = false
 	current_safe_word = Config.SAFE_WORD_DEFAULT
 	current_screen_id = Config.SCREEN_TITLE
@@ -100,15 +105,18 @@ func _show_title(fade_from_ending: bool = false) -> void:
 	screen.skip_pressed.connect(_show_safe_word)
 	screen.debug_requested.connect(func() -> void: debug_overlay.visible = true)
 	_swap_screen(screen, ScreenTransition.BLACKOUT if fade_from_ending else ScreenTransition.IMMEDIATE)
-	if fade_from_ending:
-		bgm_playback_positions["default"] = 0.0
 	_play_bgm("default", fade_from_ending)
+	if restart_bgm:
+		_reset_run_bgm_positions()
 
 func _show_credits() -> void:
 	current_screen_id = Config.SCREEN_CREDITS
 	var screen := CREDITS_SCENE.instantiate()
-	screen.back_pressed.connect(_show_title)
+	screen.back_pressed.connect(_return_to_title_from_credits)
 	_swap_screen(screen)
+
+func _return_to_title_from_credits() -> void:
+	_show_title(false, false)
 
 func _show_warning() -> void:
 	current_screen_id = Config.SCREEN_WARNING
@@ -263,8 +271,10 @@ func _replay_from_ending() -> void:
 	_show_game(current_safe_word, true)
 
 func _return_to_title_from_ending() -> void:
-	_reset_run_bgm_positions()
 	_show_title(true)
+
+func _return_to_title_from_pause() -> void:
+	_show_title()
 
 func _reset_run_bgm_positions() -> void:
 	for track_key in bgm_playback_positions.keys():

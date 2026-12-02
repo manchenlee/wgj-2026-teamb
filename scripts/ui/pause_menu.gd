@@ -2,15 +2,22 @@ class_name PauseMenu
 extends Control
 
 signal exit_requested
+signal title_requested
 
 @onready var _continue_button: Button = $Buttons/ContinueButton/Button
+@onready var _title_button: Button = $Buttons/TitleButton/Button
 @onready var _exit_button: Button = $Buttons/ExitButton/Button
 
 var _paused_audio: Array[AudioStreamPlayer] = []
 
 func _ready() -> void:
 	_continue_button.pressed.connect(close)
+	_title_button.pressed.connect(_return_to_title)
 	_exit_button.pressed.connect(func() -> void: exit_requested.emit())
+
+func _return_to_title() -> void:
+	close()
+	title_requested.emit()
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.keycode == KEY_ESCAPE and event.is_pressed() and not event.is_echo()):
