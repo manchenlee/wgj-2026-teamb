@@ -500,7 +500,7 @@ func get_gameplay_bgm_position() -> float:
 
 func _get_bgm_position(player: AudioStreamPlayer) -> float:
 	var playback_position: float
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and player.playback_type != AudioServer.PLAYBACK_TYPE_STREAM:
 		# Web uses Sample playback by default. In Godot 4.6 its playback position
 		# can remain at the start while the sound is already audible.
 		var player_id := player.get_instance_id()
@@ -534,6 +534,10 @@ func _play_bgm(track_key: String, use_fade: bool) -> void:
 
 	var incoming_player := inactive_bgm_player if outgoing_player != null else bg_music
 	var start_position := float(bgm_playback_positions.get(track_key, 0.0))
+	# The gameplay chart needs the BGM's actual playback clock. Web's default
+	# Sample mode reports a stalled position on Godot 4.6, so use Stream here.
+	incoming_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM \
+		if OS.has_feature("web") and track_key == "gameplay" else AudioServer.PLAYBACK_TYPE_DEFAULT
 	incoming_player.stream = bgm_library[track_key]
 	incoming_player.volume_db = BGM_SILENT_VOLUME_DB if use_fade else BGM_TARGET_VOLUME_DB
 	var player_id := incoming_player.get_instance_id()
