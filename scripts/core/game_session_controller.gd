@@ -1536,6 +1536,8 @@ func _begin_ending_transition(ending_type: String, immediate_line: bool = false)
 	ending_transition_started = true
 	run_active = false
 	_stop_runtime_timers(true)
+	# A score-changing input can end the run before the next presentation update.
+	status_hud.update_values(arousal_model.physical, arousal_model.emotional, arousal_model.peak)
 	if immediate_line or ending_type == Config.SAFEWORD_IGNORED_FAILURE_ENDING:
 		_show_pending_ending_line()
 		return

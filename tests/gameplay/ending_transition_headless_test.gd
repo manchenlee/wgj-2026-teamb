@@ -19,6 +19,7 @@ func _run() -> void:
 		await _check_ending(mode, CONFIG.SAFEWORD_IGNORED_FAILURE_ENDING, -1.0, -1.0)
 	await _check_choice_trigger()
 	await _check_score_ending_from_choice()
+	await _check_score_ending_from_spot_gain()
 	await _check_score_ending_from_decay()
 	await _check_score_ending_from_choice_timeout()
 	await _check_safe_word_ending_presentation()
@@ -123,7 +124,7 @@ func _check_choice_trigger() -> void:
 
 func _check_score_ending_from_choice() -> void:
 	var cases := [
-		{"physical": 95.0, "emotional": 85.0, "choice": "good", "ending": CONFIG.SUCCESS_ENDING},
+		{"physical": 95.0, "emotional": 89.0, "choice": "good", "ending": CONFIG.SUCCESS_ENDING},
 		{"physical": 50.0, "emotional": 85.0, "choice": "good", "ending": CONFIG.EMOTIONAL_IMBALANCE_FAILURE_ENDING},
 		{"physical": 100.0, "emotional": 70.0, "choice": "bad", "ending": CONFIG.PHYSICAL_IMBALANCE_FAILURE_ENDING},
 		{"physical": 0.0, "emotional": 4.0, "choice": "bad", "ending": CONFIG.PEAK_DEPLETION_FAILURE_ENDING},
@@ -136,6 +137,7 @@ func _check_score_ending_from_choice() -> void:
 		game.set_interaction_mode(GAME_SCRIPT.InteractionMode.PSYCHOLOGICAL)
 		game.arousal_model.physical = case.physical
 		game.arousal_model.emotional = case.emotional
+		game.status_hud.update_values(case.physical, case.emotional, game.arousal_model.peak)
 		game.psychological_dialogue_controller.current_entry = {
 			"feedback": ["選擇前台詞"],
 			"choice": [
@@ -149,6 +151,29 @@ func _check_score_ending_from_choice() -> void:
 		_assert_immediate_transition(game, case.ending, "心理選擇")
 		game.queue_free()
 		await process_frame
+
+func _check_score_ending_from_spot_gain() -> void:
+	var game = GAME_SCENE.instantiate()
+	root.add_child(game)
+	await process_frame
+	game.set_process(false)
+	game.arousal_model.physical = 98.6
+	game.arousal_model.emotional = 95.0
+	game._safe_word_threshold_reached = true
+	game._safe_word_pending = false
+	game.status_hud.update_values(98.6, 95.0, game.arousal_model.peak)
+	game.spot_manager._on_spot_progressed(1.0, null)
+	game.spot_manager._on_spot_progressed(0.4, null)
+	_assert(is_equal_approx(game.arousal_model.physical, 100.0),
+		"Physiological spot progress did not reach 100.")
+	game._check_ending()
+	_assert(game.pending_ending_type == CONFIG.SUCCESS_ENDING,
+		"Physiological spot gain did not trigger the success ending.")
+	_assert(game.status_hud.physical_bar_value.text == "100/100"
+			and is_equal_approx(game.status_hud.physical_fill.size.x, game.status_hud.physical_track.size.x),
+		"Physiological score bar stayed at the previous value during the ending transition.")
+	game.queue_free()
+	await process_frame
 
 func _check_score_ending_from_decay() -> void:
 	var cases := [
@@ -199,6 +224,14 @@ func _check_score_ending_from_choice_timeout() -> void:
 func _assert_immediate_transition(game, ending_type: String, source: String) -> void:
 	_assert(game.pending_ending_type == ending_type and game.ending_transition_started and not game.run_active,
 		"%s did not lock %s immediately." % [source, ending_type])
+	_assert(game.status_hud.physical_bar_value.text == "%d/100" % roundi(game.arousal_model.physical)
+			and game.status_hud.emotional_bar_value.text == "%d/100" % roundi(game.arousal_model.emotional),
+		"%s did not show the final scores before the ending transition." % source)
+	_assert(is_equal_approx(game.status_hud.physical_fill.size.x,
+			game.status_hud.physical_track.size.x * game.arousal_model.physical / CONFIG.MAX_VALUE)
+			and is_equal_approx(game.status_hud.emotional_fill.size.x,
+			game.status_hud.emotional_track.size.x * game.arousal_model.emotional / CONFIG.MAX_VALUE),
+		"%s did not fill the score bars to the final values." % source)
 	_assert(game.interaction_mode == GAME_SCRIPT.InteractionMode.PSYCHOLOGICAL,
 		"%s did not switch to the transition dialogue immediately." % source)
 	_assert(game.psychological_dialogue_timer.is_stopped() and game.choice_timeout_timer.is_stopped(),
