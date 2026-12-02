@@ -49,6 +49,10 @@ var active_bgm_player: AudioStreamPlayer
 var inactive_bgm_player: AudioStreamPlayer
 var bgm_library := {}
 var bgm_playback_positions := {}
+var _bgm_start_times_usec: Dictionary = {}
+var _bgm_start_positions: Dictionary = {}
+var _bgm_start_delays: Dictionary = {}
+var _bgm_output_latency: float = 0.0
 var current_bgm_key: String = ""
 var bgm_tween: Tween
 var screen_transition_tween: Tween
@@ -449,6 +453,7 @@ func _on_game_bgm_requested(track_key: String, use_fade: bool) -> void:
 	_play_bgm(track_key, use_fade)
 
 func _setup_bgm_players() -> void:
+	_bgm_output_latency = AudioServer.get_output_latency()
 	bg_music_secondary = AudioStreamPlayer.new()
 	bg_music_secondary.name = "BgMusicSecondary"
 	add_child(bg_music_secondary)
@@ -491,7 +496,25 @@ func get_gameplay_midi_pitch() -> int:
 func get_gameplay_bgm_position() -> float:
 	if current_bgm_key != "gameplay" or active_bgm_player == null or not active_bgm_player.playing:
 		return -1.0
-	return active_bgm_player.get_playback_position()
+	return _get_bgm_position(active_bgm_player)
+
+func _get_bgm_position(player: AudioStreamPlayer) -> float:
+	var playback_position: float
+	if OS.has_feature("web"):
+		# Web uses Sample playback by default. In Godot 4.6 its playback position
+		# can remain at the start while the sound is already audible.
+		var player_id := player.get_instance_id()
+		var now_usec := Time.get_ticks_usec()
+		var elapsed := float(now_usec - int(_bgm_start_times_usec.get(player_id, now_usec))) / 1000000.0
+		playback_position = float(_bgm_start_positions.get(player_id, 0.0)) \
+			+ elapsed - float(_bgm_start_delays.get(player_id, 0.0))
+	else:
+		playback_position = player.get_playback_position() \
+			+ AudioServer.get_time_since_last_mix() - _bgm_output_latency
+	var length := player.stream.get_length()
+	if length > 0.0 and playback_position >= length:
+		playback_position = fposmod(playback_position, length)
+	return maxf(0.0, playback_position)
 
 func _play_bgm(track_key: String, use_fade: bool) -> void:
 	if not bgm_library.has(track_key):
@@ -507,12 +530,16 @@ func _play_bgm(track_key: String, use_fade: bool) -> void:
 	var outgoing_key := current_bgm_key
 	var outgoing_player := active_bgm_player
 	if outgoing_player != null and outgoing_player.playing and not outgoing_key.is_empty():
-		bgm_playback_positions[outgoing_key] = outgoing_player.get_playback_position()
+		bgm_playback_positions[outgoing_key] = _get_bgm_position(outgoing_player)
 
 	var incoming_player := inactive_bgm_player if outgoing_player != null else bg_music
 	var start_position := float(bgm_playback_positions.get(track_key, 0.0))
 	incoming_player.stream = bgm_library[track_key]
 	incoming_player.volume_db = BGM_SILENT_VOLUME_DB if use_fade else BGM_TARGET_VOLUME_DB
+	var player_id := incoming_player.get_instance_id()
+	_bgm_start_delays[player_id] = AudioServer.get_time_to_next_mix() + _bgm_output_latency
+	_bgm_start_times_usec[player_id] = Time.get_ticks_usec()
+	_bgm_start_positions[player_id] = start_position
 	incoming_player.play(start_position)
 
 	current_bgm_key = track_key
@@ -532,7 +559,7 @@ func _play_bgm(track_key: String, use_fade: bool) -> void:
 	bgm_tween.tween_property(active_bgm_player, "volume_db", BGM_TARGET_VOLUME_DB, BGM_CROSSFADE_DURATION)
 	bgm_tween.tween_property(outgoing_player, "volume_db", BGM_SILENT_VOLUME_DB, BGM_CROSSFADE_DURATION)
 	bgm_tween.chain().tween_callback(func() -> void:
-		bgm_playback_positions[outgoing_key] = outgoing_player.get_playback_position()
+		bgm_playback_positions[outgoing_key] = _get_bgm_position(outgoing_player)
 		outgoing_player.stop()
 		outgoing_player.stream = null
 		outgoing_player.volume_db = BGM_SILENT_VOLUME_DB
