@@ -83,7 +83,8 @@ func _ready() -> void:
 func _ensure_violin_bus() -> void:
 	var bus_index := AudioServer.get_bus_index(VIOLIN_BUS)
 	if bus_index < 0:
-		AudioServer.add_bus()
+		# Godot 4.6 Web sample playback can disconnect Master when add_bus() appends a bus.
+		AudioServer.bus_count += 1
 		bus_index = AudioServer.bus_count - 1
 		AudioServer.set_bus_name(bus_index, String(VIOLIN_BUS))
 		AudioServer.set_bus_send(bus_index, &"Master")

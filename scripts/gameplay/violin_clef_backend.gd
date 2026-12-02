@@ -42,7 +42,8 @@ func _ready() -> void:
 		var name := "clef_ch_%d" % channel
 		var index := AudioServer.get_bus_index(name)
 		if index < 0:
-			AudioServer.add_bus()
+			# Keep Web sample buses in the same order as the native audio buses.
+			AudioServer.bus_count += 1
 			index = AudioServer.bus_count - 1
 			AudioServer.set_bus_name(index, name)
 		AudioServer.set_bus_send(index, VIOLIN_BUS)
