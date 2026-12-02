@@ -71,7 +71,7 @@ func _ready() -> void:
 	debug_overlay.force_spawn_spot_requested.connect(_force_spawn_spot)
 	debug_overlay.force_complete_spot_requested.connect(_force_complete_spot)
 	debug_overlay.force_expire_spot_requested.connect(_force_expire_spot)
-	pause_menu.exit_requested.connect(get_tree().quit)
+	pause_menu.exit_requested.connect(_quit_game)
 	pause_menu.title_requested.connect(_return_to_title_from_pause)
 	if screen_transition_overlay != null:
 		screen_transition_overlay.visible = false
@@ -275,6 +275,11 @@ func _return_to_title_from_ending() -> void:
 
 func _return_to_title_from_pause() -> void:
 	_show_title()
+
+func _quit_game() -> void:
+	if OS.has_feature("web"):
+		return
+	get_tree().quit()
 
 func _reset_run_bgm_positions() -> void:
 	for track_key in bgm_playback_positions.keys():

@@ -7,13 +7,23 @@ signal title_requested
 @onready var _continue_button: Button = $Buttons/ContinueButton/Button
 @onready var _title_button: Button = $Buttons/TitleButton/Button
 @onready var _exit_button: Button = $Buttons/ExitButton/Button
+@onready var _buttons: VBoxContainer = $Buttons
 
 var _paused_audio: Array[AudioStreamPlayer] = []
 
 func _ready() -> void:
 	_continue_button.pressed.connect(close)
 	_title_button.pressed.connect(_return_to_title)
-	_exit_button.pressed.connect(func() -> void: exit_requested.emit())
+	_exit_button.pressed.connect(_on_exit_pressed)
+	if OS.has_feature("web"):
+		_exit_button.get_parent().hide()
+		_buttons.offset_top = -110.0
+		_buttons.offset_bottom = 110.0
+
+func _on_exit_pressed() -> void:
+	if OS.has_feature("web"):
+		return
+	exit_requested.emit()
 
 func _return_to_title() -> void:
 	close()
