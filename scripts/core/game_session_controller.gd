@@ -861,8 +861,13 @@ func _process(delta: float) -> void:
 		return
 	if spot_manager != null:
 		spot_manager.advance_chart()
+	var ending_before_decay := EndingEvaluatorClass.evaluate(arousal_model)
 	arousal_model.apply_decay(delta)
 	arousal_model.update_peak(delta)
+	var ending_after_decay := EndingEvaluatorClass.evaluate(arousal_model)
+	if ending_before_decay.is_empty() and not ending_after_decay.is_empty():
+		_begin_ending_transition(ending_after_decay, true)
+		return
 	_update_choice_timer_visual()
 	_update_presentation()
 	_check_ending()
@@ -1306,7 +1311,6 @@ func _on_choice_selected(choice_quality: String, choice_text: String) -> void:
 			or interaction_mode != InteractionMode.PSYCHOLOGICAL or not _has_pending_psychological_choice():
 		return
 	choice_timeout_timer.stop()
-	dialogue_panel.append_history(choice_text, "player")
 	dialogue_panel.hide_prompt()
 	choice_panel.clear_choices()
 	var is_safe_word_choice := psychological_dialogue_controller.is_safe_word_choice_pending()
@@ -1316,6 +1320,12 @@ func _on_choice_selected(choice_quality: String, choice_text: String) -> void:
 	if is_safe_word_choice and bool(outcome.get("is_wrong_choice", false)):
 		_has_failed_safe_word_choice = true
 	var ending_type := str(outcome.get("ending_type", ""))
+	if ending_type.is_empty():
+		ending_type = EndingEvaluatorClass.evaluate(arousal_model)
+	if not ending_type.is_empty():
+		_begin_ending_transition(ending_type, true)
+		return
+	dialogue_panel.append_history(choice_text, "player")
 	var is_wrong_choice := bool(outcome.get("is_wrong_choice", false))
 	_show_timed_character_expression(
 		CharacterExpressionSource.PSYCHOLOGICAL,
@@ -1332,9 +1342,6 @@ func _on_choice_selected(choice_quality: String, choice_text: String) -> void:
 	if not reply_text.is_empty():
 		dialogue_panel.append_history(reply_text, _dialogue_speaker_type(str(outcome.get("reply_speaker", ""))))
 	character_area.show_choice_reaction(choice_quality)
-	if not ending_type.is_empty():
-		_begin_ending_transition(ending_type)
-		return
 	_schedule_next_dialogue_message(InteractionMode.PSYCHOLOGICAL, reply_text)
 	_update_presentation()
 
@@ -1354,6 +1361,10 @@ func _on_choice_timeout() -> void:
 	if ordinary_choice:
 		var penalty := maxf(0.0, active_phase_config.choice_timeout_emotional_penalty)
 		arousal_model.apply_emotional(-penalty)
+		var ending_type := EndingEvaluatorClass.evaluate(arousal_model)
+		if not ending_type.is_empty():
+			_begin_ending_transition(ending_type, true)
+			return
 	_start_psychological_dialogue_timer(
 		Config.PSYCHOLOGICAL_GROUP_GAP_SECONDS, true
 	)
@@ -1517,7 +1528,7 @@ func _check_ending() -> void:
 		return
 	_begin_ending_transition(ending_type)
 
-func _begin_ending_transition(ending_type: String) -> void:
+func _begin_ending_transition(ending_type: String, immediate_line: bool = false) -> void:
 	if ending_transition_started or not pending_ending_type.is_empty() or ending_type.is_empty():
 		return
 	# Lock the evaluated result before any timer, input, or visual callback can run.
@@ -1525,6 +1536,9 @@ func _begin_ending_transition(ending_type: String) -> void:
 	ending_transition_started = true
 	run_active = false
 	_stop_runtime_timers(true)
+	if immediate_line or ending_type == Config.SAFEWORD_IGNORED_FAILURE_ENDING:
+		_show_pending_ending_line()
+		return
 	var dialogue_ending := ending_type != Config.PHYSICAL_IMBALANCE_FAILURE_ENDING \
 			and not (ending_type == Config.SUCCESS_ENDING \
 			and interaction_mode == InteractionMode.PHYSIOLOGICAL)

@@ -36,7 +36,6 @@ const _BG_BY_TYPE := {
 	"physical_imbalance_failure": preload("res://assets/art/screens/ending/end02.png"),
 	"emotional_imbalance_failure": preload("res://assets/art/screens/ending/end03.png"),
 	"success": preload("res://assets/art/screens/ending/end04.png"),
-	"safeword_ignored_failure": preload("res://assets/art/screens/ending/end01.png"),
 }
 
 signal restart_pressed
@@ -96,8 +95,7 @@ func _apply_result(result_type: String) -> void:
 
 	chapter_number_label.text = "— %s —" % ROMAN_NUMERALS_BY_TYPE.get(result_type, "?")
 
-	if _BG_BY_TYPE.has(result_type):
-		_background.texture = _BG_BY_TYPE[result_type]
+	_background.texture = _BG_BY_TYPE.get(result_type)
 
 	result_label.visible = false
 	var ending_entry_variant: Variant = ending_texts_by_type.get(result_type, {})
