@@ -30,6 +30,8 @@ func _return_to_title() -> void:
 	title_requested.emit()
 
 func _input(event: InputEvent) -> void:
+	if OS.has_feature("web"):
+		return
 	if not (event is InputEventKey and event.keycode == KEY_ESCAPE and event.is_pressed() and not event.is_echo()):
 		return
 	var router := get_parent().get_parent()
@@ -42,7 +44,7 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func open() -> void:
-	if visible:
+	if visible or OS.has_feature("web"):
 		return
 	visible = true
 	_paused_audio.clear()
