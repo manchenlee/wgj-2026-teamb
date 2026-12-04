@@ -15,7 +15,7 @@ var _submitted := false
 var _counter_color: Color
 
 func _ready() -> void:
-	safe_word_input.text = Config.SAFE_WORD_DEFAULT
+	safe_word_input.text = LocaleService.default_safe_word()
 	_counter_color = character_counter.get_theme_color("font_color")
 	safe_word_input.text_changed.connect(_on_safe_word_changed)
 	warning_timer.timeout.connect(_clear_limit_warning)
@@ -31,7 +31,7 @@ func _on_continue_pressed() -> void:
 		return
 	safe_word_input.apply_ime()
 	if safe_word_input.text.strip_edges().is_empty():
-		_show_limit_warning("請設定安全詞")
+		_show_limit_warning(LocaleService.ui("code.empty_input_warning"))
 		safe_word_input.grab_focus()
 		return
 	_submitted = true
@@ -51,7 +51,7 @@ func _on_safe_word_changed(new_text: String) -> void:
 		var caret_position := safe_word_input.caret_column
 		safe_word_input.text = new_text.substr(0, Config.SAFE_WORD_MAX_LENGTH)
 		safe_word_input.caret_column = mini(caret_position, Config.SAFE_WORD_MAX_LENGTH)
-		_show_limit_warning("最多 10 字")
+		_show_limit_warning(LocaleService.ui("code.max_length_warning"))
 	_update_counter()
 
 func _update_counter() -> void:
@@ -70,5 +70,5 @@ func _clear_limit_warning() -> void:
 
 func _get_safe_word() -> String:
 	if safe_word_input == null:
-		return Config.SAFE_WORD_DEFAULT
+		return LocaleService.default_safe_word()
 	return Config.normalize_safe_word(safe_word_input.text)

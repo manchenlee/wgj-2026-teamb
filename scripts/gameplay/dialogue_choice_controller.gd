@@ -149,7 +149,7 @@ func _load_feedback_entries() -> void:
 	entries.clear()
 	_ordinary_bag.clear()
 	_ordinary_pool_ids.clear()
-	var feedback_data_path := _get_feedback_data_path()
+	var feedback_data_path := LocaleService.feedback_path(_get_feedback_data_path())
 	if feedback_data_path.is_empty():
 		push_warning("Feedback dialogue file path is empty for active phase.")
 		return

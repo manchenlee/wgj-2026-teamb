@@ -1,0 +1,54 @@
+keys,zh_TW,en
+ui.TitleScreen.StartButtonRoot/ButtonLabel.text,遊戲開始,Start Game
+ui.TitleScreen.CreditsButtonRoot/ButtonLabel.text,開發團隊,Credits
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/Header/Title.text,成人內容提醒,Adult Content Warning
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/LeaveButton.text,離開遊戲,Exit Game
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,確認遊玩,Continue
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/Header/Title.text,提示,Notice
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/PromptLabel.text,請輸入安全詞,Enter a safe word
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/SafeWordInput.placeholder_text,點選輸入文字，例如：紅色,"e.g., red"
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ResetButton.text,重新輸入,Reset
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,確定,Confirm
+ui.EndingScreen.ChapterTitle/HeadingLabel.text,結局四,Ending 4
+ui.EndingScreen.ChapterTitle/RestartButtons/RestartButton.button_text,再度演奏,Play Again
+ui.EndingScreen.ChapterTitle/RestartButtons/BackToTitleButton.button_text,回到標題,Back to Title
+ui.EndingScreen.FeedbackSurvey/FeedbackTitle.text,回饋問卷,Feedback Survey
+ui.CreditsScreen.Scroll/Content/TeamHeading.text,開發團隊,Development Team
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Name.text,阿青,阿青
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Roles.text,企劃、文本、音訊、美術協力,"Design, Writing, Audio, Additional Art"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Name.text,曼成MCH,曼成MCH
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Roles.text,程式、音訊、美術協力、文本協力,"Programming, Audio, Additional Art, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Name.text,小M,小M
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Roles.text,美術、文本協力,"Art, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor4/Roles.text,UI、企劃、程式協力、文本協力,"UI, Design, Additional Programming, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor5/Roles.text,早期開發協力,Early Development Support
+ui.CreditsScreen.Scroll/Content/AssetsHeading.text,使用素材,Asset Credits
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Music/Category.text,音樂,Music
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Sound/Category.text,音效,Sound Effects
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Sound/Description.text,On-Jin ～音人～,On-Jin ～音人～
+ui.CreditsScreen.BackButton/Label.text,返回標題,Back to Title
+ui.InteractionModeToggle.SwitchHintGroup/ToggleButton.tooltip_text,切換調音／對話模式（Q）,Switch Modes (Q)
+ui.PauseMenu.Buttons/ContinueButton.button_text,繼續遊戲,Resume
+ui.PauseMenu.Buttons/TitleButton.button_text,回到標題,Back to Title
+ui.PauseMenu.Buttons/ExitButton.button_text,離開遊戲,Exit Game
+ui.TutorialOverlay.Navigation/PreviousButton.text,上一步,Previous
+ui.TutorialOverlay.Navigation/NextButton.text,下一步,Next
+ui.WarningScreen.BodyLabel.text,"本作含成人及 BDSM 內容，
+僅供 18 歲以上玩家。
+未達法定年齡請立即離開。","This game contains adult content and BDSM themes.
+For players aged 18 and over only.
+If you are under the legal age, please leave now."
+code.empty_input_warning,請設定安全詞,Please set a safe word
+code.max_length_warning,最多 10 字,10 characters max
+code.talk_current_tooltip,目前：對話模式（Q 切換）,Current: Dialogue Mode (Q to switch)
+code.talk_switch_tooltip,切換至對話模式（Q）,Switch to Dialogue Mode (Q)
+code.music_switch_tooltip,切換至調音模式（Q）,Switch to Tuning Mode (Q)
+code.music_current_tooltip,目前：調音模式（Q 切換）,Current: Tuning Mode (Q to switch)
+code.companion_speaker,小提琴,Violin
+code.player_speaker,主角,You
+project.display_name,觸動心弦,Heartstrings
+ui.UiToggleHint.ActionLabel.text,隱藏介面,Hide UI
+code.opening_hide_ui_hint,隱藏介面,Hide UI
+code.opening_show_ui_hint,顯示介面,Show UI
+code.ending_hide_ui_hint,隱藏介面,Hide UI
+code.ending_show_ui_hint,顯示介面,Show UI

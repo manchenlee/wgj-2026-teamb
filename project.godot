@@ -24,6 +24,10 @@ window/size/viewport_height=1024
 window/size/mode=3
 window/stretch/mode="canvas_items"
 
+[autoload]
+
+LocaleRuntime="*res://scripts/core/locale_service.gd"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/soundfont_export/plugin.cfg")

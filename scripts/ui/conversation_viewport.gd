@@ -77,9 +77,9 @@ func _show_current_character_line(line: String, speaker_type: String = "companio
 		return
 	match speaker_type:
 		"companion":
-			current_speech_bubble.set_speaker_text("小提琴")
+			current_speech_bubble.set_speaker_text(LocaleService.ui("code.companion_speaker"))
 		"player":
-			current_speech_bubble.set_speaker_text("主角")
+			current_speech_bubble.set_speaker_text(LocaleService.ui("code.player_speaker"))
 		_:
 			current_speech_bubble.set_speaker_text("")
 	current_speech_bubble.set_dialogue_text(line)

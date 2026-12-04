@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "heading": "Switch Modes",
+      "body": "Click the button on the left or press Q to switch modes anytime.\n[color=#1766b1]Tuning[/color]: Rhythm game\n[color=#be2537]Dialogue[/color]: Text choices",
+      "button": "Next"
+    },
+    {
+      "heading": "Tuning",
+      "body": "Follow the prompts as the circles shrink:\n[color=#dc313b]Red \"click\"[/color]: Click once.\n[color=#347db4]Blue \"slide\"[/color]: Hold and follow the path.\n[color=#d88a00]Yellow \"👆\"[/color]: Hold inside the circle and move in circles or side to side.",
+      "button": "Next"
+    },
+    {
+      "heading": "Dialogue",
+      "body": "Read the dialogue and choose the best reply.",
+      "button": "Next"
+    },
+    {
+      "heading": "Status Bars",
+      "body": "[color=#1766b1]Pleasure[/color]: Hit notes correctly in Tuning Mode to raise it. Mistakes lower it.\n[color=#be2537]Intimacy[/color]: Choose appropriate replies in Dialogue Mode to raise it. Poor choices lower it.\nBoth decrease over time. Keep an eye on the violin's condition and switch modes as needed.\nIf either score gets too low or too high, you'll reach a different ending.\nAdjust both scores to discover every ending!",
+      "button": "Back to Story"
+    }
+  ]
+}

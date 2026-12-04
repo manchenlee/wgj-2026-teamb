@@ -111,7 +111,7 @@ func _input(event: InputEvent) -> void:
 func _show_ui_hint() -> void:
 	if _ui_hint_tween != null:
 		_ui_hint_tween.kill()
-	_ui_hint_label.text = "顯示介面" if _ui_hidden else "隱藏介面"
+	_ui_hint_label.text = LocaleService.ui("code.ending_show_ui_hint" if _ui_hidden else "code.ending_hide_ui_hint")
 	_ui_hint.modulate.a = 0.8
 	_ui_hint_tween = create_tween()
 	_ui_hint_tween.tween_interval(2.0)
@@ -187,7 +187,7 @@ func _show_ending_image() -> void:
 	_show_ui_hint()
 
 func _load_ending_texts() -> Dictionary:
-	var file: FileAccess = FileAccess.open(ENDING_TEXTS_PATH, FileAccess.READ)
+	var file: FileAccess = FileAccess.open(LocaleService.dialogue_path("endings"), FileAccess.READ)
 	if file == null:
 		push_warning("EndingScreen: ending text file not found: %s" % ENDING_TEXTS_PATH)
 		return DEFAULT_ENDING_TEXTS.duplicate(true)

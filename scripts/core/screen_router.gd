@@ -60,6 +60,7 @@ var violin_timeline: MidiPitchTimeline = MidiPitchTimelineClass.new()
 var _current_cursor_size := Vector2i.ZERO
 
 func _ready() -> void:
+	LocaleService.localize_tree(pause_menu)
 	get_window().size_changed.connect(_update_mouse_cursor)
 	get_window().dpi_changed.connect(_update_mouse_cursor)
 	_update_mouse_cursor()
@@ -101,7 +102,7 @@ func _show_title(fade_from_ending: bool = false, restart_bgm: bool = true) -> vo
 		if current_bgm_key == "default" and active_bgm_player != null:
 			active_bgm_player.stop()
 	safe_word_completed = false
-	current_safe_word = Config.SAFE_WORD_DEFAULT
+	current_safe_word = LocaleService.default_safe_word()
 	current_screen_id = Config.SCREEN_TITLE
 	var screen := TITLE_SCENE.instantiate()
 	screen.start_pressed.connect(_show_warning)
@@ -131,7 +132,7 @@ func _show_warning() -> void:
 
 func _show_opening() -> void:
 	safe_word_completed = false
-	current_safe_word = Config.SAFE_WORD_DEFAULT
+	current_safe_word = LocaleService.default_safe_word()
 	current_screen_id = Config.SCREEN_OPENING
 	var screen := OPENING_SCENE.instantiate()
 	screen.safe_word_completed = safe_word_completed
@@ -219,13 +220,13 @@ func _complete_direct_safe_word(safe_word: String) -> void:
 	safe_word_completed = true
 	_show_game(safe_word)
 
-func _show_game(safe_word: String = Config.SAFE_WORD_DEFAULT, fade_from_opening: bool = false) -> void:
+func _show_game(safe_word: String = "", fade_from_opening: bool = false) -> void:
 	current_screen_id = Config.SCREEN_GAME
 	var screen := GAME_SCENE.instantiate()
 	var trimmed_safe_word := safe_word.strip_edges()
 	current_safe_word = Config.normalize_safe_word(trimmed_safe_word) if not trimmed_safe_word.is_empty() else current_safe_word
 	if current_safe_word.is_empty():
-		current_safe_word = Config.SAFE_WORD_DEFAULT
+		current_safe_word = LocaleService.default_safe_word()
 	screen.safe_word = current_safe_word
 	screen.midi_pitch_provider = Callable(self, "get_gameplay_midi_pitch")
 	screen.bgm_position_provider = Callable(self, "get_gameplay_bgm_position")
@@ -364,6 +365,7 @@ func _swap_screen_immediately(next_screen: Control) -> void:
 		current_screen.queue_free()
 	current_screen = next_screen
 	screen_container.add_child(current_screen)
+	LocaleService.localize_tree(current_screen)
 
 
 func _exit_tree() -> void:

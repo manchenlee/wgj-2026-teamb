@@ -1,6 +1,10 @@
 extends Control
 
-@export var button_text := "Skip"
+@export var button_text := "Skip":
+	set(value):
+		button_text = value
+		if is_node_ready():
+			_label.text = value
 
 @onready var _label: Label = $SkipLabel
 @onready var _button: Button = $Button

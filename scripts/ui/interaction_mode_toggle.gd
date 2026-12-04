@@ -232,5 +232,5 @@ func _apply_textures(current_mode: int) -> void:
 	music_button.self_modulate = Color(1.0, 1.0, 1.0, OTHER_ALPHA_IDLE) if talk_is_current else Color.WHITE
 	talk_warning_overlay.visible = talk_is_lower and not talk_is_current
 	music_warning_overlay.visible = music_is_lower and talk_is_current
-	talk_button.tooltip_text = "目前：對話模式（Q 切換）" if talk_is_current else "切換至對話模式（Q）"
-	music_button.tooltip_text = "切換至調音模式（Q）" if talk_is_current else "目前：調音模式（Q 切換）"
+	talk_button.tooltip_text = LocaleService.ui("code.talk_current_tooltip" if talk_is_current else "code.talk_switch_tooltip")
+	music_button.tooltip_text = LocaleService.ui("code.music_switch_tooltip" if talk_is_current else "code.music_current_tooltip")

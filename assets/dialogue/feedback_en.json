@@ -1,0 +1,943 @@
+{
+  "entries": [
+    {
+      "id": "psychological_dialogue_01",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "*cough*... ngh...",
+        "(He hasn't said a word this whole time, and he's been frowning pretty hard.\nIs he uncomfortable?)",
+        "......"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        "主角",
+        "小提琴"
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "(Whatever. If he isn't saying anything, I'll just keep going.)",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "...Am I supposed to guess if you won't say anything?",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "...Urgh... mgh...",
+          "The violin lets out a few more muffled groans. His eyes glaze over with moisture,\nyet you can feel an icy glint staring back at you."
+        ],
+        "option_2": [
+          "What?",
+          "You clearly look uncomfortable. Why won't you say anything?\nIf you don't tell me, how am I supposed to know what you're thinking?",
+          "...I-I'm not...",
+          "You are. I'm one hundred percent sure.",
+          "...I just have to put up with it. Once you've used me for a while, I'll feel something...\nThat's how it's always been.",
+          "If you don't speak up, I have no way of knowing what's wrong.\n...I don't want a relationship where you have to just put up with things.",
+          "...You're... really weird.",
+          "...Then slow down... just a little.",
+          "He lowers his gaze. His breathing isn't as ragged as before,\nand his eyes have noticeably softened."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "生氣",
+        null,
+        "別開眼"
+      ],
+      "response_expressions": {
+        "option_1": [
+          "生氣",
+          null
+        ],
+        "option_2": [
+          "驚訝(高光",
+          null,
+          "別開眼",
+          null,
+          "無表情",
+          null,
+          "別開眼睛",
+          "說話",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_02",
+      "condition": {
+        "event": "safe_word"
+      },
+      "feedback": [
+        "...Ngh...! Uh... {safe_word}... No, it's nothing.",
+        "He lets out a muffled groan. After one heavy stroke from a tentacle,\nthe safe word you set together slips out of his mouth—",
+        "Halfway through, though, he shuts his mouth and turns his head away...\nIs he trying to take the safe word back?"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null,
+        null
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "【Keep training him.】",
+          "effect": "bad_ending"
+        },
+        {
+          "id": "option_2",
+          "text": "【Stop immediately.】",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "……嗯，繼續……",
+          "對方沒有說什麼，只是在這之後，\n無論你如何調教，他都不再喊出你們預先設計好的安全詞了。"
+        ],
+        "option_2": [
+          "...?",
+          "You're not going to keep going?",
+          "You said the safe word. Of course I'm stopping.",
+          "...Isn't a word like that just meant to... \"spice things up\"?\nThe louder I yell it, the better it feels—",
+          "No, it's not.",
+          "If a safe word is just meant to spice things up, wouldn't we need a \"safe word for the safe word\" to actually stay safe?\nWhere would it end?",
+          "Whether you meant to say it or not, the safe word marks a \"boundary\"...\nI can't cross that boundary just for my own satisfaction.",
+          "...",
+          "He doesn't answer, but his breathing grows much steadier.\nYou can even make out the faintest hint of a smile."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "驚訝(高光",
+        null,
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "生氣",
+          null
+        ],
+        "option_2": [
+          "無表情",
+          "說話",
+          null,
+          "說話",
+          null,
+          null,
+          null,
+          "驚訝(高光",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_03",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "Hah... hah...",
+        "His gaze turns hazy, gradually sinking into it after all that intense caressing."
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "【Let things flow and keep caressing him.】",
+          "effect": "positive"
+        },
+        {
+          "id": "option_2",
+          "text": "Does it feel good? Am I the only one who can make you feel this good?",
+          "effect": "negative"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "Hah... ha...",
+          "He reaches out and rests a hand lightly on your tentacle. You feel his body heat rising,\nand because it feels so good, he starts gently rubbing the tentacle's surface..."
+        ],
+        "option_2": [
+          "...Why would you ask that?",
+          "Why can't I ask? Isn't it true? I'm making you feel great.\nOr did you like your previous owner better?",
+          "......",
+          "His eyes turn sharp, as if annoyed that you'd kill the mood with a question like that."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "害羞",
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "害羞",
+          null
+        ],
+        "option_2": [
+          "驚訝(高光)",
+          null,
+          "別開眼",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_04",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "...Ngh!",
+        "Your tentacle brushes lightly across an inconspicuous spot,\nand the body in your grasp suddenly gives a hard jolt.",
+        "...",
+        "Yet he bites down hard on his lower lip,\nas if trying to hold back the pleasure that just slipped out."
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null,
+        "小提琴",
+        null
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "Did you like what I just did?",
+          "effect": "positive"
+        },
+        {
+          "id": "option_2",
+          "text": "Why won't you make a sound? You're acting like you're not into it at all.",
+          "effect": "negative"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "...What does it matter whether I like it? It's what you want anyway...",
+          "How could it not matter? This is supposed to be between the two of us.\nIf I'm the only one enjoying it, what about you?",
+          "I...",
+          "So, did you like what I just did?",
+          "......Not bad.",
+          "Heh, want me to do it again?"
+        ],
+        "option_2": [
+          "...I did make a sound.",
+          "You're biting your lip—why won't you just let it out?\nYou're giving me zero reaction here. Come on, moan for me?",
+          "...",
+          "He turns his head away, and you can almost catch him rolling his eyes at you."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角"
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "別開眼",
+          null,
+          "驚訝(高光",
+          null,
+          "別開眼",
+          null
+        ],
+        "option_2": [
+          "說話",
+          null,
+          "無表情",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_05",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "【Your tentacle brushes lightly against him—wherever it landed,\nhis body gives a sharp twitch and he lets out a tiny gasp.】",
+        "...? Wait... are you ticklish?",
+        "【A playful urge kicks in, and you sweep your tentacles hard across the spot.】",
+        "Mgh... ngh... ha, haha! That tickles...!",
+        "【Caught off guard by your sudden move, he bursts into fits of laughter...\nBut you notice something about his expression—】",
+        "Ha... ha... That's enough.\n【Still out of breath, he gives you a slightly annoyed look.】"
+      ],
+      "feedback_speakers": [
+        null,
+        "主角",
+        null,
+        "小提琴",
+        null,
+        "小提琴"
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "Enough? Come on, you were laughing so hard! Just a little more!",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "...You don't like me touching you like that?",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "Hehe, then... is this spot ticklish too?",
+          "Ah! W-wait a second...!",
+          "Pfft! You really jumped!",
+          "...Tch. Didn't I tell you that's enough?",
+          "【His voice sounds muffled, and he angles his frame slightly to the side,\nas if deliberately keeping out of your reach.】",
+          "Whoa! S-sorry, okay? W-why are you making such a big deal out of it?",
+          "...Seriously. You don't listen at all.",
+          "【He turns his head away, looking displeased.\nA hint of irritation crosses his still slightly flushed face.】",
+          "【He doesn't protest out loud anymore, but he has no intention of leaning in toward you again either.】"
+        ],
+        "option_2": [
+          "...!",
+          "What? Did I guess right? If you don't like it, I can stop—",
+          "No...! I-I mean... it's not that I don't like it, it's just... a little weird.",
+          "A little weird?",
+          "...It's too sudden. When you reach out without warning like that, I feel... uneasy.",
+          "Too sudden... So to you, my touch just stresses you out?",
+          "...Yeah. When it keeps happening out of nowhere, I don't know how to react.",
+          "I-I know you didn't mean anything bad by it, but... sorry, I...",
+          "That's not about whether I meant any harm.",
+          "Huh?",
+          "Even an affectionate touch can hurt someone without you realizing it...\nI didn't think of that first. I'm sorry.",
+          "Next time, I'll ask you first.",
+          "...Okay.",
+          "【His tense body finally relaxes, and he quietly turns back toward you...\nHis expression is still awkward, yet you notice his fingers subtly hooking onto yours.】"
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          null,
+          "主角",
+          "小提琴",
+          null,
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        null,
+        null,
+        null,
+        "心理開心",
+        null,
+        "心理開心"
+      ],
+      "response_expressions": {
+        "option_1": [
+          null,
+          "驚訝(無高光",
+          null,
+          "生氣",
+          null,
+          null,
+          "別開眼",
+          null,
+          null
+        ],
+        "option_2": [
+          "驚訝(無高光",
+          null,
+          "別開眼",
+          null,
+          "說話",
+          null,
+          "別開眼",
+          "驚訝(有高光",
+          null,
+          "驚訝(有高光",
+          null,
+          null,
+          "微笑",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_06",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "Hah... mgh... ah... ngh... I want...",
+        "【Your tentacles move gently, and he unconsciously sways his hips.\nSoft, breathy gasps cling to the air like mist, almost inviting you deeper.】",
+        "\"I want\"? Did you just say... \"I want\"? Do you want more?",
+        "...! I-I didn't...! I didn't say that!"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null,
+        "主角",
+        "小提琴"
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "You didn't? Then I guess I'll stop here, huh?",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "There's nothing embarrassing about admitting you want it.",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "...!...Wh-who gets someone all worked up and then—no, I didn't mean...",
+          "【He pauses, then turns his head away, looking a little annoyed.】",
+          "Then say you \"want it,\" okay? I'm not a mind reader.\nIf you don't say it, I. Don't. Get. It.",
+          "...!",
+          "Hmph...",
+          "Pfft, alright, don't be mad. You like it right here, don't you? See?",
+          "Ngh...! Hah...",
+          "【He lets out a sharp yet aroused sound, his whole body trembling.\nHis eyes brim with moisture, yet you don't sense a shred of \"joy\" in them.】"
+        ],
+        "option_2": [
+          "...It is embarrassing.",
+          "Not at all.",
+          "Wanting something because it feels good is completely normal.",
+          "...But I'm just a... I'm supposed to be the one going along with what you want.",
+          "Doing everything I say isn't the same as working together! You're just shutting yourself off.",
+          "Besides, wouldn't it make you happier to have a \"partner\" who tells you what they want, rather than an obedient \"plaything\"?",
+          "\"Happier\"... But what I want might not be what you want.",
+          "Isn't that what \"finding our rhythm\" is all about?\nIf I'm the only one calling the shots during tuning,\nwouldn't it just be a tune I play to please myself?",
+          "Next time, let's talk about what we both like... okay?",
+          "...I'll try.",
+          "Don't just say you'll try and then keep holding it in anyway.",
+          "I won't... pr-probably."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null,
+          "主角",
+          "小提琴",
+          "小提琴",
+          "主角",
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴"
+        ]
+      },
+      "feedback_expressions": [
+        "生氣",
+        null,
+        null,
+        "驚訝(高光"
+      ],
+      "response_expressions": {
+        "option_1": [
+          "別開眼",
+          null,
+          null,
+          "驚訝(高光",
+          "別開眼",
+          null,
+          "生氣",
+          null
+        ],
+        "option_2": [
+          "別開眼",
+          null,
+          null,
+          "說話",
+          null,
+          null,
+          "說話",
+          null,
+          null,
+          "別開眼",
+          null,
+          "說話"
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_07",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "—... —...",
+        "【Wrapped in tentacles, the young man breathes heavily,\nhis blank gaze drifting past you into the distance, as if his soul has left him.】"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "【Caress his chest】",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "【Kiss his forehead】",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "—!",
+          "【His upper body arches sharply as a thin, drawn-out whimper escapes him.\nThen his head drops, panting raggedly as if no one's there, thick saliva drooling helplessly onto the floor.】",
+          "【His eyes stay turned away from you the entire time. You feel him slipping even further away.】"
+        ],
+        "option_2": [
+          "Mgh...",
+          "【At your kiss, he finally snaps out of it.\nHe looks at you with a dazed, uncertain gaze, as if holding back words.】",
+          "What's wrong?",
+          "W-want... mouth...",
+          "Oh? Hehe, are you hoping I'll kiss you?",
+          "...! N-no...! I-I meant my mouth—hmph!",
+          "Pfft...! What's the big deal? It's cute.",
+          "But... not just yet. Let's get to know each other a little better first...",
+          "...",
+          "【He freezes for a second, then realizes the expectant sheen in his eyes.\nHe turns his head away right away, though a faint smile lingers on his lips.】"
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null,
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          null,
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "生氣",
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "驚訝(無高光",
+          null,
+          null
+        ],
+        "option_2": [
+          "害羞",
+          null,
+          null,
+          "說話",
+          null,
+          "驚訝(無高光",
+          null,
+          null,
+          "害羞",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_08",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "Mgh...",
+        "【He's blushing red from embarrassment, yet still trembling and holding out for me...\nSo cute. Just like a little puppy.】",
+        "......"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        "主角",
+        "小提琴"
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "【Wrap a tentacle around his neck】",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "Hey, can I touch your neck?",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "—! No!",
+          "【In a flash, he grabs the tentacle reaching for him,\nglaring at you with tears welling in his eyes.】",
+          "Ah, sorry! You were just too cute...",
+          "......",
+          "Come on, I'm sorry.",
+          "...Forget it. I'm used to it... You're the same as everyone else...",
+          "【You don't force him in the end, and he says nothing more.\nBut you can hear the disappointment behind those words: \"I'm used to it.\"】"
+        ],
+        "option_2": [
+          "...! N-no...",
+          "Oh! Okay, I won't touch it. But... can you tell me why?",
+          "...It hurts, and... it leaves marks.",
+          "And... choking me... messes with my voice...",
+          "【Choking...? Just what happened to him before...?】",
+          "Got it. Just say so if you don't like something—this is just between the two of us.\nIf you don't want it, I won't force you.",
+          "Okay? Good... doggy.",
+          "?...You're the dog.",
+          "【...It's a figure of speech!】",
+          "【You sigh and ruffle his hair half in mock-revenge.\nHis eyes narrow happily, completely unaware of how much he's melting into your touch.】"
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null,
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "小提琴",
+          "主角",
+          "主角",
+          "主角",
+          "小提琴",
+          "主角",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "生氣",
+        null,
+        "生氣"
+      ],
+      "response_expressions": {
+        "option_1": [
+          "驚訝(無高光",
+          null,
+          null,
+          "驚訝(無高光",
+          null,
+          "別開眼",
+          null
+        ],
+        "option_2": [
+          "生氣",
+          null,
+          "別開眼睛",
+          "說話",
+          null,
+          null,
+          null,
+          "說話",
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_09",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "Ah!... Ngh—...",
+        "【You hear an unmistakably pained cry.\nLooking up, you see him biting down on his arm to hold back, swallowing the sound in his throat.】"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        null
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "【Pull his arm away.】",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "It's okay to let it out.",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "...!",
+          "【He immediately curls up in resistance, shaking his head and biting down even harder.】",
+          "Wait! I'll ease up—stop doing that, you're going to hurt yourself...!",
+          "【It takes some doing before he reluctantly lets go,\nleaving a startling ring of bite marks on his pale arm.】",
+          "......",
+          "【Panicking and forcing his arm away\nonly upset him more... Hey, don't look at me like that!】"
+        ],
+        "option_2": [
+          "......",
+          "Isn't it better to let it out? I like hearing your voice,\nand if you're in pain, I can tell right away.",
+          "...Tell right away?",
+          "Of course. We're supposed to share both the pain and the pleasure.\nOtherwise... what kind of relationship would that be?",
+          "From now on, just tell me straight up if something feels wrong, okay?",
+          "...I-I got it already...! Stop looking at me like that...!",
+          "【You let out a soft chuckle and stroke a tentacle gently across his stomach.\nA reward for being a good boy.】"
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null,
+          "主角",
+          null,
+          "小提琴",
+          "主角"
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "主角",
+          "小提琴",
+          null
+        ]
+      },
+      "feedback_expressions": [
+        "生氣",
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "驚訝(無高光",
+          null,
+          null,
+          null,
+          "別開眼睛",
+          null
+        ],
+        "option_2": [
+          "驚訝(高光",
+          null,
+          "說話",
+          null,
+          null,
+          "別開眼睛",
+          null
+        ]
+      }
+    },
+    {
+      "id": "psychological_dialogue_10",
+      "condition": {
+        "physical": "any",
+        "emotional": "any"
+      },
+      "feedback": [
+        "—... —... —!",
+        "【He's stuffed full front and back, and his face is bright red—is it really uncomfortable...?】"
+      ],
+      "feedback_speakers": [
+        "小提琴",
+        "主角"
+      ],
+      "choice": [
+        {
+          "id": "option_1",
+          "text": "Doesn't a violin have two holes? Let me put them both to use.",
+          "effect": "negative"
+        },
+        {
+          "id": "option_2",
+          "text": "【Pull the tentacle out of his mouth】",
+          "effect": "positive"
+        }
+      ],
+      "response": {
+        "option_1": [
+          "Mmph...?!",
+          "【He stares at you in sheer horror.】",
+          "What's wrong? Aren't a violin's F-holes kind of erotic? Hehe...\nWhy the face? It's not a good look on you.",
+          "......",
+          "【Even while being worked at from both ends,\nhe still manages to shoot you a look of utter contempt through the mess.】"
+        ],
+        "option_2": [
+          "Hah, hah, hah...",
+          "Are you okay? Is it really uncomfortable?",
+          "...I'm not that fragile...",
+          "You could barely breathe. We should've agreed on a signal to use when you can't say the safe word—",
+          "No need...! I-I mean... I can handle this.",
+          "Then at least hold my hand. Squeeze hard if you feel uncomfortable.",
+          "...All right.",
+          "Did you like what we just did?",
+          "Hmph, who knows. You still have to try harder—ngh!",
+          "Learning how to tease me now, huh? Pfft, you really are cute..."
+        ]
+      },
+      "response_speakers": {
+        "option_1": [
+          "小提琴",
+          null,
+          "主角",
+          "小提琴",
+          null
+        ],
+        "option_2": [
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角",
+          "小提琴",
+          "主角"
+        ]
+      },
+      "feedback_expressions": [
+        "生理開心",
+        null
+      ],
+      "response_expressions": {
+        "option_1": [
+          "驚訝(無高光",
+          null,
+          null,
+          "別開眼",
+          null
+        ],
+        "option_2": [
+          "生理開心",
+          null,
+          "別開眼睛",
+          null,
+          "驚訝(高光",
+          null,
+          "說話",
+          null,
+          "別開眼睛",
+          null
+        ]
+      }
+    }
+  ]
+}

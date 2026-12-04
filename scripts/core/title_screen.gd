@@ -14,6 +14,7 @@ signal debug_requested
 @onready var _background: TextureRect = $Background
 @onready var _hover_cover: TextureRect = $HoverCover
 @onready var _skip_button: TextureButton = $SkipButton
+@onready var _language_button: Button = $LanguageButton
 
 const COVER_FRAME_SECONDS: float = 1.0 / 6.0
 const _COVER_1 := preload("res://assets/art/screens/title/cover_1.png")
@@ -36,6 +37,11 @@ func _reset_button_visual(button_root: Control, base_scale: Vector2) -> void:
 	tween.tween_property(button_root, "modulate", Color.WHITE, 0.15)
 
 func _ready() -> void:
+	_language_button.pressed.connect(_toggle_language)
+	_language_button.draw.connect(_draw_language_button)
+	_language_button.mouse_entered.connect(_refresh_language_button)
+	_language_button.mouse_exited.connect(_refresh_language_button)
+	_refresh_language_button()
 	_debug_hotspot.pressed.connect(func() -> void: debug_requested.emit())
 	_start_button.mouse_entered.connect(func() -> void: _on_button_mouse_entered(_start_button_root, _start_button_base_scale))
 	_start_button.mouse_exited.connect(func() -> void: _on_button_mouse_exited(_start_button_root, _start_button_base_scale))
@@ -56,6 +62,22 @@ func _ready() -> void:
 	_skip_button.visible = false
 	_skip_button.modulate.a = 0.0
 	_animate_in()
+
+func _toggle_language() -> void:
+	LocaleService.set_locale(LocaleService.ENGLISH if LocaleService.current_locale() == LocaleService.CHINESE else LocaleService.CHINESE)
+	LocaleService.localize_tree(get_tree().root)
+	_refresh_language_button()
+
+func _refresh_language_button() -> void:
+	_language_button.text = "ENG" if LocaleService.current_locale() == LocaleService.ENGLISH else "繁中"
+	_language_button.queue_redraw()
+
+func _draw_language_button() -> void:
+	var points := PackedVector2Array([Vector2(50, 1), Vector2(99, 40), Vector2(50, 79), Vector2(1, 40), Vector2(50, 1)])
+	if _language_button.button_pressed or _language_button.is_hovered():
+		var alpha := 0.18 if _language_button.button_pressed else 0.09
+		_language_button.draw_colored_polygon(PackedVector2Array([Vector2(50, 1), Vector2(99, 40), Vector2(50, 79), Vector2(1, 40)]), Color(1, 1, 1, alpha))
+	_language_button.draw_polyline(points, Color.WHITE, 2.0, true)
 
 func _animate_in() -> void:
 	_logo.modulate.a = 0.0

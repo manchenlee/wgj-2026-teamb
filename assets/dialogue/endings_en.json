@@ -1,0 +1,992 @@
+{
+  "entries": {
+    "peak_depletion_failure": {
+      "transition_line": "Mgh...",
+      "title": "Ending 1",
+      "steps": [
+        {
+          "speaker": "小提琴",
+          "text": "...",
+          "source_row": 3,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "...U-um...",
+          "source_row": 4,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 5,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "(Wow, he's completely ignoring me.\nThen again, my technique's terrible, and I don't even know how to make him happy...)",
+          "source_row": 6,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "...I'm sorry.",
+          "source_row": 7,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...Whatever. At least you stopped. You didn't force me to keep going.",
+          "source_row": 8,
+          "character": {
+            "base": "res://assets/art/character/sitting/neutral_talking.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "I'll give you that. You... barely get a passing grade.",
+          "source_row": 9,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "(Huh? Was he just... comforting me?)",
+          "source_row": 10,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "A-ahem... Your technique is still awful. Absolutely terrible. That's a fact.\nAnd you messed up tonight. That's a fact too. It's just...",
+          "source_row": 11,
+          "character": {
+            "base": "res://assets/art/character/sitting/neutral_talking.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...If we get another chance sometime, I wouldn't exactly... mind.",
+          "source_row": 12,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Between ignoring his feelings and clumsy caresses,\nyou definitely ruined what could have been a good night together.\nThankfully, though, you didn't force him when he was genuinely uncomfortable...",
+          "source_row": 13,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Thanks to that, the violin is dissatisfied, not angry.\nBad nights in bed happen all the time, and you know\nthat as long as you're both willing, you can try a new \"tuning\" anytime—",
+          "source_row": 14,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_2.tres"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "physical_imbalance_failure": {
+      "transition_line": "唔……",
+      "title": "Ending 2",
+      "steps": [
+        {
+          "speaker": "小提琴",
+          "text": "Hah... ah... no, no more...",
+          "source_row": 18,
+          "character": {
+            "base": "res://assets/art/character/sitting/positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "\"No more\"? Why not? Doesn't it feel good? Look—",
+          "source_row": 19,
+          "character": {
+            "base": "res://assets/art/character/sitting/positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "Ngh... ah!!",
+          "source_row": 20,
+          "character": {
+            "base": "res://assets/art/character/sitting/positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "...!? Wh-what happened?",
+          "source_row": 22,
+          "character": {
+            "base": "res://assets/art/character/sitting/positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...No... hah...",
+          "source_row": 23,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "H-he passed out? No way—hey! Hey!?",
+          "source_row": 24,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 25,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "He was moaning so lewdly, so loud just a second ago—how'd he just go quiet like that? Still...",
+          "source_row": 26,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "What you just heard sounded more like a cry of pain than a duet...\nDid it really feel good to him? Or maybe he didn't want to feel that way at all?",
+          "source_row": 27,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 28,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "...Never mind. It's not like he can answer me.\nI'd better clean up first.",
+          "source_row": 29,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The violin's voice grew shriller, off-key, a pained wail you paid no mind to.\nBy the time you realized it, he was like a set of snapped strings,\nslumped limp on the bed as if he'd passed out.",
+          "source_row": 30,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "You were forced to stop, desire still burning inside you,\nyet the violin before you could no longer bear any \"affection,\"\nlying on the white sheets like a lifeless object, barely breathing.",
+          "source_row": 31,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "All that remained was a weak, hollow sound, devoid of any tenderness—a mournful hum of strings—",
+          "source_row": 32,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "emotional_imbalance_failure": {
+      "transition_line": "Mgh...",
+      "title": "Ending 3",
+      "steps": [
+        {
+          "speaker": "小提琴",
+          "text": "Ngh...!",
+          "source_row": 36,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Wh-what's wrong? Are you uncomfortable? Was I too forceful? Too rough?",
+          "source_row": 37,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...Not really. Why are you being so timid, anyway?\nI'm not some glass doll that'll break the moment you touch me.",
+          "source_row": 38,
+          "character": {
+            "base": "res://assets/art/character/sitting/neutral_talking.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "I-I just didn't want to make you uncomfortable...",
+          "source_row": 39,
+          "character": {
+            "base": "res://assets/art/character/sitting/neutral_talking.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Or do you think being gentle like this is boring? Do you think my technique sucks?",
+          "source_row": 40,
+          "character": {
+            "base": "res://assets/art/character/sitting/neutral_talking.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 41,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Hey! Don't just go quiet on me! Hey—",
+          "source_row": 42,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Grrr... grumble—",
+          "source_row": 43,
+          "character": {
+            "base": "res://assets/art/character/sitting/look_away.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 44,
+          "character": {
+            "base": "res://assets/art/character/sitting/surprised_highlight.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "......",
+          "source_row": 45,
+          "character": {
+            "base": "res://assets/art/character/sitting/surprised_highlight.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "Pfft... Hahaha! I-I'm hungry... Sorry, sorry...",
+          "source_row": 46,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Ugh! There goes the mood...\nOh, forget it. Come on, let's grab a late-night snack!",
+          "source_row": 47,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Whether it was bad luck or just a lack of skill,\nyou did your best, yet couldn't quite get the violin fully lost in the moment.",
+          "source_row": 48,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Still, maybe because you never lost sight of his feelings, he looks relaxed and happy.\nHe's nothing like the violin you first met.\nMaybe... this is a good start?",
+          "source_row": 49,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Over a late-night snack, the two of you make easy small talk,\nwithout a trace of awkwardness over how things fizzled out in bed.",
+          "source_row": 50,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Because you know that whenever you're both willing, you can always start a \"new tuning\" together—",
+          "source_row": 51,
+          "character": {
+            "base": "res://assets/art/character/sitting/psychological_positive.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "success": {
+      "transition_line": "Ah!...",
+      "title": "Ending 4",
+      "steps": [
+        {
+          "speaker": "小提琴",
+          "text": "Hah... hah... ngh!",
+          "source_row": 56,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "(So heavy... It makes zero sense that a violin weighs this much! Still...)",
+          "source_row": 57,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "(Feeling his entire weight—body and soul—resting against me,\nso completely in sync it feels like he and I were meant to be one.)",
+          "source_row": 58,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The violin's song swells, drawing out a long, flowing tone within your tentacles that only he can make.",
+          "source_row": 59,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "Is that... really my voice? I—I can actually sound like that...?",
+          "source_row": 60,
+          "character": {
+            "base": "res://assets/art/character/sitting/surprised_no_highlight.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Yeah, it's your voice... It sounds beautiful.",
+          "source_row": 61,
+          "character": {
+            "base": "res://assets/art/character/sitting/surprised_no_highlight.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 62,
+          "character": {
+            "base": "res://assets/art/character/sitting/surprised_highlight.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...Thank goodness. I'm not a broken violin...",
+          "source_row": 63,
+          "character": {
+            "base": "res://assets/art/character/sitting/smile.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "He lets out a few sobs, then seems to remember you're still there.\nHe quickly grabs a nearby pillow to hide his face.\nEven then, you can still hear faint sounds from beneath it...",
+          "source_row": 64,
+          "character": {
+            "base": "res://assets/art/character/sitting/smile.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "You smile softly, almost forgetting this tuning only happened for a recital.\nWith slow, gentle touches, you focus on drawing out the hidden, untapped tone inside the violin.",
+          "source_row": 65,
+          "character": {
+            "base": "res://assets/art/character/sitting/smile.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "Hah... can we keep going? It feels so good...?",
+          "source_row": 66,
+          "character": {
+            "base": "res://assets/art/character/sitting/smile.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Of course we can. Just leave it to me.",
+          "source_row": 67,
+          "character": {
+            "base": "res://assets/art/character/sitting/smile.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "Mmh...",
+          "source_row": 68,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "Every trace of his earlier guard melts away as his whole body relaxes,\ngiving himself over to you completely.\nAnd in this slow, lingering performance, all you want is to savor how tangled together the two of you are—",
+          "source_row": 69,
+          "character": {
+            "base": "res://assets/art/character/sitting/default.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_3.tres"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "safeword_ignored_failure": {
+      "transition_line": "Ngh...",
+      "title": "Ending 5",
+      "steps": [
+        {
+          "speaker": "小提琴",
+          "text": "...Stop! {safe_word}, {safe_word}...!",
+          "source_row": 74,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Come on, don't be like that! Just one more? Just a little more... You can take it, right?",
+          "source_row": 75,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "No... ah...",
+          "source_row": 76,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "As your strokes grow faster and heavier,\nhis cries shift from begging into whimpers, from fighting back into resignation—",
+          "source_row": 77,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "...",
+          "source_row": 78,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "Listen—that sounds so nice, doesn't it? You like this, so why did you say no before?",
+          "source_row": 79,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "小提琴",
+          "text": "......",
+          "source_row": 80,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "text": "The violin no longer lets out harsh, jarring shrieks—\nonly sweet, unresisting murmurs.",
+          "source_row": 81,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        },
+        {
+          "speaker": "主角",
+          "text": "It's complete, my violin.\nA violin that belongs only to me—nothing left but its music.",
+          "source_row": 82,
+          "character": {
+            "base": "res://assets/art/character/sitting/negative.png",
+            "clear_layers": true,
+            "layers": [
+              {
+                "id": "tail",
+                "path": "res://assets/art/character/sitting/tail_1.tres"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

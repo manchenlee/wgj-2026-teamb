@@ -1590,7 +1590,7 @@ func _show_pending_ending_line() -> void:
 	_ending_transition_tween.tween_callback(_play_ending_transition_fade.bind(pending_ending_type))
 
 func _get_ending_transition_line(ending_type: String) -> String:
-	var file := FileAccess.open(ENDING_TEXTS_PATH, FileAccess.READ)
+	var file := FileAccess.open(LocaleService.dialogue_path("endings"), FileAccess.READ)
 	if file != null:
 		var parsed: Variant = JSON.parse_string(file.get_as_text())
 		if parsed is Dictionary:

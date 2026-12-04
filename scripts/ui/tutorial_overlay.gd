@@ -55,7 +55,7 @@ func _ready() -> void:
 	_display_hole = _spotlight_rect()
 
 func _load_tutorial_steps() -> void:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(TUTORIAL_DATA_PATH))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LocaleService.dialogue_path("tutorial")))
 	if parsed is Dictionary and (parsed as Dictionary).get("steps", []) is Array:
 		_tutorial_steps = (parsed as Dictionary)["steps"]
 	if _tutorial_steps.size() != STEP_COUNT:
@@ -197,7 +197,7 @@ func _layout_after_choices() -> void:
 			_layout()
 
 func _show_feedback_sample() -> void:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(FEEDBACK_DATA_PATH))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LocaleService.dialogue_path("feedback")))
 	if not parsed is Dictionary:
 		push_error("Tutorial feedback data is missing or invalid.")
 		return

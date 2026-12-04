@@ -33,7 +33,7 @@ static func normalize_safe_word(value: String) -> String:
 		cleaned += value.substr(index, 1)
 	cleaned = cleaned.strip_edges()
 	if cleaned.is_empty():
-		return SAFE_WORD_DEFAULT
+		return LocaleService.default_safe_word()
 	return cleaned.substr(0, SAFE_WORD_MAX_LENGTH)
 
 # Core arousal values.

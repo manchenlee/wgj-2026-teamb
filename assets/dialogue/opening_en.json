@@ -1,0 +1,680 @@
+{
+  "chapter": "故事導入",
+  "steps": [
+    {
+      "id": "r2",
+      "text": "(Your package has arrived.)",
+      "source_row": 2,
+      "character": {
+        "visible": false,
+        "clear_layers": true
+      }
+    },
+    {
+      "id": "r3",
+      "speaker": "主角",
+      "text": "...?",
+      "source_row": 3
+    },
+    {
+      "id": "r4",
+      "speaker": "主角",
+      "text": "Oh, the instrument I bought is here already.",
+      "source_row": 4
+    },
+    {
+      "id": "r6",
+      "speaker": "主角",
+      "text": "Whoa, so much dust! Cough, cough...! W-well, it's an old violin,\nand the music shop said nobody's played it in years...",
+      "source_row": 6,
+      "character": {
+        "base": "res://assets/art/character/normal_violin.tres",
+        "offset": [
+          150,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r7",
+      "speaker": "主角",
+      "text": "Oh well, my recital's right around the corner,\nand this violin caught my eye... Huh? Something sounds off...",
+      "source_row": 7,
+      "next": "r9",
+      "character": {
+        "base": "res://assets/art/character/normal_violin.tres",
+        "offset": [
+          150,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r8",
+      "speaker": "小提琴？",
+      "text": "Urgh...",
+      "source_row": 8,
+      "next": "r10",
+      "tentacles": "hold",
+      "character": {
+        "base": "res://assets/art/character/normal_violin.tres",
+        "offset": [
+          150,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r9",
+      "source_row": 9,
+      "auto_interlude": true,
+      "next": "r8",
+      "character": {
+        "base": "res://assets/art/character/normal_violin.tres",
+        "offset": [
+          150,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r10",
+      "speaker": "主角",
+      "text": "Whoa! Th-that light's so bright—huh?",
+      "source_row": 10,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "surprised_highlight",
+        "clear_layers": true
+      },
+      "tentacles": "fade_out",
+      "effects": [
+        {
+          "type": "flash",
+          "duration": 0.22
+        },
+        {
+          "type": "fade_in",
+          "duration": 0.55
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "speaker": "小提琴？",
+      "text": "...Who are you?",
+      "source_row": 11,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r12",
+      "speaker": "主角",
+      "text": "...",
+      "source_row": 12,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r13",
+      "speaker": "主角",
+      "text": "......",
+      "source_row": 13,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r14",
+      "speaker": "主角",
+      "text": "L-let me check the seller's message...!",
+      "source_row": 14,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r15",
+      "text": "\"Dear customer, your Resonance Violin has arrived.\nWe look forward to hearing the unique 'harmony' you create together.\"",
+      "source_row": 15,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r16",
+      "speaker": "主角",
+      "text": "...Resonance... Violin?",
+      "source_row": 16,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r18",
+      "speaker": "小提琴？",
+      "text": "So this is... I see. You're my new owner.\nWhat's with that look? Never seen a violin before?",
+      "source_row": 18,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral_talking",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r19",
+      "speaker": "主角",
+      "text": "(I've seen violins before,\nbut never one that turned into a person!)",
+      "source_row": 19,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r20",
+      "speaker": "小提琴？",
+      "text": "...Here we go again? \"Tuning\"?",
+      "source_row": 20,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r21",
+      "speaker": "主角",
+      "text": "Again? No, wait.",
+      "source_row": 21,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r22",
+      "speaker": "主角",
+      "text": "Y-you mean tuning? H-how am I supposed to tune you when you look like that?",
+      "source_row": 22,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r23",
+      "speaker": "小提琴？",
+      "text": "Isn't that what you people want...? To do those things with your own hands?",
+      "source_row": 23,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r24",
+      "speaker": "主角",
+      "text": "That stuff...",
+      "source_row": 24,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r25",
+      "source_row": 25,
+      "auto_interlude": true
+    },
+    {
+      "id": "r26",
+      "speaker": "主角",
+      "text": "(That stuff? ...Oh, he means tuning, right?)",
+      "source_row": 26,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "tentacles": "fade_out"
+    },
+    {
+      "id": "r27",
+      "speaker": "小提琴？",
+      "text": "...You're just like the last one. Going to tie me up with those tentacles like ropes,\ndrip candle wax on me, and strap me down—",
+      "source_row": 27,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral_talking",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r28",
+      "speaker": "主角",
+      "text": "Ropes, candles, straps... hold on!\nTh-that gear sounds less like tuning and more like—",
+      "source_row": 28,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r29",
+      "speaker": "主角",
+      "text": "I—I didn't mean to—no, wait, that's not what I mean!\nY-you have to let me tune you, b-but I don't want to force you...",
+      "source_row": 29,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "effects": [
+        {
+          "type": "shake",
+          "duration": 0.36
+        }
+      ]
+    },
+    {
+      "id": "r30",
+      "speaker": "小提琴？",
+      "text": "......",
+      "source_row": 30,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r31",
+      "speaker": "主角",
+      "text": "(He's not listening to me at all... Still, if I don't work up the nerve to tune him,\nmy upcoming recital is doomed!)",
+      "source_row": 31,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r32",
+      "speaker": "主角",
+      "text": "Um—",
+      "source_row": 32,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r33",
+      "speaker": "小提琴？",
+      "text": "...Your reason doesn't matter. You just want to do it too... You want to tune me, right?",
+      "source_row": 33,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral_talking",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r34",
+      "speaker": "主角",
+      "text": "(Me too? Has he met other musicians before?)",
+      "source_row": 34,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r35",
+      "speaker": "小提琴？",
+      "text": "Hmph.",
+      "source_row": 35,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r36",
+      "speaker": "主角",
+      "text": "(He just lay right down... Talk about casual...)",
+      "source_row": 36,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r37",
+      "speaker": "主角",
+      "text": "Alright. For my recital, please work with me here.\nBut before that—",
+      "source_row": 37,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      },
+      "choices": [
+        {
+          "id": "tutorial",
+          "text": "【Start Tutorial】",
+          "next": "r41"
+        },
+        {
+          "id": "safe_word",
+          "text": "【Set Safe Word】",
+          "next": "r45"
+        }
+      ],
+      "choices_after_safe_word": [
+        {
+          "id": "tutorial",
+          "text": "【Start Tutorial】",
+          "next": "r41"
+        },
+        {
+          "id": "start",
+          "text": "【Start Tuning】",
+          "next": "r63"
+        }
+      ]
+    },
+    {
+      "id": "r41",
+      "speaker": "主角",
+      "text": "先了解我們等等要做什麼吧！",
+      "source_row": 41,
+      "next": "r42"
+    },
+    {
+      "id": "r42",
+      "text": "<待補教學圖>",
+      "source_row": 42,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      },
+      "hint": "＃預計跳出教學介面（圖片）",
+      "next": "r37"
+    },
+    {
+      "id": "r45",
+      "speaker": "主角",
+      "text": "There's something really important we need to agree on first...",
+      "source_row": 45,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r46",
+      "speaker": "小提琴？",
+      "text": "...What is it?",
+      "source_row": 46,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral_talking",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r47",
+      "speaker": "主角",
+      "text": "What we're about to do... might get a little intense,\nbut I still want us to set a clear \"limit.\"",
+      "source_row": 47,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r48",
+      "speaker": "主角",
+      "text": "Basically, if it gets to be too much for you,\njust say a \"safe word,\" and I'll stop right away—",
+      "source_row": 48,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r49",
+      "speaker": "小提琴？",
+      "text": "No need.",
+      "source_row": 49,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r50",
+      "speaker": "主角",
+      "text": "Huh?",
+      "source_row": 50,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r51",
+      "speaker": "小提琴？",
+      "text": "...Once you really get into it, you won't stop, no matter what I say.\nThere's no point setting a safe word.",
+      "source_row": 51,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r52",
+      "speaker": "主角",
+      "text": "It's not pointless! This is really important!",
+      "source_row": 52,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r53",
+      "speaker": "主角",
+      "text": "I promise you—no matter what happens during tuning,\nno matter how caught up we are, I'll stop the moment you say the safe word.",
+      "source_row": 53,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r54",
+      "speaker": "小提琴？",
+      "text": "......Then just set whatever you want.",
+      "source_row": 54,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral_talking",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r55",
+      "speaker": "主角",
+      "text": "(That look in his eyes—he clearly doesn't trust me at all...\nStill, a safe word is the foundation of this kind of relationship. I can't take it lightly.)",
+      "source_row": 55,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r56",
+      "speaker": "主角",
+      "text": "Alright, the safe word I'm setting is—",
+      "source_row": 56,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "action": "safe_word"
+    },
+    {
+      "id": "r58",
+      "speaker": "主角",
+      "text": "Okay, that's our \"safe word\" from now on.",
+      "source_row": 58,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r59",
+      "speaker": "主角",
+      "text": "If you feel uncomfortable at any point, make sure you say so, okay?",
+      "source_row": 59,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r60",
+      "speaker": "小提琴？",
+      "text": "......",
+      "source_row": 60,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r61",
+      "speaker": "主角",
+      "text": "(Ignoring me again...\nWell, now that the safe word is set, should I start right away?)",
+      "source_row": 61,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "choices": [
+        {
+          "id": "tutorial",
+          "text": "【Start Tutorial】",
+          "next": "r41"
+        },
+        {
+          "id": "start",
+          "text": "【Start Tuning】",
+          "next": "r63"
+        }
+      ]
+    },
+    {
+      "id": "r63",
+      "speaker": "主角",
+      "text": "If that's everything, let's get started.",
+      "source_row": 63,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "look_away",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r64",
+      "speaker": "小提琴？",
+      "text": "......",
+      "source_row": 64,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "expression": "neutral",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r65",
+      "speaker": "主角",
+      "text": "(And just like that—an impending recital, a violin that suddenly turned into a man,\nand a \"tuning\" ritual I don't quite understand, yet somehow know by heart...)",
+      "source_row": 65,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      }
+    },
+    {
+      "id": "r66",
+      "speaker": "主角",
+      "text": "(I don't know if I can get him to let his guard down, even a little,\nbut no matter what, for my recital, I'm going to \"train\" you!)",
+      "source_row": 66,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "tentacles": "fade_in"
+    },
+    {
+      "id": "r67",
+      "speaker": "主角",
+      "text": "So first, take off your... uh, fine, I'll do it myself.",
+      "source_row": 3,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "fade_background": true,
+      "tentacles": "hold"
+    },
+    {
+      "id": "r68",
+      "speaker": null,
+      "text": "【He stays silent. Working up your courage, you reach out and brush your hand over his silver-white shirt—】",
+      "source_row": 4,
+      "character": {
+        "base": "res://assets/art/character/opening/{expression}.tres",
+        "clear_layers": false
+      },
+      "action": "pose_transition",
+      "tentacles": "hold"
+    },
+    {
+      "id": "r69",
+      "speaker": "主角",
+      "text": "Okay, here I go—",
+      "source_row": 6,
+      "character": {
+        "base": "res://assets/art/character/sitting/surprised_no_highlight.png",
+        "clear_layers": true,
+        "layers": [
+          {
+            "id": "tail",
+            "path": "res://assets/art/character/sitting/tail_2.tres"
+          }
+        ]
+      },
+      "action": "game"
+    }
+  ]
+}

@@ -154,7 +154,7 @@ func _toggle_ui() -> void:
 func _show_ui_hint() -> void:
 	if _ui_hint_tween != null:
 		_ui_hint_tween.kill()
-	_ui_hint_label.text = "顯示介面" if _ui_hidden else "隱藏介面"
+	_ui_hint_label.text = LocaleService.ui("code.opening_show_ui_hint" if _ui_hidden else "code.opening_hide_ui_hint")
 	_ui_hint.modulate.a = 0.8
 	_ui_hint_tween = create_tween()
 	_ui_hint_tween.tween_interval(2.0)
@@ -227,11 +227,12 @@ func _load_opening_script() -> void:
 	if not _injected_steps.is_empty():
 		_entries = _injected_steps.duplicate(true)
 		return
-	if not FileAccess.file_exists(OPENING_DATA_PATH):
+	var opening_path := LocaleService.dialogue_path("opening")
+	if not FileAccess.file_exists(opening_path):
 		push_warning("Opening dialogue file not found: %s" % OPENING_DATA_PATH)
 		return
 
-	var raw_text := FileAccess.get_file_as_string(OPENING_DATA_PATH)
+	var raw_text := FileAccess.get_file_as_string(opening_path)
 	if raw_text.is_empty():
 		push_warning("Opening dialogue file is empty: %s" % OPENING_DATA_PATH)
 		return
