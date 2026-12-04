@@ -218,6 +218,8 @@ func _show_step() -> void:
 		var step_data := _tutorial_steps[_step] as Dictionary
 		_heading.text = str(step_data.get("heading", ""))
 		_body.text = str(step_data.get("body", ""))
+		if OS.has_feature("web"):
+			_body.text = _body.text.replace("👆", "rub")
 		_next_button.text = str(step_data.get("button", ""))
 	if _step == 1:
 		_make_samples()
