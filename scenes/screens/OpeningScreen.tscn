@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/components/CurrentSpeechBubble.tscn" id="5_speech_bubble"]
 [ext_resource type="Texture2D" path="res://assets/art/tentacles/opening_tentacles.tres" id="6_tentacles"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/clothes_rustle.mp3" id="7_clothes_rustle"]
+[ext_resource type="PackedScene" path="res://scenes/components/UiToggleHint.tscn" id="8_ui_hint"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_skip"]
 
@@ -177,18 +178,14 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_skip")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_skip")
 flat = true
 
-[node name="UiHint" type="Label" parent="."]
+[node name="UiHint" parent="." instance=ExtResource("8_ui_hint")]
 z_index = 10
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -180.0
-offset_top = 12.0
-offset_right = -20.0
-offset_bottom = 40.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 16
-text = "H: Hide UI"
-horizontal_alignment = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -60.0
+offset_right = 244.0
+offset_bottom = -24.0
+grow_vertical = 0

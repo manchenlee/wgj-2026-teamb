@@ -45,7 +45,8 @@ signal back_to_title_pressed
 @onready var _outer_margin: MarginContainer = $OuterMargin
 @onready var _chapter_title: VBoxContainer = $ChapterTitle
 @onready var _feedback_survey: VBoxContainer = $FeedbackSurvey
-@onready var _ui_hint: Label = $UiHint
+@onready var _ui_hint: Control = $UiHint
+@onready var _ui_hint_label: Label = $UiHint/ActionLabel
 @onready var chapter_number_label: Label = get_node_or_null("ChapterTitle/ChapterNumber")
 @onready var heading_label: Label = get_node_or_null("ChapterTitle/HeadingLabel")
 @onready var result_label: Label = get_node_or_null("OuterMargin/Layout/ResultSubtypeLabel")
@@ -110,7 +111,7 @@ func _input(event: InputEvent) -> void:
 func _show_ui_hint() -> void:
 	if _ui_hint_tween != null:
 		_ui_hint_tween.kill()
-	_ui_hint.text = "H: Show UI" if _ui_hidden else "H: Hide UI"
+	_ui_hint_label.text = "Show UI" if _ui_hidden else "Hide UI"
 	_ui_hint.modulate.a = 0.8
 	_ui_hint_tween = create_tween()
 	_ui_hint_tween.tween_interval(2.0)
@@ -146,6 +147,8 @@ func _apply_result(result_type: String) -> void:
 			heading_label.text = ending_title
 			body_label.visible = false
 			$ChapterTitle/RestartButtons.visible = false
+			# The opening scene supplies the white hint throughout the ending story.
+			_ui_hint.visible = false
 			_novel_screen = VISUAL_NOVEL_SCENE.instantiate()
 			_novel_screen.set_dialogue_steps(steps, ending_title)
 			_novel_screen.continue_pressed.connect(_finish_novel)
@@ -180,6 +183,7 @@ func _show_ending_image() -> void:
 	_novel_screen.queue_free()
 	_novel_screen = null
 	$ChapterTitle/RestartButtons.visible = true
+	_ui_hint.visible = true
 	_show_ui_hint()
 
 func _load_ending_texts() -> Dictionary:
