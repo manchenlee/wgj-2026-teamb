@@ -1,0 +1,139 @@
+﻿stable_id,source_file,text_field,category,phase_scene,speaker,chinese_source_text,preceding_dialogue,following_dialogue,gameplay_meaning_or_choice_outcome,ui_length_constraints,en
+opening.r2.text,assets/dialogue/opening.json,steps[id=r2].text,opening_dialogue,opening,,（您的包裹已抵達。）,,……？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,(Your package has arrived.)
+opening.r3.text,assets/dialogue/opening.json,steps[id=r3].text,opening_dialogue,opening,主角,……？,（您的包裹已抵達。）,啊，是我之前新買的樂器，已經送到了啊。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,...?
+opening.r4.text,assets/dialogue/opening.json,steps[id=r4].text,opening_dialogue,opening,主角,啊，是我之前新買的樂器，已經送到了啊。,……？,"哇！好多灰塵！咳、咳咳……！畢、畢竟是老琴了，
+聽音樂行說，已經好幾年沒有使用過的樣子……",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Oh, the instrument I bought is here already."
+opening.r6.text,assets/dialogue/opening.json,steps[id=r6].text,opening_dialogue,opening,主角,"哇！好多灰塵！咳、咳咳……！畢、畢竟是老琴了，
+聽音樂行說，已經好幾年沒有使用過的樣子……",啊，是我之前新買的樂器，已經送到了啊。,"沒辦法，就快要音樂發表會了，
+這把琴又剛好很合我眼緣……嗯？聲音似乎不太對……",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Whoa, so much dust! Cough, cough...! W-well, it's an old violin,
+and the music shop said nobody's played it in years..."
+opening.r7.text,assets/dialogue/opening.json,steps[id=r7].text,opening_dialogue,opening,主角,"沒辦法，就快要音樂發表會了，
+這把琴又剛好很合我眼緣……嗯？聲音似乎不太對……","哇！好多灰塵！咳、咳咳……！畢、畢竟是老琴了，
+聽音樂行說，已經好幾年沒有使用過的樣子……",呃……,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Oh well, my recital's right around the corner,
+and this violin caught my eye... Huh? Something sounds off..."
+opening.r8.text,assets/dialogue/opening.json,steps[id=r8].text,opening_dialogue,opening,小提琴？,呃……,"沒辦法，就快要音樂發表會了，
+這把琴又剛好很合我眼緣……嗯？聲音似乎不太對……",,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Urgh...
+opening.r10.text,assets/dialogue/opening.json,steps[id=r10].text,opening_dialogue,opening,主角,哇啊！好、好耀眼的光芒——咦？,,……你是？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Whoa! Th-that light's so bright—huh?
+opening.r11.text,assets/dialogue/opening.json,steps[id=r11].text,opening_dialogue,opening,小提琴？,……你是？,哇啊！好、好耀眼的光芒——咦？,……,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,...Who are you?
+opening.r12.text,assets/dialogue/opening.json,steps[id=r12].text,opening_dialogue,opening,主角,……,……你是？,…………,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,...
+opening.r13.text,assets/dialogue/opening.json,steps[id=r13].text,opening_dialogue,opening,主角,…………,……,我、我看看我的賣家訊息……！,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,......
+opening.r14.text,assets/dialogue/opening.json,steps[id=r14].text,opening_dialogue,opening,主角,我、我看看我的賣家訊息……！,…………,"「尊敬的貴客，您的共鳴小提琴已抵達，
+期待您與他共譜一曲專屬你們的『合音』。」",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,L-let me check the seller's message...!
+opening.r15.text,assets/dialogue/opening.json,steps[id=r15].text,opening_dialogue,opening,,"「尊敬的貴客，您的共鳴小提琴已抵達，
+期待您與他共譜一曲專屬你們的『合音』。」",我、我看看我的賣家訊息……！,……共鳴……小提琴？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"""Dear customer, your Resonance Violin has arrived.
+We look forward to hearing the unique 'harmony' you create together."""
+opening.r16.text,assets/dialogue/opening.json,steps[id=r16].text,opening_dialogue,opening,主角,……共鳴……小提琴？,"「尊敬的貴客，您的共鳴小提琴已抵達，
+期待您與他共譜一曲專屬你們的『合音』。」","這裡是……原來如此，你就是我的新主人吧。
+幹嘛這張臉？第一次見到小提琴嗎？",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,...Resonance... Violin?
+opening.r18.text,assets/dialogue/opening.json,steps[id=r18].text,opening_dialogue,opening,小提琴？,"這裡是……原來如此，你就是我的新主人吧。
+幹嘛這張臉？第一次見到小提琴嗎？",……共鳴……小提琴？,"（不是第一次見到小提琴，
+但還是第一次見到變成人樣的小提琴啊！）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"So this is... I see. You're my new owner.
+What's with that look? Never seen a violin before?"
+opening.r19.text,assets/dialogue/opening.json,steps[id=r19].text,opening_dialogue,opening,主角,"（不是第一次見到小提琴，
+但還是第一次見到變成人樣的小提琴啊！）","這裡是……原來如此，你就是我的新主人吧。
+幹嘛這張臉？第一次見到小提琴嗎？",……又來了嗎？「調音」？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(I've seen violins before,
+but never one that turned into a person!)"
+opening.r20.text,assets/dialogue/opening.json,steps[id=r20].text,opening_dialogue,opening,小提琴？,……又來了嗎？「調音」？,"（不是第一次見到小提琴，
+但還是第一次見到變成人樣的小提琴啊！）",又來了？不對，等等。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"...Here we go again? ""Tuning""?"
+opening.r21.text,assets/dialogue/opening.json,steps[id=r21].text,opening_dialogue,opening,主角,又來了？不對，等等。,……又來了嗎？「調音」？,你、你說調音？你、你現在這個模樣，我要怎麼調音？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Again? No, wait."
+opening.r22.text,assets/dialogue/opening.json,steps[id=r22].text,opening_dialogue,opening,主角,你、你說調音？你、你現在這個模樣，我要怎麼調音？,又來了？不對，等等。,你們……不就是想用自己的手做那些事情嗎？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Y-you mean tuning? H-how am I supposed to tune you when you look like that?
+opening.r23.text,assets/dialogue/opening.json,steps[id=r23].text,opening_dialogue,opening,小提琴？,你們……不就是想用自己的手做那些事情嗎？,你、你說調音？你、你現在這個模樣，我要怎麼調音？,那些事情……,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Isn't that what you people want...? To do those things with your own hands?
+opening.r24.text,assets/dialogue/opening.json,steps[id=r24].text,opening_dialogue,opening,主角,那些事情……,你們……不就是想用自己的手做那些事情嗎？,,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,That stuff...
+opening.r26.text,assets/dialogue/opening.json,steps[id=r26].text,opening_dialogue,opening,主角,（那些事情？……啊，他說的是調音吧？）,,"……你也和上一個人一樣，要用那繩子一樣的觸手把我捆起來，
+然後滴上蠟油和綁上束帶——",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(That stuff? ...Oh, he means tuning, right?)"
+opening.r27.text,assets/dialogue/opening.json,steps[id=r27].text,opening_dialogue,opening,小提琴？,"……你也和上一個人一樣，要用那繩子一樣的觸手把我捆起來，
+然後滴上蠟油和綁上束帶——",（那些事情？……啊，他說的是調音吧？）,"繩子、蠟燭、束帶……等等！
+這、這些道具聽起來比起調音，更像是——",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"...You're just like the last one. Going to tie me up with those tentacles like ropes,
+drip candle wax on me, and strap me down—"
+opening.r28.text,assets/dialogue/opening.json,steps[id=r28].text,opening_dialogue,opening,主角,"繩子、蠟燭、束帶……等等！
+這、這些道具聽起來比起調音，更像是——","……你也和上一個人一樣，要用那繩子一樣的觸手把我捆起來，
+然後滴上蠟油和綁上束帶——","我！我沒有——不對，不是沒有！
+你、你得讓我調音，但、但我不想強迫你……",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Ropes, candles, straps... hold on!
+Th-that gear sounds less like tuning and more like—"
+opening.r29.text,assets/dialogue/opening.json,steps[id=r29].text,opening_dialogue,opening,主角,"我！我沒有——不對，不是沒有！
+你、你得讓我調音，但、但我不想強迫你……","繩子、蠟燭、束帶……等等！
+這、這些道具聽起來比起調音，更像是——",…………,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"I—I didn't mean to—no, wait, that's not what I mean!
+Y-you have to let me tune you, b-but I don't want to force you..."
+opening.r30.text,assets/dialogue/opening.json,steps[id=r30].text,opening_dialogue,opening,小提琴？,…………,"我！我沒有——不對，不是沒有！
+你、你得讓我調音，但、但我不想強迫你……","（完全不聽我說話……但，如果不鼓起勇氣調音的話，
+接下來的音樂發表會就完蛋了！）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,......
+opening.r31.text,assets/dialogue/opening.json,steps[id=r31].text,opening_dialogue,opening,主角,"（完全不聽我說話……但，如果不鼓起勇氣調音的話，
+接下來的音樂發表會就完蛋了！）",…………,那個——,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(He's not listening to me at all... Still, if I don't work up the nerve to tune him,
+my upcoming recital is doomed!)"
+opening.r32.text,assets/dialogue/opening.json,steps[id=r32].text,opening_dialogue,opening,主角,那個——,"（完全不聽我說話……但，如果不鼓起勇氣調音的話，
+接下來的音樂發表會就完蛋了！）",……理由根本就無所謂，反正你也只是想做……想要調音對吧？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Um—
+opening.r33.text,assets/dialogue/opening.json,steps[id=r33].text,opening_dialogue,opening,小提琴？,……理由根本就無所謂，反正你也只是想做……想要調音對吧？,那個——,（我也只是？難不成他以前也碰過其他演奏家嗎？）,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"...Your reason doesn't matter. You just want to do it too... You want to tune me, right?"
+opening.r34.text,assets/dialogue/opening.json,steps[id=r34].text,opening_dialogue,opening,主角,（我也只是？難不成他以前也碰過其他演奏家嗎？）,……理由根本就無所謂，反正你也只是想做……想要調音對吧？,哼。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,(Me too? Has he met other musicians before?)
+opening.r35.text,assets/dialogue/opening.json,steps[id=r35].text,opening_dialogue,opening,小提琴？,哼。,（我也只是？難不成他以前也碰過其他演奏家嗎？）,（就這樣躺下來了……好隨便的態度……）,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Hmph.
+opening.r36.text,assets/dialogue/opening.json,steps[id=r36].text,opening_dialogue,opening,主角,（就這樣躺下來了……好隨便的態度……）,哼。,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,(He just lay right down... Talk about casual...)
+opening.r37.text,assets/dialogue/opening.json,steps[id=r37].text,opening_dialogue,opening,主角,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",（就這樣躺下來了……好隨便的態度……）,"Branch to safety word setup or tutorial; after safety word, tutorial or start",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Alright. For my recital, please work with me here.
+But before that—"
+opening.r37.choices.tutorial,assets/dialogue/opening.json,steps[id=r37].choices[id=tutorial].text,opening_choice,opening,player,【進入教學】,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",,Choice id=tutorial; routes to r41; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Start Tutorial】
+opening.r37.choices.safe_word,assets/dialogue/opening.json,steps[id=r37].choices[id=safe_word].text,opening_choice,opening,player,【安全詞設定】,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",,Choice id=safe_word; routes to r45; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Set Safe Word】
+opening.r37.choices_after_safe_word.tutorial,assets/dialogue/opening.json,steps[id=r37].choices_after_safe_word[id=tutorial].text,opening_choice,opening,player,【進入教學】,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",,Choice id=tutorial; routes to r41; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Start Tutorial】
+opening.r37.choices_after_safe_word.start,assets/dialogue/opening.json,steps[id=r37].choices_after_safe_word[id=start].text,opening_choice,opening,player,【開始調音】,"我知道了，為了我的音樂發表會，還請你配合。
+但是在這之前——",,Choice id=start; routes to r63; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Start Tuning】
+opening.r45.text,assets/dialogue/opening.json,steps[id=r45].text,opening_dialogue,opening,主角,有很重要的事情要先說好……,<待補教學圖>,……你想說什麼？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,There's something really important we need to agree on first...
+opening.r46.text,assets/dialogue/opening.json,steps[id=r46].text,opening_dialogue,opening,小提琴？,……你想說什麼？,有很重要的事情要先說好……,"雖然接下來我們要做的事情……可能有點刺激，
+但我還是希望有個「臨界點」。",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,...What is it?
+opening.r47.text,assets/dialogue/opening.json,steps[id=r47].text,opening_dialogue,opening,主角,"雖然接下來我們要做的事情……可能有點刺激，
+但我還是希望有個「臨界點」。",……你想說什麼？,"簡單來說，就是只要你承受不了，
+只要說出一個「安全詞」，我就會立刻停下來——",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"What we're about to do... might get a little intense,
+but I still want us to set a clear ""limit."""
+opening.r48.text,assets/dialogue/opening.json,steps[id=r48].text,opening_dialogue,opening,主角,"簡單來說，就是只要你承受不了，
+只要說出一個「安全詞」，我就會立刻停下來——","雖然接下來我們要做的事情……可能有點刺激，
+但我還是希望有個「臨界點」。",不需要。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Basically, if it gets to be too much for you,
+just say a ""safe word,"" and I'll stop right away—"
+opening.r49.text,assets/dialogue/opening.json,steps[id=r49].text,opening_dialogue,opening,小提琴？,不需要。,"簡單來說，就是只要你承受不了，
+只要說出一個「安全詞」，我就會立刻停下來——",咦？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,No need.
+opening.r50.text,assets/dialogue/opening.json,steps[id=r50].text,opening_dialogue,opening,主角,咦？,不需要。,"……真正興致上來的時候，不管說什麼你都停不下來，
+設置這個……沒有意義。",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,Huh?
+opening.r51.text,assets/dialogue/opening.json,steps[id=r51].text,opening_dialogue,opening,小提琴？,"……真正興致上來的時候，不管說什麼你都停不下來，
+設置這個……沒有意義。",咦？,不會沒有意義！這是很重要的事情！,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"...Once you really get into it, you won't stop, no matter what I say.
+There's no point setting a safe word."
+opening.r52.text,assets/dialogue/opening.json,steps[id=r52].text,opening_dialogue,opening,主角,不會沒有意義！這是很重要的事情！,"……真正興致上來的時候，不管說什麼你都停不下來，
+設置這個……沒有意義。","我答應你，無論等等調音時發生什麼，
+無論我們處於什麼狀態，只要你喊出安全詞，我就會立刻停下。",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,It's not pointless! This is really important!
+opening.r53.text,assets/dialogue/opening.json,steps[id=r53].text,opening_dialogue,opening,主角,"我答應你，無論等等調音時發生什麼，
+無論我們處於什麼狀態，只要你喊出安全詞，我就會立刻停下。",不會沒有意義！這是很重要的事情！,…………那你隨便設置一個吧。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"I promise you—no matter what happens during tuning,
+no matter how caught up we are, I'll stop the moment you say the safe word."
+opening.r54.text,assets/dialogue/opening.json,steps[id=r54].text,opening_dialogue,opening,小提琴？,…………那你隨便設置一個吧。,"我答應你，無論等等調音時發生什麼，
+無論我們處於什麼狀態，只要你喊出安全詞，我就會立刻停下。","（他的眼神，明顯就是對我毫無信任……
+不過，安全詞可是這種特殊關係的基礎，我不能馬虎。）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,......Then just set whatever you want.
+opening.r55.text,assets/dialogue/opening.json,steps[id=r55].text,opening_dialogue,opening,主角,"（他的眼神，明顯就是對我毫無信任……
+不過，安全詞可是這種特殊關係的基礎，我不能馬虎。）",…………那你隨便設置一個吧。,那，我設定的安全詞是——,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(That look in his eyes—he clearly doesn't trust me at all...
+Still, a safe word is the foundation of this kind of relationship. I can't take it lightly.)"
+opening.r56.text,assets/dialogue/opening.json,steps[id=r56].text,opening_dialogue,opening,主角,那，我設定的安全詞是——,"（他的眼神，明顯就是對我毫無信任……
+不過，安全詞可是這種特殊關係的基礎，我不能馬虎。）",那，剛剛那個，就是我們的「安全詞」了。,Safety word scene opens after r56,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Alright, the safe word I'm setting is—"
+opening.r58.text,assets/dialogue/opening.json,steps[id=r58].text,opening_dialogue,opening,主角,那，剛剛那個，就是我們的「安全詞」了。,那，我設定的安全詞是——,等等過程中，如果你有不舒服的話，一定要喊出來，知道嗎？,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Okay, that's our ""safe word"" from now on."
+opening.r59.text,assets/dialogue/opening.json,steps[id=r59].text,opening_dialogue,opening,主角,等等過程中，如果你有不舒服的話，一定要喊出來，知道嗎？,那，剛剛那個，就是我們的「安全詞」了。,…………,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"If you feel uncomfortable at any point, make sure you say so, okay?"
+opening.r60.text,assets/dialogue/opening.json,steps[id=r60].text,opening_dialogue,opening,小提琴？,…………,等等過程中，如果你有不舒服的話，一定要喊出來，知道嗎？,"（又不理我了……
+好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,......
+opening.r61.text,assets/dialogue/opening.json,steps[id=r61].text,opening_dialogue,opening,主角,"（又不理我了……
+好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",…………,話都說完的話，我們就開始吧。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(Ignoring me again...
+Well, now that the safe word is set, should I start right away?)"
+opening.r61.choices.tutorial,assets/dialogue/opening.json,steps[id=r61].choices[id=tutorial].text,opening_choice,opening,player,【進入教學】,"（又不理我了……
+好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",,Choice id=tutorial; routes to r41; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Start Tutorial】
+opening.r61.choices.start,assets/dialogue/opening.json,steps[id=r61].choices[id=start].text,opening_choice,opening,player,【開始調音】,"（又不理我了……
+好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",,Choice id=start; routes to r63; tutorial emits overlay; safe_word opens setup; start enters gameplay,Choice button width capped at 380 px,【Start Tuning】
+opening.r63.text,assets/dialogue/opening.json,steps[id=r63].text,opening_dialogue,opening,主角,話都說完的話，我們就開始吧。,"（又不理我了……
+好吧，既然安全詞設定好了的話，接下來要直接開始嗎？）",…………,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"If that's everything, let's get started."
+opening.r64.text,assets/dialogue/opening.json,steps[id=r64].text,opening_dialogue,opening,小提琴？,…………,話都說完的話，我們就開始吧。,"（就這樣，迫在眉睫的音樂發表會，突然變成男人的小提琴，
+還有雖然不明所以，但內心深去卻了然於心的「調音」儀式……）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,......
+opening.r65.text,assets/dialogue/opening.json,steps[id=r65].text,opening_dialogue,opening,主角,"（就這樣，迫在眉睫的音樂發表會，突然變成男人的小提琴，
+還有雖然不明所以，但內心深去卻了然於心的「調音」儀式……）",…………,"（雖然不知道接下來的相處中，能不能讓眼前的男人稍稍放下心防，
+但無論如何，為了我的音樂發表會，我都要「調教」你！）",,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(And just like that—an impending recital, a violin that suddenly turned into a man,
+and a ""tuning"" ritual I don't quite understand, yet somehow know by heart...)"
+opening.r66.text,assets/dialogue/opening.json,steps[id=r66].text,opening_dialogue,opening,主角,"（雖然不知道接下來的相處中，能不能讓眼前的男人稍稍放下心防，
+但無論如何，為了我的音樂發表會，我都要「調教」你！）","（就這樣，迫在眉睫的音樂發表會，突然變成男人的小提琴，
+還有雖然不明所以，但內心深去卻了然於心的「調音」儀式……）",那首先，你先把衣服給……呃，好啦，我自己來就是了。,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"(I don't know if I can get him to let his guard down, even a little,
+but no matter what, for my recital, I'm going to ""train"" you!)"
+opening.r67.text,assets/dialogue/opening.json,steps[id=r67].text,opening_dialogue,opening,主角,那首先，你先把衣服給……呃，好啦，我自己來就是了。,"（雖然不知道接下來的相處中，能不能讓眼前的男人稍稍放下心防，
+但無論如何，為了我的音樂發表會，我都要「調教」你！）",【他仍舊沉默不語，你鼓起勇氣，伸手輕撫過那銀白色的襯衣——】,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"So first, take off your... uh, fine, I'll do it myself."
+opening.r68.text,assets/dialogue/opening.json,steps[id=r68].text,opening_dialogue,opening,,【他仍舊沉默不語，你鼓起勇氣，伸手輕撫過那銀白色的襯衣——】,那首先，你先把衣服給……呃，好啦，我自己來就是了。,好了，我要開始囉——,,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"【He stays silent. Working up your courage, you reach out and brush your hand over his silver-white shirt—】"
+opening.r69.text,assets/dialogue/opening.json,steps[id=r69].text,opening_dialogue,opening,主角,好了，我要開始囉——,【他仍舊沉默不語，你鼓起勇氣，伸手輕撫過那銀白色的襯衣——】,,Transitions into gameplay,Novel bubble ~1000 px max; preserve intentional line breaks and punctuation,"Okay, here I go—"
