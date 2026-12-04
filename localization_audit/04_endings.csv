@@ -1,0 +1,142 @@
+﻿stable_id,source_file,text_field,category,phase_scene,speaker,chinese_source_text,preceding_dialogue,following_dialogue,gameplay_meaning_or_choice_outcome,ui_length_constraints
+ending.peak_depletion_failure.transition_line,assets/dialogue/endings.json,entries.peak_depletion_failure.transition_line,ending_transition,peak_depletion_failure,,唔……,,……,Ending id=peak_depletion_failure,Dialogue bubble
+ending.peak_depletion_failure.title,assets/dialogue/endings.json,entries.peak_depletion_failure.title,ending_title,peak_depletion_failure,,結局一,,……,Ending id=peak_depletion_failure,Title heading constrained by ChapterTitle layout
+ending.peak_depletion_failure.step.0,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[0].text,ending_dialogue,peak_depletion_failure,小提琴,……,,……那、那個……,Ending id=peak_depletion_failure; source_row=3,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.1,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[1].text,ending_dialogue,peak_depletion_failure,主角,……那、那個……,……,…………,Ending id=peak_depletion_failure; source_row=4,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.2,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[2].text,ending_dialogue,peak_depletion_failure,小提琴,…………,……那、那個……,"（哇，完全不理人。
+但仔細想想，是我的技術太差勁了，又不懂哄人開心……）",Ending id=peak_depletion_failure; source_row=5,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.3,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[3].text,ending_dialogue,peak_depletion_failure,主角,"（哇，完全不理人。
+但仔細想想，是我的技術太差勁了，又不懂哄人開心……）",…………,……對不起。,Ending id=peak_depletion_failure; source_row=6,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.4,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[4].text,ending_dialogue,peak_depletion_failure,主角,……對不起。,"（哇，完全不理人。
+但仔細想想，是我的技術太差勁了，又不懂哄人開心……）",……罷了，至少你有停下來，不是逼我繼續。,Ending id=peak_depletion_failure; source_row=7,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.5,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[5].text,ending_dialogue,peak_depletion_failure,小提琴,……罷了，至少你有停下來，不是逼我繼續。,……對不起。,以這點來說，你還算……勉強及格啦。,Ending id=peak_depletion_failure; source_row=8,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.6,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[6].text,ending_dialogue,peak_depletion_failure,小提琴,以這點來說，你還算……勉強及格啦。,……罷了，至少你有停下來，不是逼我繼續。,（嗯？他剛剛……是安慰我嗎？）,Ending id=peak_depletion_failure; source_row=9,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.7,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[7].text,ending_dialogue,peak_depletion_failure,主角,（嗯？他剛剛……是安慰我嗎？）,以這點來說，你還算……勉強及格啦。,"咳、咳嗯……不過你技術還是很糟、很爛，這是事實，
+今天你也搞砸了，這也是事實。只是……",Ending id=peak_depletion_failure; source_row=10,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.8,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[8].text,ending_dialogue,peak_depletion_failure,小提琴,"咳、咳嗯……不過你技術還是很糟、很爛，這是事實，
+今天你也搞砸了，這也是事實。只是……",（嗯？他剛剛……是安慰我嗎？）,……以後如果還有機會的話，也不是……不可以。,Ending id=peak_depletion_failure; source_row=11,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.9,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[9].text,ending_dialogue,peak_depletion_failure,小提琴,……以後如果還有機會的話，也不是……不可以。,"咳、咳嗯……不過你技術還是很糟、很爛，這是事實，
+今天你也搞砸了，這也是事實。只是……","沒有顧慮對象的情緒與不稱職的愛撫，
+你無疑搞砸了今夜的美好時光，但幸好，
+你並沒有在他真的很不舒服時選擇強迫對方……",Ending id=peak_depletion_failure; source_row=12,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.10,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[10].text,ending_dialogue,peak_depletion_failure,,"沒有顧慮對象的情緒與不稱職的愛撫，
+你無疑搞砸了今夜的美好時光，但幸好，
+你並沒有在他真的很不舒服時選擇強迫對方……",……以後如果還有機會的話，也不是……不可以。,"多虧如此，這把小提琴雖然不滿，卻沒有憤怒，
+性愛中的失敗不過尋常，但你很清楚，
+只要彼此願意，你們隨時都可以進行新的「調音」——",Ending id=peak_depletion_failure; source_row=13,Novel bubble max 1000 px
+ending.peak_depletion_failure.step.11,assets/dialogue/endings.json,entries.peak_depletion_failure.steps[11].text,ending_dialogue,peak_depletion_failure,,"多虧如此，這把小提琴雖然不滿，卻沒有憤怒，
+性愛中的失敗不過尋常，但你很清楚，
+只要彼此願意，你們隨時都可以進行新的「調音」——","沒有顧慮對象的情緒與不稱職的愛撫，
+你無疑搞砸了今夜的美好時光，但幸好，
+你並沒有在他真的很不舒服時選擇強迫對方……",,Ending id=peak_depletion_failure; source_row=14,Novel bubble max 1000 px
+ending.physical_imbalance_failure.title,assets/dialogue/endings.json,entries.physical_imbalance_failure.title,ending_title,physical_imbalance_failure,,結局二,,哈啊……啊啊……不要、不要了……,Ending id=physical_imbalance_failure,Title heading constrained by ChapterTitle layout
+ending.physical_imbalance_failure.step.0,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[0].text,ending_dialogue,physical_imbalance_failure,小提琴,哈啊……啊啊……不要、不要了……,,「不要」？為什麼不要了？你不是很舒服嗎？你瞧——,Ending id=physical_imbalance_failure; source_row=18,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.1,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[1].text,ending_dialogue,physical_imbalance_failure,主角,「不要」？為什麼不要了？你不是很舒服嗎？你瞧——,哈啊……啊啊……不要、不要了……,唔……唔啊！！,Ending id=physical_imbalance_failure; source_row=19,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.2,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[2].text,ending_dialogue,physical_imbalance_failure,小提琴,唔……唔啊！！,「不要」？為什麼不要了？你不是很舒服嗎？你瞧——,……！？怎、怎麼了？,Ending id=physical_imbalance_failure; source_row=20,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.3,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[3].text,ending_dialogue,physical_imbalance_failure,主角,……！？怎、怎麼了？,唔……唔啊！！,……不要……哈啊……,Ending id=physical_imbalance_failure; source_row=22,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.4,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[4].text,ending_dialogue,physical_imbalance_failure,小提琴,……不要……哈啊……,……！？怎、怎麼了？,昏、昏過去了？不會吧？喂！喂！？,Ending id=physical_imbalance_failure; source_row=23,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.5,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[5].text,ending_dialogue,physical_imbalance_failure,主角,昏、昏過去了？不會吧？喂！喂！？,……不要……哈啊……,…………,Ending id=physical_imbalance_failure; source_row=24,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.6,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[6].text,ending_dialogue,physical_imbalance_failure,小提琴,…………,昏、昏過去了？不會吧？喂！喂！？,剛剛還叫的那樣浪、那樣大聲，怎麼就這樣沒了？不過……,Ending id=physical_imbalance_failure; source_row=25,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.7,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[7].text,ending_dialogue,physical_imbalance_failure,主角,剛剛還叫的那樣浪、那樣大聲，怎麼就這樣沒了？不過……,…………,"剛剛的聲音，比其合奏，更像是哀號……
+這真的是舒服的嗎？還是說，其實他不想要這樣的感覺？",Ending id=physical_imbalance_failure; source_row=26,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.8,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[8].text,ending_dialogue,physical_imbalance_failure,,"剛剛的聲音，比其合奏，更像是哀號……
+這真的是舒服的嗎？還是說，其實他不想要這樣的感覺？",剛剛還叫的那樣浪、那樣大聲，怎麼就這樣沒了？不過……,…………,Ending id=physical_imbalance_failure; source_row=27,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.9,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[9].text,ending_dialogue,physical_imbalance_failure,小提琴,…………,"剛剛的聲音，比其合奏，更像是哀號……
+這真的是舒服的嗎？還是說，其實他不想要這樣的感覺？",……算了，他也回答不了我。先清理一下附近吧。,Ending id=physical_imbalance_failure; source_row=28,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.10,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[10].text,ending_dialogue,physical_imbalance_failure,主角,……算了，他也回答不了我。先清理一下附近吧。,…………,"小提琴的聲音愈發高亢、走調、哀鳴，都被你視若無物，
+等回過神來時，他已經如同崩斷的琴弦，
+整個人軟趴趴的癱倒在床上，彷彿昏了過去。",Ending id=physical_imbalance_failure; source_row=29,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.11,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[11].text,ending_dialogue,physical_imbalance_failure,,"小提琴的聲音愈發高亢、走調、哀鳴，都被你視若無物，
+等回過神來時，他已經如同崩斷的琴弦，
+整個人軟趴趴的癱倒在床上，彷彿昏了過去。",……算了，他也回答不了我。先清理一下附近吧。,"你被迫停了下來，心中慾火難消，
+然而眼前的小提琴已經承受不了任何「憐愛」，
+猶如死物一樣躺在白色床單上，奄奄一息。",Ending id=physical_imbalance_failure; source_row=30,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.12,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[12].text,ending_dialogue,physical_imbalance_failure,,"你被迫停了下來，心中慾火難消，
+然而眼前的小提琴已經承受不了任何「憐愛」，
+猶如死物一樣躺在白色床單上，奄奄一息。","小提琴的聲音愈發高亢、走調、哀鳴，都被你視若無物，
+等回過神來時，他已經如同崩斷的琴弦，
+整個人軟趴趴的癱倒在床上，彷彿昏了過去。",只剩下虛弱的、空虛的、沒有任何溫存的，哀哀弦鳴——,Ending id=physical_imbalance_failure; source_row=31,Novel bubble max 1000 px
+ending.physical_imbalance_failure.step.13,assets/dialogue/endings.json,entries.physical_imbalance_failure.steps[13].text,ending_dialogue,physical_imbalance_failure,,只剩下虛弱的、空虛的、沒有任何溫存的，哀哀弦鳴——,"你被迫停了下來，心中慾火難消，
+然而眼前的小提琴已經承受不了任何「憐愛」，
+猶如死物一樣躺在白色床單上，奄奄一息。",,Ending id=physical_imbalance_failure; source_row=32,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.transition_line,assets/dialogue/endings.json,entries.emotional_imbalance_failure.transition_line,ending_transition,emotional_imbalance_failure,,唔……,,唔……！,Ending id=emotional_imbalance_failure,Dialogue bubble
+ending.emotional_imbalance_failure.title,assets/dialogue/endings.json,entries.emotional_imbalance_failure.title,ending_title,emotional_imbalance_failure,,結局三,,唔……！,Ending id=emotional_imbalance_failure,Title heading constrained by ChapterTitle layout
+ending.emotional_imbalance_failure.step.0,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[0].text,ending_dialogue,emotional_imbalance_failure,小提琴,唔……！,,怎、怎麼了？不舒服嗎？我太用力了？還是太粗魯了？,Ending id=emotional_imbalance_failure; source_row=36,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.1,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[1].text,ending_dialogue,emotional_imbalance_failure,主角,怎、怎麼了？不舒服嗎？我太用力了？還是太粗魯了？,唔……！,"……是沒有，話說你幹嘛這樣畏畏縮縮的，
+我又不是玻璃人偶，一碰就破。",Ending id=emotional_imbalance_failure; source_row=37,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.2,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[2].text,ending_dialogue,emotional_imbalance_failure,小提琴,"……是沒有，話說你幹嘛這樣畏畏縮縮的，
+我又不是玻璃人偶，一碰就破。",怎、怎麼了？不舒服嗎？我太用力了？還是太粗魯了？,我、我只是不希望你不舒服嘛……,Ending id=emotional_imbalance_failure; source_row=38,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.3,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[3].text,ending_dialogue,emotional_imbalance_failure,主角,我、我只是不希望你不舒服嘛……,"……是沒有，話說你幹嘛這樣畏畏縮縮的，
+我又不是玻璃人偶，一碰就破。",還是，你覺得我這樣溫柔反而沒意思了？嫌棄我技術不好？,Ending id=emotional_imbalance_failure; source_row=39,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.4,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[4].text,ending_dialogue,emotional_imbalance_failure,主角,還是，你覺得我這樣溫柔反而沒意思了？嫌棄我技術不好？,我、我只是不希望你不舒服嘛……,…………,Ending id=emotional_imbalance_failure; source_row=40,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.5,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[5].text,ending_dialogue,emotional_imbalance_failure,小提琴,…………,還是，你覺得我這樣溫柔反而沒意思了？嫌棄我技術不好？,喂！你別不說話啊！喂——,Ending id=emotional_imbalance_failure; source_row=41,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.6,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[6].text,ending_dialogue,emotional_imbalance_failure,主角,喂！你別不說話啊！喂——,…………,咕、咕嚕——,Ending id=emotional_imbalance_failure; source_row=42,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.7,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[7].text,ending_dialogue,emotional_imbalance_failure,,咕、咕嚕——,喂！你別不說話啊！喂——,…………,Ending id=emotional_imbalance_failure; source_row=43,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.8,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[8].text,ending_dialogue,emotional_imbalance_failure,小提琴,…………,咕、咕嚕——,…………,Ending id=emotional_imbalance_failure; source_row=44,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.9,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[9].text,ending_dialogue,emotional_imbalance_failure,主角,…………,…………,噗……噗哈哈哈！我、我肚子餓了……抱歉，抱歉……,Ending id=emotional_imbalance_failure; source_row=45,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.10,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[10].text,ending_dialogue,emotional_imbalance_failure,小提琴,噗……噗哈哈哈！我、我肚子餓了……抱歉，抱歉……,…………,"吼！氣氛都沒了啦……
+算了算了，走，去吃宵夜！",Ending id=emotional_imbalance_failure; source_row=46,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.11,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[11].text,ending_dialogue,emotional_imbalance_failure,主角,"吼！氣氛都沒了啦……
+算了算了，走，去吃宵夜！",噗……噗哈哈哈！我、我肚子餓了……抱歉，抱歉……,"不知是運氣不好，或者純粹是因技術不足，
+你雖盡自己所能，卻終究沒能讓小提琴完全沉浸其中。",Ending id=emotional_imbalance_failure; source_row=47,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.12,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[12].text,ending_dialogue,emotional_imbalance_failure,,"不知是運氣不好，或者純粹是因技術不足，
+你雖盡自己所能，卻終究沒能讓小提琴完全沉浸其中。","吼！氣氛都沒了啦……
+算了算了，走，去吃宵夜！",不過，或許是始終有照顧到對方的心情，他的表情清爽愉悅，與你們第一次相遇時已是大不相同，或許……這是好的開始？,Ending id=emotional_imbalance_failure; source_row=48,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.13,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[13].text,ending_dialogue,emotional_imbalance_failure,,不過，或許是始終有照顧到對方的心情，他的表情清爽愉悅，與你們第一次相遇時已是大不相同，或許……這是好的開始？,"不知是運氣不好，或者純粹是因技術不足，
+你雖盡自己所能，卻終究沒能讓小提琴完全沉浸其中。","你們一邊吃著消夜，一邊有一搭沒一搭地聊起了天，
+彼此間沒有半點床地情事失敗的窘迫。",Ending id=emotional_imbalance_failure; source_row=49,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.14,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[14].text,ending_dialogue,emotional_imbalance_failure,,"你們一邊吃著消夜，一邊有一搭沒一搭地聊起了天，
+彼此間沒有半點床地情事失敗的窘迫。",不過，或許是始終有照顧到對方的心情，他的表情清爽愉悅，與你們第一次相遇時已是大不相同，或許……這是好的開始？,因為你很清楚，只要彼此願意，你們隨時都能開始一段「新的調音」——,Ending id=emotional_imbalance_failure; source_row=50,Novel bubble max 1000 px
+ending.emotional_imbalance_failure.step.15,assets/dialogue/endings.json,entries.emotional_imbalance_failure.steps[15].text,ending_dialogue,emotional_imbalance_failure,,因為你很清楚，只要彼此願意，你們隨時都能開始一段「新的調音」——,"你們一邊吃著消夜，一邊有一搭沒一搭地聊起了天，
+彼此間沒有半點床地情事失敗的窘迫。",,Ending id=emotional_imbalance_failure; source_row=51,Novel bubble max 1000 px
+ending.success.transition_line,assets/dialogue/endings.json,entries.success.transition_line,ending_transition,success,,啊！……,,哈啊……哈啊……唔！,Ending id=success,Dialogue bubble
+ending.success.title,assets/dialogue/endings.json,entries.success.title,ending_title,success,,結局四,,哈啊……哈啊……唔！,Ending id=success,Title heading constrained by ChapterTitle layout
+ending.success.step.0,assets/dialogue/endings.json,entries.success.steps[0].text,ending_dialogue,success,小提琴,哈啊……哈啊……唔！,,（好重……明明是小提琴卻這麼重真是有夠反直覺！但是……）,Ending id=success; source_row=56,Novel bubble max 1000 px
+ending.success.step.1,assets/dialogue/endings.json,entries.success.steps[1].text,ending_dialogue,success,主角,（好重……明明是小提琴卻這麼重真是有夠反直覺！但是……）,哈啊……哈啊……唔！,"（能夠感受到他那全身心的重量都靠在自己身上，
+水乳交融，彷彿我與他本該就是一體。）",Ending id=success; source_row=57,Novel bubble max 1000 px
+ending.success.step.2,assets/dialogue/endings.json,entries.success.steps[2].text,ending_dialogue,success,主角,"（能夠感受到他那全身心的重量都靠在自己身上，
+水乳交融，彷彿我與他本該就是一體。）",（好重……明明是小提琴卻這麼重真是有夠反直覺！但是……）,小提琴的琴聲悠揚，在你的觸手中發出僅有他才能發出的，連綿而悠揚的音調。,Ending id=success; source_row=58,Novel bubble max 1000 px
+ending.success.step.3,assets/dialogue/endings.json,entries.success.steps[3].text,ending_dialogue,success,,小提琴的琴聲悠揚，在你的觸手中發出僅有他才能發出的，連綿而悠揚的音調。,"（能夠感受到他那全身心的重量都靠在自己身上，
+水乳交融，彷彿我與他本該就是一體。）",這……真的是我的聲音？原來、原來我能發出這樣……？,Ending id=success; source_row=59,Novel bubble max 1000 px
+ending.success.step.4,assets/dialogue/endings.json,entries.success.steps[4].text,ending_dialogue,success,小提琴,這……真的是我的聲音？原來、原來我能發出這樣……？,小提琴的琴聲悠揚，在你的觸手中發出僅有他才能發出的，連綿而悠揚的音調。,嗯，是你的聲音……很好聽呢。,Ending id=success; source_row=60,Novel bubble max 1000 px
+ending.success.step.5,assets/dialogue/endings.json,entries.success.steps[5].text,ending_dialogue,success,主角,嗯，是你的聲音……很好聽呢。,這……真的是我的聲音？原來、原來我能發出這樣……？,…………,Ending id=success; source_row=61,Novel bubble max 1000 px
+ending.success.step.6,assets/dialogue/endings.json,entries.success.steps[6].text,ending_dialogue,success,小提琴,…………,嗯，是你的聲音……很好聽呢。,……太好了，我不是壞掉的小提琴……,Ending id=success; source_row=62,Novel bubble max 1000 px
+ending.success.step.7,assets/dialogue/endings.json,entries.success.steps[7].text,ending_dialogue,success,小提琴,……太好了，我不是壞掉的小提琴……,…………,"他抽噎了幾聲，隨後像是想起你還在場，
+立刻拉了旁邊的枕頭遮住自己的臉。
+即便如此，也能聽到枕頭下依稀的聲響……",Ending id=success; source_row=63,Novel bubble max 1000 px
+ending.success.step.8,assets/dialogue/endings.json,entries.success.steps[8].text,ending_dialogue,success,,"他抽噎了幾聲，隨後像是想起你還在場，
+立刻拉了旁邊的枕頭遮住自己的臉。
+即便如此，也能聽到枕頭下依稀的聲響……",……太好了，我不是壞掉的小提琴……,"你微微一笑，似乎忘記了這只是一場為了演奏會而促成的調音，
+輕挑慢捻，專注尋找著小提琴那隱蔽的，未能被開發的音色。",Ending id=success; source_row=64,Novel bubble max 1000 px
+ending.success.step.9,assets/dialogue/endings.json,entries.success.steps[9].text,ending_dialogue,success,,"你微微一笑，似乎忘記了這只是一場為了演奏會而促成的調音，
+輕挑慢捻，專注尋找著小提琴那隱蔽的，未能被開發的音色。","他抽噎了幾聲，隨後像是想起你還在場，
+立刻拉了旁邊的枕頭遮住自己的臉。
+即便如此，也能聽到枕頭下依稀的聲響……",哈啊……還可以繼續嗎？好舒服？,Ending id=success; source_row=65,Novel bubble max 1000 px
+ending.success.step.10,assets/dialogue/endings.json,entries.success.steps[10].text,ending_dialogue,success,小提琴,哈啊……還可以繼續嗎？好舒服？,"你微微一笑，似乎忘記了這只是一場為了演奏會而促成的調音，
+輕挑慢捻，專注尋找著小提琴那隱蔽的，未能被開發的音色。",當然可以，交給我就好。,Ending id=success; source_row=66,Novel bubble max 1000 px
+ending.success.step.11,assets/dialogue/endings.json,entries.success.steps[11].text,ending_dialogue,success,主角,當然可以，交給我就好。,哈啊……還可以繼續嗎？好舒服？,嗯……,Ending id=success; source_row=67,Novel bubble max 1000 px
+ending.success.step.12,assets/dialogue/endings.json,entries.success.steps[12].text,ending_dialogue,success,小提琴,嗯……,當然可以，交給我就好。,"他完全褪去了之前的戒備，全身放鬆，
+毫無保留的將自己交給了你，
+而在這場緩慢的演奏中，你只想享受與他那難分難捨的纏綿——",Ending id=success; source_row=68,Novel bubble max 1000 px
+ending.success.step.13,assets/dialogue/endings.json,entries.success.steps[13].text,ending_dialogue,success,,"他完全褪去了之前的戒備，全身放鬆，
+毫無保留的將自己交給了你，
+而在這場緩慢的演奏中，你只想享受與他那難分難捨的纏綿——",嗯……,,Ending id=success; source_row=69,Novel bubble max 1000 px
+ending.safeword_ignored_failure.transition_line,assets/dialogue/endings.json,entries.safeword_ignored_failure.transition_line,ending_transition,safeword_ignored_failure,,唔……,,……住手！{safe_word}、{safe_word}……！,Ending id=safeword_ignored_failure,Dialogue bubble
+ending.safeword_ignored_failure.title,assets/dialogue/endings.json,entries.safeword_ignored_failure.title,ending_title,safeword_ignored_failure,,結局五,,……住手！{safe_word}、{safe_word}……！,Ending id=safeword_ignored_failure,Title heading constrained by ChapterTitle layout
+ending.safeword_ignored_failure.step.0,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[0].text,ending_dialogue,safeword_ignored_failure,小提琴,……住手！{safe_word}、{safe_word}……！,,別這樣嘛！再來一下？再來一下就好……你可以的對不對？,Ending id=safeword_ignored_failure; source_row=74,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.1,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[1].text,ending_dialogue,safeword_ignored_failure,主角,別這樣嘛！再來一下？再來一下就好……你可以的對不對？,……住手！{safe_word}、{safe_word}……！,不要……啊啊……,Ending id=safeword_ignored_failure; source_row=75,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.2,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[2].text,ending_dialogue,safeword_ignored_failure,小提琴,不要……啊啊……,別這樣嘛！再來一下？再來一下就好……你可以的對不對？,"隨著你撫弄的速度加快、力道加深，
+他的悲鳴終於從求饒變成嗚咽，從抗拒變成無奈——",Ending id=safeword_ignored_failure; source_row=76,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.3,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[3].text,ending_dialogue,safeword_ignored_failure,,"隨著你撫弄的速度加快、力道加深，
+他的悲鳴終於從求饒變成嗚咽，從抗拒變成無奈——",不要……啊啊……,……,Ending id=safeword_ignored_failure; source_row=77,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.4,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[4].text,ending_dialogue,safeword_ignored_failure,小提琴,……,"隨著你撫弄的速度加快、力道加深，
+他的悲鳴終於從求饒變成嗚咽，從抗拒變成無奈——",你聽？這聲音很好聽對不對？你很喜歡啊，剛剛為甚麼要拒絕呢？,Ending id=safeword_ignored_failure; source_row=78,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.5,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[5].text,ending_dialogue,safeword_ignored_failure,主角,你聽？這聲音很好聽對不對？你很喜歡啊，剛剛為甚麼要拒絕呢？,……,…………,Ending id=safeword_ignored_failure; source_row=79,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.6,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[6].text,ending_dialogue,safeword_ignored_failure,小提琴,…………,你聽？這聲音很好聽對不對？你很喜歡啊，剛剛為甚麼要拒絕呢？,"小提琴不再發出刺耳難耐的嘶鳴，
+轉而變成悅耳的、毫無牴觸的低語。",Ending id=safeword_ignored_failure; source_row=80,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.7,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[7].text,ending_dialogue,safeword_ignored_failure,,"小提琴不再發出刺耳難耐的嘶鳴，
+轉而變成悅耳的、毫無牴觸的低語。",…………,"完成了呢，我的小提琴。
+只能屬於我的，只有琴聲的小提琴。",Ending id=safeword_ignored_failure; source_row=81,Novel bubble max 1000 px
+ending.safeword_ignored_failure.step.8,assets/dialogue/endings.json,entries.safeword_ignored_failure.steps[8].text,ending_dialogue,safeword_ignored_failure,主角,"完成了呢，我的小提琴。
+只能屬於我的，只有琴聲的小提琴。","小提琴不再發出刺耳難耐的嘶鳴，
+轉而變成悅耳的、毫無牴觸的低語。",,Ending id=safeword_ignored_failure; source_row=82,Novel bubble max 1000 px
