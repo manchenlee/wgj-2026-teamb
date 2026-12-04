@@ -1,0 +1,81 @@
+﻿stable_id,source_file,text_field,category,phase_scene,speaker,chinese_source_text,preceding_dialogue,following_dialogue,gameplay_meaning_or_choice_outcome,ui_length_constraints,en
+tutorial.step.0.heading,assets/dialogue/tutorial.json,steps[0].heading,tutorial,tutorial / step 1,,生心理切換,,調音,,Card width 530 px; body rich text markup must stay valid,Switch Modes
+tutorial.step.0.body,assets/dialogue/tutorial.json,steps[0].body,tutorial,tutorial / step 1,,"點擊左方按鈕，或按Ｑ，自由切換遊玩模式。
+[color=#1766b1]調音[/color]：節奏遊戲
+[color=#be2537]對話[/color]：文字選項",,調音,,Card width 530 px; body rich text markup must stay valid,"Click the button on the left or press Q to switch modes anytime.
+[color=#1766b1]Tuning[/color]: Rhythm game
+[color=#be2537]Dialogue[/color]: Text choices"
+tutorial.step.0.button,assets/dialogue/tutorial.json,steps[0].button,tutorial,tutorial / step 1,,下一步,,調音,Button advances step,Card width 530 px; body rich text markup must stay valid,Next
+tutorial.step.1.heading,assets/dialogue/tutorial.json,steps[1].heading,tutorial,tutorial / step 2,,調音,生心理切換,對話,,Card width 655 px; body rich text markup must stay valid,Tuning
+tutorial.step.1.body,assets/dialogue/tutorial.json,steps[1].body,tutorial,tutorial / step 2,,"請在圓圈縮小時操作三種音符：
+[color=#dc313b]紅色「click」[/color]：單次點擊。
+[color=#347db4]藍色「slide」[/color]：按住並沿軌跡滑動。
+[color=#d88a00]黃色「👆」[/color]：在圓形內按住，轉圈或左右滑動。",生心理切換,對話,,Card width 655 px; body rich text markup must stay valid,"Follow the prompts as the circles shrink:
+[color=#dc313b]Red ""click""[/color]: Click once.
+[color=#347db4]Blue ""slide""[/color]: Hold and follow the path.
+[color=#d88a00]Yellow ""👆""[/color]: Hold inside the circle and move in circles or side to side."
+tutorial.step.1.button,assets/dialogue/tutorial.json,steps[1].button,tutorial,tutorial / step 2,,下一步,生心理切換,對話,Button advances step,Card width 655 px; body rich text markup must stay valid,Next
+tutorial.step.2.heading,assets/dialogue/tutorial.json,steps[2].heading,tutorial,tutorial / step 3,,對話,調音,分數條,,Card width 610 px; body rich text markup must stay valid,Dialogue
+tutorial.step.2.body,assets/dialogue/tutorial.json,steps[2].body,tutorial,tutorial / step 3,,"根據對話內容，選擇最合適的回覆。
+",調音,分數條,,Card width 610 px; body rich text markup must stay valid,Read the dialogue and choose the best reply.
+tutorial.step.2.button,assets/dialogue/tutorial.json,steps[2].button,tutorial,tutorial / step 3,,下一步,調音,分數條,Button advances step,Card width 610 px; body rich text markup must stay valid,Next
+tutorial.step.3.heading,assets/dialogue/tutorial.json,steps[3].heading,tutorial,tutorial / step 4,,分數條,對話,,,Card width 715 px; body rich text markup must stay valid,Status Bars
+tutorial.step.3.body,assets/dialogue/tutorial.json,steps[3].body,tutorial,tutorial / step 4,,"[color=#1766b1]快感度[/color]：調音模式中，正確操作會加分，反之扣分。
+[color=#be2537]親密度[/color]：對話模式中，選擇合適回覆會加分，反之扣分。
+兩者皆會隨時間減少，請時刻觀察小提琴的狀態，適時切換模式。
+任一過低或過高都會進入不同結局。
+試著調整分數，解開所有結局吧！",對話,,,Card width 715 px; body rich text markup must stay valid,"[color=#1766b1]Pleasure[/color]: Hit notes correctly in Tuning Mode to raise it. Mistakes lower it.
+[color=#be2537]Intimacy[/color]: Choose appropriate replies in Dialogue Mode to raise it. Poor choices lower it.
+Both decrease over time. Keep an eye on the violin's condition and switch modes as needed.
+If either score gets too low or too high, you'll reach a different ending.
+Adjust both scores to discover every ending!"
+tutorial.step.3.button,assets/dialogue/tutorial.json,steps[3].button,tutorial,tutorial / step 4,,回到故事,對話,,Button advances step,Card width 715 px; body rich text markup must stay valid,Back to Story
+ui.TitleScreen.StartButtonRoot/ButtonLabel.text,scenes/screens/TitleScreen.tscn,StartButtonRoot/ButtonLabel.text,ui,TitleScreen,,遊戲開始,,,,Verify 1440×1024 layout,Start Game
+ui.TitleScreen.CreditsButtonRoot/ButtonLabel.text,scenes/screens/TitleScreen.tscn,CreditsButtonRoot/ButtonLabel.text,ui,TitleScreen,,開發團隊,,,,Verify 1440×1024 layout,Credits
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/Header/Title.text,scenes/screens/WarningScreen.tscn,ModalCenter/PromptPanel/PanelLayout/Header/Title.text,ui,WarningScreen,,成人內容提醒,,,,Verify 1440×1024 layout,Adult Content Warning
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/LeaveButton.text,scenes/screens/WarningScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/LeaveButton.text,ui,WarningScreen,,離開遊戲,,,,Verify 1440×1024 layout,Exit Game
+ui.WarningScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,scenes/screens/WarningScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,ui,WarningScreen,,確認遊玩,,,,Verify 1440×1024 layout,Continue
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/Header/Title.text,scenes/screens/SafeWordScreen.tscn,ModalCenter/PromptPanel/PanelLayout/Header/Title.text,ui,SafeWordScreen,,提示,,,,Verify 1440×1024 layout,Notice
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/PromptLabel.text,scenes/screens/SafeWordScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/PromptLabel.text,ui,SafeWordScreen,,請輸入安全詞,,,,Verify 1440×1024 layout,Enter a safe word
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/SafeWordInput.placeholder_text,scenes/screens/SafeWordScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/SafeWordInput.placeholder_text,ui,SafeWordScreen,,點選輸入文字，例如：紅色,,,,Verify 1440×1024 layout,"e.g., red"
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ResetButton.text,scenes/screens/SafeWordScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ResetButton.text,ui,SafeWordScreen,,重新輸入,,,,Verify 1440×1024 layout,Reset
+ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,scenes/screens/SafeWordScreen.tscn,ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text,ui,SafeWordScreen,,確定,,,,Verify 1440×1024 layout,Confirm
+ui.EndingScreen.ChapterTitle/HeadingLabel.text,scenes/screens/EndingScreen.tscn,ChapterTitle/HeadingLabel.text,ui,EndingScreen,,結局四,,,,Verify 1440×1024 layout,Ending 4
+ui.EndingScreen.ChapterTitle/RestartButtons/RestartButton.button_text,scenes/screens/EndingScreen.tscn,ChapterTitle/RestartButtons/RestartButton.button_text,ui,EndingScreen,,再度演奏,,,,Short fixed-size control,Play Again
+ui.EndingScreen.ChapterTitle/RestartButtons/BackToTitleButton.button_text,scenes/screens/EndingScreen.tscn,ChapterTitle/RestartButtons/BackToTitleButton.button_text,ui,EndingScreen,,回到標題,,,,Short fixed-size control,Back to Title
+ui.EndingScreen.FeedbackSurvey/FeedbackTitle.text,scenes/screens/EndingScreen.tscn,FeedbackSurvey/FeedbackTitle.text,ui,EndingScreen,,回饋問卷,,,,Verify 1440×1024 layout,Feedback Survey
+ui.CreditsScreen.Scroll/Content/TeamHeading.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamHeading.text,credits,CreditsScreen,,開發團隊,,,,Verify 1440×1024 layout,Development Team
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Name.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Name.text,credits,CreditsScreen,,阿青,,,,Verify 1440×1024 layout,阿青
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Roles.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor1/Roles.text,credits,CreditsScreen,,企劃、文本、音訊、美術協力,,,,Verify 1440×1024 layout,"Design, Writing, Audio, Additional Art"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Name.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Name.text,credits,CreditsScreen,,曼成MCH,,,,Verify 1440×1024 layout,曼成MCH
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Roles.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor2/Roles.text,credits,CreditsScreen,,程式、音訊、美術協力、文本協力,,,,Verify 1440×1024 layout,"Programming, Audio, Additional Art, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Name.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Name.text,credits,CreditsScreen,,小M,,,,Verify 1440×1024 layout,小M
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Roles.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor3/Roles.text,credits,CreditsScreen,,美術、文本協力,,,,Verify 1440×1024 layout,"Art, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor4/Roles.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor4/Roles.text,credits,CreditsScreen,,UI、企劃、程式協力、文本協力,,,,Verify 1440×1024 layout,"UI, Design, Additional Programming, Additional Writing"
+ui.CreditsScreen.Scroll/Content/TeamColumns/Inner/Rows/Contributor5/Roles.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/TeamColumns/Inner/Rows/Contributor5/Roles.text,credits,CreditsScreen,,早期開發協力,,,,Verify 1440×1024 layout,Early Development Support
+ui.CreditsScreen.Scroll/Content/AssetsHeading.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/AssetsHeading.text,credits,CreditsScreen,,使用素材,,,,Verify 1440×1024 layout,Asset Credits
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Music/Category.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/AssetColumns/Inner/Rows/Music/Category.text,credits,CreditsScreen,,音樂,,,,Verify 1440×1024 layout,Music
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Sound/Category.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/AssetColumns/Inner/Rows/Sound/Category.text,credits,CreditsScreen,,音效,,,,Verify 1440×1024 layout,Sound Effects
+ui.CreditsScreen.Scroll/Content/AssetColumns/Inner/Rows/Sound/Description.text,scenes/screens/CreditsScreen.tscn,Scroll/Content/AssetColumns/Inner/Rows/Sound/Description.text,credits,CreditsScreen,,On-Jin ～音人～,,,,Verify 1440×1024 layout,On-Jin ～音人～
+ui.CreditsScreen.BackButton/Label.text,scenes/screens/CreditsScreen.tscn,BackButton/Label.text,credits,CreditsScreen,,返回標題,,,,Verify 1440×1024 layout,Back to Title
+ui.InteractionModeToggle.SwitchHintGroup/ToggleButton.tooltip_text,scenes/components/InteractionModeToggle.tscn,SwitchHintGroup/ToggleButton.tooltip_text,ui,InteractionModeToggle,,切換調音／對話模式（Q）,,,,Short fixed-size control,Switch Modes (Q)
+ui.PauseMenu.Buttons/ContinueButton.button_text,scenes/components/PauseMenu.tscn,Buttons/ContinueButton.button_text,ui,PauseMenu,,繼續遊戲,,,,Short fixed-size control,Resume
+ui.PauseMenu.Buttons/TitleButton.button_text,scenes/components/PauseMenu.tscn,Buttons/TitleButton.button_text,ui,PauseMenu,,回到標題,,,,Short fixed-size control,Back to Title
+ui.PauseMenu.Buttons/ExitButton.button_text,scenes/components/PauseMenu.tscn,Buttons/ExitButton.button_text,ui,PauseMenu,,離開遊戲,,,,Short fixed-size control,Exit Game
+ui.TutorialOverlay.Navigation/PreviousButton.text,scenes/components/TutorialOverlay.tscn,Navigation/PreviousButton.text,ui,TutorialOverlay,,上一步,,,,Verify 1440×1024 layout,Previous
+ui.TutorialOverlay.Navigation/NextButton.text,scenes/components/TutorialOverlay.tscn,Navigation/NextButton.text,ui,TutorialOverlay,,下一步,,,,Verify 1440×1024 layout,Next
+ui.WarningScreen.BodyLabel.text,scenes/screens/WarningScreen.tscn,BodyLabel.text,warning,WarningScreen,,"本作含成人及 BDSM 內容，
+僅供 18 歲以上玩家。
+未達法定年齡請立即離開。",,,,Fixed warning panel; must remain readable at 1440×1024,"This game contains adult content and BDSM themes.
+For players aged 18 and over only.
+If you are under the legal age, please leave now."
+code.SAFE_WORD_DEFAULT,scripts/gameplay/GameConfig.gd,SAFE_WORD_DEFAULT,safe_word_default,safe_word,,紅色,,,Default example/value; {safe_word} interpolated in dialogue,10 Unicode codepoints maximum,red
+code.empty_input_warning,scripts/core/safe_word_screen.gd,empty_input_warning,validation,SafeWordScreen,,請設定安全詞,,,Shown for empty safe word,Short inline warning,Please set a safe word
+code.max_length_warning,scripts/core/safe_word_screen.gd,max_length_warning,validation,SafeWordScreen,,最多 10 字,,,Shown on excess input,Short inline warning; limit is 10 codepoints,10 characters max
+code.talk_current_tooltip,scripts/ui/interaction_mode_toggle.gd,talk_current_tooltip,tooltip,gameplay,,目前：對話模式（Q 切換）,,,Active dialogue mode,Tooltip,Current: Dialogue Mode (Q to switch)
+code.talk_switch_tooltip,scripts/ui/interaction_mode_toggle.gd,talk_switch_tooltip,tooltip,gameplay,,切換至對話模式（Q）,,,Switch to dialogue mode with Q,Tooltip,Switch to Dialogue Mode (Q)
+code.music_switch_tooltip,scripts/ui/interaction_mode_toggle.gd,music_switch_tooltip,tooltip,gameplay,,切換至調音模式（Q）,,,Switch to tuning mode with Q,Tooltip,Switch to Tuning Mode (Q)
+code.music_current_tooltip,scripts/ui/interaction_mode_toggle.gd,music_current_tooltip,tooltip,gameplay,,目前：調音模式（Q 切換）,,,Active tuning mode,Tooltip,Current: Tuning Mode (Q to switch)
+code.companion_speaker,scripts/ui/conversation_viewport.gd,companion_speaker,speaker,gameplay,,小提琴,,,Companion name label,Small bubble header,Violin
+code.player_speaker,scripts/ui/conversation_viewport.gd,player_speaker,speaker,gameplay,,主角,,,Player name label,Small bubble header,You
+project.display_name,project.godot,application.config/name,app_title,window / OS,,觸動心弦,,,Visible in window/task switcher and export metadata,No scene constraint,Heartstrings
