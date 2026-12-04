@@ -7,6 +7,7 @@ signal debug_requested
 
 @onready var _start_button_root: Control = $StartButtonRoot
 @onready var _start_button: Button = $StartButtonRoot/StartButton
+@onready var _start_label: Label = $StartButtonRoot/ButtonLabel
 @onready var _credits_button_root: Control = $CreditsButtonRoot
 @onready var _credits_button: Button = $CreditsButtonRoot/CreditsButton
 @onready var _logo: TextureRect = $Logo
@@ -17,6 +18,8 @@ signal debug_requested
 @onready var _language_button: Button = $LanguageButton
 
 const COVER_FRAME_SECONDS: float = 1.0 / 6.0
+const START_LABEL_FONT_SIZE := 42
+const ENGLISH_START_LABEL_FONT_SIZE := 36
 const _COVER_1 := preload("res://assets/art/screens/title/cover_1.png")
 const _COVER_2 := preload("res://assets/art/screens/title/cover_2.png")
 const _COVER_3 := preload("res://assets/art/screens/title/cover_3.png")
@@ -70,6 +73,10 @@ func _toggle_language() -> void:
 
 func _refresh_language_button() -> void:
 	_language_button.text = "ENG" if LocaleService.current_locale() == LocaleService.ENGLISH else "繁中"
+	_start_label.add_theme_font_size_override(
+		"font_size",
+		ENGLISH_START_LABEL_FONT_SIZE if LocaleService.current_locale() == LocaleService.ENGLISH else START_LABEL_FONT_SIZE
+	)
 	_language_button.queue_redraw()
 
 func _draw_language_button() -> void:

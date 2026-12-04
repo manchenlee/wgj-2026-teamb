@@ -64,6 +64,11 @@ func _load_tutorial_steps() -> void:
 func _layout() -> void:
 	if _card == null:
 		return
+	var next_width := 220.0 if LocaleService.current_locale() == LocaleService.ENGLISH and _step == 3 else 160.0
+	_next_button.custom_minimum_size.x = next_width
+	_next_button.size.x = next_width
+	_navigation.custom_minimum_size.x = 172.0 + next_width
+	_navigation.size.x = 172.0 + next_width
 	var preferred_width := card_widths[_step]
 	var card_width := minf(preferred_width, size.x - 36.0)
 	_body.custom_minimum_size.x = card_width - 56.0

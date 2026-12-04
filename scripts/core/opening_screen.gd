@@ -65,8 +65,10 @@ var _pose_transition_complete := false
 var _skip_button_base_scale := Vector2.ONE
 var _ui_hidden := false
 var _ui_hint_tween: Tween
+var _default_bubble_minimum_size: Vector2
 
 func _ready() -> void:
+	_default_bubble_minimum_size = dialogue_bubble.minimum_bubble_size
 	_ui_hidden = false
 	_dialogue_ui.show()
 	_skip_button_root.show()
@@ -414,8 +416,22 @@ func _apply_backdrop_tint(tint_value: Variant) -> void:
 func _apply_dialogue(entry: Dictionary) -> void:
 	var speaker_value: Variant = entry.get("speaker", null)
 	var speaker_text := "" if speaker_value == null else str(speaker_value)
-	dialogue_bubble.set_speaker_text(speaker_text)
+	dialogue_bubble.set_speaker_text(LocaleService.display_speaker(speaker_text))
 	dialogue_bubble.set_dialogue_text(str(entry.get("text", "")))
+	call_deferred("_fit_dialogue_bubble_to_text")
+
+func _fit_dialogue_bubble_to_text() -> void:
+	if not is_node_ready():
+		return
+	var bubble_height := _default_bubble_minimum_size.y
+	if LocaleService.current_locale() == LocaleService.ENGLISH:
+		bubble_height = maxf(bubble_height, ceilf(
+			dialogue_label.get_combined_minimum_size().y
+			+ dialogue_bubble.text_margins.y + dialogue_bubble.text_margins.w
+		))
+	if not is_equal_approx(dialogue_bubble.minimum_bubble_size.y, bubble_height):
+		dialogue_bubble.minimum_bubble_size = Vector2(_default_bubble_minimum_size.x, bubble_height)
+		_layout_dialogue_ui()
 
 func _apply_tentacles(cue: String) -> void:
 	if _tentacles_tween != null and _tentacles_tween.is_running():

@@ -19,7 +19,6 @@ const SCENE_KEYS := [
 	"ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/SafeWordInput.placeholder_text",
 	"ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ResetButton.text",
 	"ui.SafeWordScreen.ModalCenter/PromptPanel/PanelLayout/ContentMargin/Content/ButtonRow/ContinueButton.text",
-	"ui.EndingScreen.ChapterTitle/HeadingLabel.text",
 	"ui.EndingScreen.ChapterTitle/RestartButtons/RestartButton.button_text",
 	"ui.EndingScreen.ChapterTitle/RestartButtons/BackToTitleButton.button_text",
 	"ui.EndingScreen.FeedbackSurvey/FeedbackTitle.text",
@@ -84,6 +83,18 @@ static func feedback_path(path: String) -> String:
 
 static func default_safe_word() -> String:
 	return "red" if current_locale() == ENGLISH else "紅色"
+
+static func display_speaker(authored_speaker: String) -> String:
+	if current_locale() != ENGLISH:
+		return authored_speaker
+	match authored_speaker:
+		"主角":
+			return ui("code.player_speaker")
+		"小提琴":
+			return ui("code.companion_speaker")
+		"小提琴？":
+			return ui("code.companion_speaker") + "?"
+	return authored_speaker
 
 static func localize_tree(root: Node) -> void:
 	for key: String in SCENE_KEYS:
