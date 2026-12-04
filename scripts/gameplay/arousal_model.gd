@@ -4,6 +4,10 @@ extends RefCounted
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
 
 const POSITIVE_BALANCE_FACTOR_AT_BEST_THRESHOLD: float = 0.2
+const PHYSICAL_COUNTER_LIMIT: float = 24.0
+const EMOTIONAL_COUNTER_LIMIT: float = 8.0
+const PHYSICAL_DECAY_COEFFICIENT: float = 0.02
+const EMOTIONAL_DECAY_COEFFICIENT: float = 0.06
 
 var phase_config = null
 var physical: float = 40.0
@@ -12,6 +16,8 @@ var peak: float = 0.0
 var physical_activity_grace_remaining: float = 0.0
 var emotional_activity_grace_remaining: float = 0.0
 var peak_has_activated: bool = false
+var physical_outcome_counter: float = 0.0
+var emotional_outcome_counter: float = 0.0
 
 func set_phase_config(next_phase_config) -> void:
 	phase_config = next_phase_config
@@ -23,6 +29,27 @@ func reset() -> void:
 	physical_activity_grace_remaining = 0.0
 	emotional_activity_grace_remaining = 0.0
 	peak_has_activated = peak > 0.0
+	physical_outcome_counter = 0.0
+	emotional_outcome_counter = 0.0
+
+func record_physical_outcome(outcome: float) -> void:
+	physical_outcome_counter = clampf(physical_outcome_counter + outcome, -PHYSICAL_COUNTER_LIMIT, PHYSICAL_COUNTER_LIMIT)
+
+func record_emotional_outcome(outcome: float) -> void:
+	emotional_outcome_counter = clampf(emotional_outcome_counter + outcome, -EMOTIONAL_COUNTER_LIMIT, EMOTIONAL_COUNTER_LIMIT)
+
+func get_physical_decay_rate() -> float:
+	return _effective_decay_rate("physical_decay_rate", physical_outcome_counter, PHYSICAL_COUNTER_LIMIT, PHYSICAL_DECAY_COEFFICIENT)
+
+func get_emotional_decay_rate() -> float:
+	return _effective_decay_rate("emotional_decay_rate", emotional_outcome_counter, EMOTIONAL_COUNTER_LIMIT, EMOTIONAL_DECAY_COEFFICIENT)
+
+func _effective_decay_rate(property_name: String, outcome_counter: float, limit: float, coefficient: float) -> float:
+	if not bool(_get_config_value("adaptive_decay_enabled", false)):
+		return float(_get_config_value(property_name, 0.2))
+	var normalized := tanh(coefficient * outcome_counter) / tanh(coefficient * limit)
+	var range_size := 0.15 if outcome_counter >= 0.0 else 0.30
+	return clampf(0.2 - range_size * normalized, 0.05, 0.5)
 
 func apply_physical(delta_value: float) -> void:
 	physical = Config.clamp_value(physical + delta_value)
@@ -41,9 +68,9 @@ func apply_decay(delta: float) -> void:
 	emotional_activity_grace_remaining = maxf(emotional_activity_grace_remaining - delta, 0.0)
 
 	if physical_activity_grace_remaining <= 0.0:
-		physical = Config.clamp_value(physical - _get_config_value("physical_decay_rate", 0.3) * delta)
+		physical = Config.clamp_value(physical - get_physical_decay_rate() * delta)
 	if emotional_activity_grace_remaining <= 0.0:
-		emotional = Config.clamp_value(emotional - _get_config_value("emotional_decay_rate", 0.3) * delta)
+		emotional = Config.clamp_value(emotional - get_emotional_decay_rate() * delta)
 
 func update_peak(delta: float) -> void:
 	var difference := absf(physical - emotional)

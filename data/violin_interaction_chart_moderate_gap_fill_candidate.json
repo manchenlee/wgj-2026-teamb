@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_timeline": "res://data/violin_timeline.json",
-  "source_sha256": "7cda3f0ed1cf4b0423af8a1cb3e181a64ccd41cfd73be3a177cf6588c63e6063",
+  "source_sha256": "af5f4c870d5a9f2fca5dfe55e51c74761626e4a0b83fee685709f23ecca49367",
   "loop_duration_seconds": 145.540563,
   "generation_config": {
     "strategy": "moderate_gap_fill_candidate",
@@ -13,7 +13,7 @@
     "slide_checkpoint_timeout_seconds": 2.0,
     "gap_fill_seed": 2026,
     "gap_fill_beat_seconds": 0.3870967741935484,
-    "gap_fill_max_total": 10,
+    "gap_fill_max_total": 20,
     "gap_fill_min_spacing_seconds": 0.9
   },
   "events": [
@@ -173,6 +173,21 @@
         26
       ],
       "checkpoints": []
+    },
+    {
+      "id": "gap_fill_click_0039",
+      "type": "click",
+      "spawn_time": 14.296774,
+      "source_start_time": 15.096774,
+      "source_end_time": 15.289516,
+      "pitch": 71,
+      "pitch_note_index": 28,
+      "note_indices": [
+        28
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0030",
@@ -368,6 +383,21 @@
         59
       ],
       "checkpoints": []
+    },
+    {
+      "id": "gap_fill_click_0071",
+      "type": "click",
+      "spawn_time": 26.683871,
+      "source_start_time": 27.483871,
+      "source_end_time": 27.676613,
+      "pitch": 67,
+      "pitch_note_index": 61,
+      "note_indices": [
+        61
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0066",
@@ -573,6 +603,21 @@
       ]
     },
     {
+      "id": "gap_fill_click_0102",
+      "type": "click",
+      "spawn_time": 38.683871,
+      "source_start_time": 39.483871,
+      "source_end_time": 39.612097,
+      "pitch": 76,
+      "pitch_note_index": 102,
+      "note_indices": [
+        102
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
+    },
+    {
       "id": "slide_0109",
       "type": "slide",
       "spawn_time": 39.58712,
@@ -700,6 +745,21 @@
           "pitch": 84
         }
       ]
+    },
+    {
+      "id": "gap_fill_click_0118",
+      "type": "click",
+      "spawn_time": 44.877419,
+      "source_start_time": 45.677419,
+      "source_end_time": 45.805645,
+      "pitch": 81,
+      "pitch_note_index": 136,
+      "note_indices": [
+        136
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0143",
@@ -899,6 +959,21 @@
           "pitch": 71
         }
       ]
+    },
+    {
+      "id": "gap_fill_click_0138",
+      "type": "click",
+      "spawn_time": 52.619355,
+      "source_start_time": 53.419355,
+      "source_end_time": 53.547581,
+      "pitch": 67,
+      "pitch_note_index": 184,
+      "note_indices": [
+        184
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0193",
@@ -1431,6 +1506,21 @@
       "checkpoints": []
     },
     {
+      "id": "gap_fill_click_0211",
+      "type": "click",
+      "spawn_time": 80.877419,
+      "source_start_time": 81.677419,
+      "source_end_time": 82.06371,
+      "pitch": 71,
+      "pitch_note_index": 290,
+      "note_indices": [
+        290
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
+    },
+    {
       "id": "slide_0294",
       "type": "slide",
       "spawn_time": 82.038758,
@@ -1510,6 +1600,21 @@
         303
       ],
       "checkpoints": []
+    },
+    {
+      "id": "gap_fill_click_0227",
+      "type": "click",
+      "spawn_time": 87.070968,
+      "source_start_time": 87.870968,
+      "source_end_time": 88.06371,
+      "pitch": 71,
+      "pitch_note_index": 305,
+      "note_indices": [
+        305
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0307",
@@ -1705,6 +1810,21 @@
         336
       ],
       "checkpoints": []
+    },
+    {
+      "id": "gap_fill_click_0259",
+      "type": "click",
+      "spawn_time": 99.458065,
+      "source_start_time": 100.258065,
+      "source_end_time": 100.450807,
+      "pitch": 67,
+      "pitch_note_index": 338,
+      "note_indices": [
+        338
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0343",
@@ -1910,6 +2030,21 @@
       ]
     },
     {
+      "id": "gap_fill_click_0290",
+      "type": "click",
+      "spawn_time": 111.458065,
+      "source_start_time": 112.258065,
+      "source_end_time": 112.38629,
+      "pitch": 76,
+      "pitch_note_index": 379,
+      "note_indices": [
+        379
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
+    },
+    {
       "id": "slide_0386",
       "type": "slide",
       "spawn_time": 112.361356,
@@ -2037,6 +2172,21 @@
           "pitch": 84
         }
       ]
+    },
+    {
+      "id": "gap_fill_click_0306",
+      "type": "click",
+      "spawn_time": 117.651613,
+      "source_start_time": 118.451613,
+      "source_end_time": 118.579839,
+      "pitch": 81,
+      "pitch_note_index": 413,
+      "note_indices": [
+        413
+      ],
+      "checkpoints": [],
+      "origin": "gap_fill",
+      "pitch_origin": "unused_midi"
     },
     {
       "id": "slide_0420",

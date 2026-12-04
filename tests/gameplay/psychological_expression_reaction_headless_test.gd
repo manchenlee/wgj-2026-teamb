@@ -46,7 +46,8 @@ func _test_good_and_bad_choice_paths() -> void:
 	game._on_choice_selected("good", "good choice")
 	var good_request: Dictionary = _request_for(game, PSYCHOLOGICAL_SOURCE)
 	_assert(good_request.get("expression") == PSYCHOLOGICAL_POSITIVE, "Good choice did not request psychological POSITIVE.")
-	_assert(game.arousal_model.emotional == initial_emotional + 15.0, "Good choice no longer applies exactly +15 emotional score.")
+	_assert(game.arousal_model.emotional == initial_emotional + 20.0, "Good choice no longer applies exactly +20 emotional score.")
+	_assert(game.arousal_model.emotional_outcome_counter == 1.0, "Good choice did not count once for adaptive decay.")
 	_assert(game.character_area.prompt_layer.get_child_count() == heart_count_before + 5, "Good choice did not use the existing five-heart burst path.")
 	_assert(not game.failure_flash.visible, "Good choice unexpectedly used failure feedback.")
 	_assert(game.current_expression_state == PSYCHOLOGICAL_POSITIVE, "Good reaction was not displayed immediately.")
@@ -65,9 +66,21 @@ func _test_good_and_bad_choice_paths() -> void:
 	game._on_choice_selected("bad", "bad choice")
 	var bad_request: Dictionary = _request_for(game, PSYCHOLOGICAL_SOURCE)
 	_assert(bad_request.get("expression") == NEGATIVE, "Bad choice did not request psychological NEGATIVE.")
-	_assert(game.arousal_model.emotional == initial_emotional - 5.0, "Bad choice no longer applies exactly -5 emotional score.")
+	_assert(game.arousal_model.emotional == initial_emotional - 8.0, "Bad choice no longer applies exactly -8 emotional score.")
+	_assert(game.arousal_model.emotional_outcome_counter == -1.0, "Bad choice did not count once for adaptive decay.")
 	_assert(game.failure_flash.visible, "Bad choice did not use the existing failure-flash path.")
 	_assert(game.arousal_model.physical == initial_physical and game.current_visual_band == initial_band, "Bad expression request changed physical score or visual band.")
+	game.queue_free()
+	await process_frame
+
+	game = await _create_game()
+	game.psychological_dialogue_controller.current_entry = {
+		"choice": [{"id": "neutral"}],
+		"response": {"neutral": ["neutral reply"]},
+	}
+	game.psychological_dialogue_controller.choice_prompt_pending = true
+	game._on_choice_selected("neutral", "neutral choice")
+	_assert(game.arousal_model.emotional_outcome_counter == 0.0, "Neutral choice changed adaptive count.")
 	game.queue_free()
 	await process_frame
 
@@ -80,6 +93,7 @@ func _test_reaction_duration_and_mode_switch() -> void:
 	_assert(game.psychological_dialogue_timer.is_stopped(), "Post-choice response started an automatic reading timer.")
 
 	game.set_interaction_mode(PHYSIOLOGICAL_MODE)
+	_assert(game.arousal_model.emotional_outcome_counter == 1.0, "Mode switch cleared adaptive count.")
 	_assert(game.current_expression_state == PSYCHOLOGICAL_POSITIVE, "Mode switch cleared the psychological reaction.")
 	_assert(game.psychological_dialogue_timer.is_stopped(), "Mode switch started a psychological dialogue timer.")
 	game._advance_character_expression_reactions(0.49)
@@ -91,6 +105,8 @@ func _test_reaction_duration_and_mode_switch() -> void:
 	_assert(not game.get_character_expression_request_state().requests.has(PSYCHOLOGICAL_SOURCE), "Returning to psychological mode retained the previous dialogue reaction.")
 	_assert(not game.psychological_dialogue_controller.current_line.is_empty(), "A new psychological dialogue did not produce an opening line.")
 	_assert(game.dialogue_panel.get_dialogue_history().size() == 1, "A new psychological dialogue did not replace the previous history with one opening line.")
+	game.reset_run()
+	_assert(game.arousal_model.emotional_outcome_counter == 0.0, "New run did not reset adaptive count.")
 	game.queue_free()
 	await process_frame
 

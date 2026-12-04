@@ -49,7 +49,7 @@ func _test_reading_duration_bounds() -> void:
 		"feedback_reading_lead_seconds": 1.0
 	})
 	_assert(phase.choice_timeout_seconds == 8.0, "Initial choice timeout is not eight seconds.")
-	_assert(phase.choice_timeout_emotional_penalty == 2.0, "Initial timeout penalty is not two points.")
+	_assert(phase.choice_timeout_emotional_penalty == 3.0, "Initial timeout penalty is not three points.")
 	_assert(PHASE_CONFIG.new({"choice_timeout_emotional_penalty": 3.5}).choice_timeout_emotional_penalty == 3.5, "Timeout penalty cannot be configured.")
 	_assert(is_equal_approx(phase.reading_duration_for_text(""), 2.0), "Short line did not use reading minimum.")
 	_assert(is_equal_approx(phase.reading_duration_for_text("字".repeat(36)), 4.0), "Reading time did not scale with text length.")
@@ -59,6 +59,7 @@ func _test_choice_timer_and_penalty() -> void:
 	var game = GAME_SCENE.instantiate()
 	root.add_child(game)
 	await process_frame
+	game.set_interaction_mode(0)
 	game.psychological_dialogue_timer.stop()
 	game.choice_timeout_timer.stop()
 	game.arousal_model.physical = 50.0
@@ -94,7 +95,8 @@ func _test_choice_timer_and_penalty() -> void:
 	var emotional_before_timeout: float = game.arousal_model.emotional
 	var history_before_timeout: int = game.dialogue_panel.get_dialogue_history().size()
 	game._on_choice_timeout()
-	_assert(is_equal_approx(game.arousal_model.emotional, emotional_before_timeout - 2.0), "Ordinary timeout did not apply exactly two emotional points.")
+	_assert(is_equal_approx(game.arousal_model.emotional, emotional_before_timeout - 3.0), "Ordinary timeout did not apply exactly three emotional points.")
+	_assert(game.arousal_model.emotional_outcome_counter == -0.5, "Ordinary timeout did not count once for adaptive decay.")
 	_assert(not game._has_failed_safe_word_choice, "Choice timeout disabled safe-word dialogue.")
 	_assert(not game.psychological_dialogue_controller.choice_prompt_pending, "Timeout retained a pending choice.")
 	_assert(game.psychological_dialogue_controller.is_group_complete(), "Timeout did not end the dialogue group.")
@@ -107,6 +109,7 @@ func _test_choice_timer_and_penalty() -> void:
 	var score_after_timeout: float = game.arousal_model.emotional
 	game._on_choice_timeout()
 	_assert(is_equal_approx(game.arousal_model.emotional, score_after_timeout), "Duplicate timeout applied a second penalty.")
+	_assert(game.arousal_model.emotional_outcome_counter == -0.5, "Duplicate timeout changed adaptive count.")
 	for item in game.dialogue_panel.get_dialogue_history():
 		_assert(item.get("speaker_type", "") != "player", "Timeout was recorded as a selected answer.")
 
@@ -120,6 +123,7 @@ func _test_choice_timer_and_penalty() -> void:
 	game.choice_timeout_timer.start(8.0)
 	game._on_choice_timeout()
 	_assert(is_equal_approx(game.arousal_model.emotional, score_after_timeout), "Safe-word timeout received the ordinary penalty.")
+	_assert(game.arousal_model.emotional_outcome_counter == -0.5, "Safe-word timeout changed adaptive count.")
 	_assert(not game.psychological_dialogue_controller.choice_prompt_pending, "Safe-word timeout did not clear its decision.")
 	game.psychological_dialogue_timer.stop()
 	game.arousal_model.emotional = 40.0
@@ -132,10 +136,10 @@ func _test_choice_timer_and_penalty() -> void:
 	game.psychological_dialogue_controller.choice_prompt_pending = true
 	game.choice_timeout_timer.start(8.0)
 	game._on_choice_selected("good", "好")
-	_assert(is_equal_approx(game.arousal_model.emotional, 50.0), "Selected answer did not retain its existing reward.")
+	_assert(is_equal_approx(game.arousal_model.emotional, 60.0), "Selected answer did not retain its existing reward.")
 	_assert(not game._has_failed_safe_word_choice, "Reward choice disabled safe-word dialogue.")
 	game._on_choice_timeout()
-	_assert(is_equal_approx(game.arousal_model.emotional, 50.0), "A selected answer was penalized by a late timeout.")
+	_assert(is_equal_approx(game.arousal_model.emotional, 60.0), "A selected answer was penalized by a late timeout.")
 
 	game.psychological_dialogue_timer.stop()
 	game.psychological_dialogue_controller.current_entry = {"condition": {"physical": "any"}, "feedback": ["再選一次。"]}
@@ -145,7 +149,7 @@ func _test_choice_timer_and_penalty() -> void:
 	game.set_interaction_mode(1)
 	_assert(game.choice_timeout_timer.paused, "Physical mode did not pause an outstanding choice.")
 	game._on_choice_timeout()
-	_assert(is_equal_approx(game.arousal_model.emotional, 50.0), "Paused physical-mode choice applied a penalty.")
+	_assert(is_equal_approx(game.arousal_model.emotional, 60.0), "Paused physical-mode choice applied a penalty.")
 	game.set_interaction_mode(0)
 	_assert(not game.choice_timeout_timer.paused, "Returning to psychological mode left the choice timer paused.")
 	game.psychological_dialogue_controller.reset()
@@ -258,6 +262,7 @@ func _test_manual_dialogue_advance() -> void:
 	var game = GAME_SCENE.instantiate()
 	root.add_child(game)
 	await process_frame
+	game.set_interaction_mode(0)
 	var bubble: CurrentSpeechBubble = game.dialogue_panel.current_speech_bubble
 	_assert(game.dialogue_panel.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Conversation viewport captured outside clicks.")
 	_assert(bubble.mouse_filter == Control.MOUSE_FILTER_STOP, "Dialogue bubble does not receive clicks.")

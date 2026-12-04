@@ -1315,6 +1315,14 @@ func _on_choice_selected(choice_quality: String, choice_text: String) -> void:
 	choice_panel.clear_choices()
 	var is_safe_word_choice := psychological_dialogue_controller.is_safe_word_choice_pending()
 	var outcome := psychological_dialogue_controller.apply_choice(choice_quality, arousal_model)
+	if not is_safe_word_choice:
+		var effect := str(outcome.get("choice_effect", ""))
+		var adaptive_outcome := 0.0
+		if effect == "positive" or (effect.is_empty() and choice_quality == "good"):
+			adaptive_outcome = 1.0
+		elif effect == "negative" or effect == "bad_ending" or (effect.is_empty() and choice_quality == "bad"):
+			adaptive_outcome = -1.0
+		arousal_model.record_emotional_outcome(adaptive_outcome)
 	if is_safe_word_choice:
 		_first_safe_word_dialogue_active = false
 	if is_safe_word_choice and bool(outcome.get("is_wrong_choice", false)):
@@ -1361,6 +1369,7 @@ func _on_choice_timeout() -> void:
 	if ordinary_choice:
 		var penalty := maxf(0.0, active_phase_config.choice_timeout_emotional_penalty)
 		arousal_model.apply_emotional(-penalty)
+		arousal_model.record_emotional_outcome(-0.5)
 		var ending_type := EndingEvaluatorClass.evaluate(arousal_model)
 		if not ending_type.is_empty():
 			_begin_ending_transition(ending_type, true)

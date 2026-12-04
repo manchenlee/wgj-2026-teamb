@@ -23,7 +23,7 @@ func _run() -> void:
 	var manager := MANAGER.new() as InteractionSpotManager
 	controller._load_interaction_chart(manager)
 	_check(manager.get_chart_debug_state()["mode"] == "Moderate_Gap_Fill", "Fresh launch did not select Gap Fill")
-	_check(manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 10, "Default loop has wrong Gap Fill density")
+	_check(manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 20, "Default loop has wrong Gap Fill density")
 	var first_ids: Array[String] = []
 	for event: Dictionary in manager._chart_events:
 		if String(event.get("origin", "")) == "gap_fill":
@@ -35,7 +35,7 @@ func _run() -> void:
 	for event: Dictionary in manager._chart_events:
 		if String(event.get("origin", "")) == "gap_fill":
 			next_ids.append(String(event["id"]))
-	_check(next_ids.size() == 10 and first_ids != next_ids, "Consecutive loops did not vary deterministically")
+	_check(next_ids.size() == 20 and first_ids != next_ids, "Consecutive loops did not vary deterministically")
 	var fallback := MANAGER.new() as InteractionSpotManager
 	controller._load_interaction_chart(fallback, "res://data/missing_gap_fill_bank.json")
 	_check(fallback.get_chart_debug_state()["mode"] == "Moderate", "Missing Gap Fill bank did not use Moderate fallback")

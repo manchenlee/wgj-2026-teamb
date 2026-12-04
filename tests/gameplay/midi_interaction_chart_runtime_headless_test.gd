@@ -324,7 +324,7 @@ func _test_router_clock_connection() -> void:
 		expected_mode = "Moderate_Gap_Fill"
 	_check(game.spot_manager.get_chart_debug_state()["mode"] == expected_mode, "Game selected the wrong chart mode")
 	if expected_mode == "Moderate_Gap_Fill":
-		_check(game.spot_manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 10, "Game missed default Gap Fill bank")
+		_check(game.spot_manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 20, "Game missed default Gap Fill bank")
 	_check(game.spot_spawn_timer.is_stopped(), "Gameplay started random spot scheduling")
 	_check(router.current_bgm_key == "gameplay", "Gameplay changed the piano BGM route")
 	_check(router.get_gameplay_bgm_position() >= 0.0, "Router did not expose the playing piano position")
