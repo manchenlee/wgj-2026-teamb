@@ -25,7 +25,7 @@
     {
       "id": "r6",
       "speaker": "主角",
-      "text": "Whoa, so much dust! Cough, cough...! W-well, it's an old violin,\nand the music shop said nobody's played it in years...",
+      "text": "Whoa, so much dust! Cough, cough...!\nW-well, it's an old violin,\nand the music shop said nobody's played it in years...",
       "source_row": 6,
       "character": {
         "base": "res://assets/art/character/normal_violin.tres",
@@ -38,7 +38,7 @@
     {
       "id": "r7",
       "speaker": "主角",
-      "text": "Oh well, my recital's right around the corner,\nand this violin caught my eye... Huh? Something sounds off...",
+      "text": "Oh well, my recital's right around the corner,\nand this violin caught my eye...\nHuh? Something sounds off...",
       "source_row": 7,
       "next": "r9",
       "character": {
@@ -214,7 +214,7 @@
     {
       "id": "r23",
       "speaker": "小提琴？",
-      "text": "Isn't that what you people want...? To do those things with your own hands?",
+      "text": "Isn't that what you people want...?\nTo do those things with your own hands?",
       "source_row": 23,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -251,7 +251,7 @@
     {
       "id": "r27",
       "speaker": "小提琴？",
-      "text": "...You're just like the last one. Going to tie me up with those tentacles like ropes,\ndrip candle wax on me, and strap me down—",
+      "text": "...You're just like the last one.\nGoing to tie me up with those tentacles like ropes,\ndrip candle wax on me, and strap me down—",
       "source_row": 27,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -272,7 +272,7 @@
     {
       "id": "r29",
       "speaker": "主角",
-      "text": "I—I didn't mean to—no, wait, that's not what I mean!\nY-you have to let me tune you, b-but I don't want to force you...",
+      "text": "I—I didn't mean to—no, wait, that's not what I mean!\nY-you have to let me tune you,\nb-but I don't want to force you...",
       "source_row": 29,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -299,7 +299,7 @@
     {
       "id": "r31",
       "speaker": "主角",
-      "text": "(He's not listening to me at all... Still, if I don't work up the nerve to tune him,\nmy upcoming recital is doomed!)",
+      "text": "(He's not listening to me at all...\nStill, if I don't work up the nerve to tune him,\nmy upcoming recital is doomed!)",
       "source_row": 31,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -478,7 +478,7 @@
     {
       "id": "r51",
       "speaker": "小提琴？",
-      "text": "...Once you really get into it, you won't stop, no matter what I say.\nThere's no point setting a safe word.",
+      "text": "...Once you really get into it, you won't stop,\nno matter what I say.\nThere's no point setting a safe word.",
       "source_row": 51,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -499,7 +499,7 @@
     {
       "id": "r53",
       "speaker": "主角",
-      "text": "I promise you—no matter what happens during tuning,\nno matter how caught up we are, I'll stop the moment you say the safe word.",
+      "text": "I promise you—no matter what happens during tuning,\nno matter how caught up we are,\nI'll stop the moment you say the safe word.",
       "source_row": 53,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -552,7 +552,7 @@
     {
       "id": "r59",
       "speaker": "主角",
-      "text": "If you feel uncomfortable at any point, make sure you say so, okay?",
+      "text": "If you feel uncomfortable at any point,\nmake sure you say so, okay?",
       "source_row": 59,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -573,7 +573,7 @@
     {
       "id": "r61",
       "speaker": "主角",
-      "text": "(Ignoring me again...\nWell, now that the safe word is set, should I start right away?)",
+      "text": "(Ignoring me again...\nWell, now that the safe word is set,\nshould I start right away?)",
       "source_row": 61,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
@@ -627,7 +627,7 @@
     {
       "id": "r66",
       "speaker": "主角",
-      "text": "(I don't know if I can get him to let his guard down, even a little,\nbut no matter what, for my recital, I'm going to \"train\" you!)",
+      "text": "(I don't know if I can get him to let his guard down,\neven a little,\nbut no matter what, for my recital,\nI'm going to \"train\" you!)",
       "source_row": 66,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",
