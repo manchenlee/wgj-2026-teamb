@@ -15,6 +15,7 @@ signal debug_requested
 @onready var _background: TextureRect = $Background
 @onready var _hover_cover: TextureRect = $HoverCover
 @onready var _skip_button: TextureButton = $SkipButton
+@onready var _language_button_background: Control = $LanguageButtonBackground
 @onready var _language_button: Button = $LanguageButton
 
 const COVER_FRAME_SECONDS: float = 1.0 / 6.0
@@ -41,9 +42,11 @@ func _reset_button_visual(button_root: Control, base_scale: Vector2) -> void:
 
 func _ready() -> void:
 	_language_button.pressed.connect(_toggle_language)
-	_language_button.draw.connect(_draw_language_button)
+	_language_button_background.draw.connect(_draw_language_button)
 	_language_button.mouse_entered.connect(_refresh_language_button)
 	_language_button.mouse_exited.connect(_refresh_language_button)
+	_language_button.button_down.connect(_refresh_language_button)
+	_language_button.button_up.connect(_refresh_language_button)
 	_refresh_language_button()
 	_debug_hotspot.pressed.connect(func() -> void: debug_requested.emit())
 	_start_button.mouse_entered.connect(func() -> void: _on_button_mouse_entered(_start_button_root, _start_button_base_scale))
@@ -77,14 +80,17 @@ func _refresh_language_button() -> void:
 		"font_size",
 		ENGLISH_START_LABEL_FONT_SIZE if LocaleService.current_locale() == LocaleService.ENGLISH else START_LABEL_FONT_SIZE
 	)
-	_language_button.queue_redraw()
+	_language_button_background.queue_redraw()
 
 func _draw_language_button() -> void:
 	var points := PackedVector2Array([Vector2(50, 1), Vector2(99, 40), Vector2(50, 79), Vector2(1, 40), Vector2(50, 1)])
-	if _language_button.button_pressed or _language_button.is_hovered():
-		var alpha := 0.18 if _language_button.button_pressed else 0.09
-		_language_button.draw_colored_polygon(PackedVector2Array([Vector2(50, 1), Vector2(99, 40), Vector2(50, 79), Vector2(1, 40)]), Color(1, 1, 1, alpha))
-	_language_button.draw_polyline(points, Color.WHITE, 2.0, true)
+	var fill_color := Color.WHITE
+	if _language_button.button_pressed:
+		fill_color = Color(0.9, 0.9, 0.9)
+	elif _language_button.is_hovered():
+		fill_color = Color(0.96, 0.96, 0.96)
+	_language_button_background.draw_colored_polygon(points, fill_color)
+	_language_button_background.draw_polyline(points, Color.WHITE, 2.0, true)
 
 func _animate_in() -> void:
 	_logo.modulate.a = 0.0
