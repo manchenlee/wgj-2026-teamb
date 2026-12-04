@@ -42,7 +42,6 @@ signal back_pressed
 @onready var _full_image: TextureRect = $Viewer/FullImage
 @onready var _full_tail: TextureRect = $Viewer/FullTail
 @onready var _image_click_button: Button = $Viewer/ImageClickButton
-@onready var _cycle_hint: Label = $Viewer/CycleHint
 @onready var _viewer_caption: Label = $Viewer/ViewerCaption
 @onready var _close_viewer_button: Button = $Viewer/CloseViewerButton
 
@@ -55,11 +54,10 @@ var _thumbnail_cache: Dictionary = {}
 func _ready() -> void:
 	if _is_english():
 		$Frame/Layout/Header/Title.text = "CG Gallery"
-		_back_button.text = "Back to Ending"
+		_back_button.text = "Back"
 		_endings_button.text = "Ending CGs"
 		_characters_button.text = "Character Variants"
-		_close_viewer_button.text = "Back to Thumbnails"
-		_cycle_hint.text = "Click image to change expression"
+		_close_viewer_button.text = "Back"
 	_build_catalog()
 	_back_button.pressed.connect(func() -> void: back_pressed.emit())
 	_endings_button.pressed.connect(func() -> void: _show_category("endings"))
@@ -169,7 +167,6 @@ func _open_entry(entry: Dictionary) -> void:
 		_full_tail.texture = ResourceLoader.load(tail_path, "Texture2D", ResourceLoader.CACHE_MODE_IGNORE) as Texture2D if not tail_path.is_empty() else null
 		_full_tail.visible = _full_tail.texture != null
 		_image_click_button.show()
-		_cycle_hint.show()
 		_show_character_expression()
 		_viewer.show()
 		return
@@ -180,7 +177,6 @@ func _open_entry(entry: Dictionary) -> void:
 	_full_image.texture = texture
 	_full_tail.hide()
 	_image_click_button.hide()
-	_cycle_hint.hide()
 	_viewer_caption.text = String(entry["caption"])
 	_viewer.show()
 

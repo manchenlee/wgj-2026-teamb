@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/cg_gallery_screen.gd" id="1_gallery"]
 [ext_resource type="FontFile" path="res://assets/fonts/GenRyuMin2TW-B.otf" id="2_font"]
@@ -15,6 +15,42 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gallery_back_normal"]
+bg_color = Color(0.78, 0.57, 0.31, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.76, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gallery_back_hover"]
+bg_color = Color(0.88, 0.67, 0.39, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.58, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gallery_back_pressed"]
+bg_color = Color(0.62, 0.44, 0.23, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.76, 0.46, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="CgGalleryScreen" type="Control"]
 z_index = 20
@@ -73,11 +109,19 @@ theme_override_font_sizes/font_size = 42
 text = "CG鑑賞"
 
 [node name="BackButton" type="Button" parent="Frame/Layout/Header"]
-custom_minimum_size = Vector2(170, 52)
+custom_minimum_size = Vector2(205, 68)
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 24
-text = "返回結局"
+theme_override_colors/font_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_gallery_back_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gallery_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gallery_back_pressed")
+text = "返回"
 
 [node name="Categories" type="HBoxContainer" parent="Frame/Layout"]
 layout_mode = 2
@@ -150,7 +194,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = 70.0
+offset_top = 110.0
 offset_right = -30.0
 offset_bottom = -72.0
 mouse_filter = 2
@@ -164,7 +208,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = 70.0
+offset_top = 110.0
 offset_right = -30.0
 offset_bottom = -72.0
 mouse_filter = 2
@@ -178,23 +222,11 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 30.0
-offset_top = 70.0
+offset_top = 110.0
 offset_right = -30.0
 offset_bottom = -72.0
 mouse_default_cursor_shape = 2
 flat = true
-
-[node name="CycleHint" type="Label" parent="Viewer"]
-visible = false
-layout_mode = 1
-offset_left = 40.0
-offset_top = 24.0
-offset_right = 470.0
-offset_bottom = 66.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.29, 0.1, 0.11, 1)
-theme_override_font_sizes/font_size = 22
-text = "點擊圖片切換表情"
 
 [node name="ViewerCaption" type="Label" parent="Viewer"]
 layout_mode = 1
@@ -214,10 +246,18 @@ horizontal_alignment = 1
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -190.0
-offset_top = 18.0
-offset_right = -30.0
-offset_bottom = 68.0
+offset_left = -253.0
+offset_top = 36.0
+offset_right = -48.0
+offset_bottom = 104.0
+focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 23
-text = "返回縮圖"
+theme_override_colors/font_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.04, 0.08, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_gallery_back_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gallery_back_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gallery_back_pressed")
+text = "返回"
