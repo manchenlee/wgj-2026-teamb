@@ -83,7 +83,15 @@ func _refresh_language_button() -> void:
 	_language_button_background.queue_redraw()
 
 func _draw_language_button() -> void:
-	var points := PackedVector2Array([Vector2(50, 1), Vector2(99, 40), Vector2(50, 79), Vector2(1, 40), Vector2(50, 1)])
+	var button_size := _language_button_background.size
+	var center := button_size * 0.5
+	var points := PackedVector2Array([
+		Vector2(center.x, 1.0),
+		Vector2(button_size.x - 1.0, center.y),
+		Vector2(center.x, button_size.y - 1.0),
+		Vector2(1.0, center.y),
+		Vector2(center.x, 1.0)
+	])
 	var fill_color := Color.WHITE
 	if _language_button.button_pressed:
 		fill_color = Color(0.9, 0.9, 0.9)
