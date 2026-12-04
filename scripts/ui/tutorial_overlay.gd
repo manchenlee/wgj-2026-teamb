@@ -18,7 +18,7 @@ const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
 const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
 const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 
-@export var card_widths := PackedFloat32Array([530.0, 655.0, 610.0, 715.0])
+@export var card_widths := PackedFloat32Array([640.0, 765.0, 720.0, 825.0])
 @export var navigation_right_inset := 8.0
 @export var navigation_top_gap := 16.0
 
@@ -86,7 +86,7 @@ func _sync_navigation_position(_progress: float) -> void:
 	_navigation.position = Vector2(_card.position.x + _card.size.x - _navigation.size.x - navigation_right_inset, _card.position.y + _card.size.y + navigation_top_gap)
 
 func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float) -> Vector2:
-	var aligned_x := hole.end.x - card_width if _step > 0 else hole.position.x + minf(120.0, card_width * 0.2) - card_width
+	var aligned_x := hole.end.x - card_width
 	var centered_y := hole.get_center().y - total_height * 0.5
 	var sides: Array[String] = ["right", "above", "below", "left"]
 	match _step:
@@ -99,11 +99,11 @@ func _card_position_for_hole(hole: Rect2, card_width: float, total_height: float
 			"right":
 				var x := hole.end.x + CARD_HOLE_MARGIN
 				if x + card_width <= size.x - SCREEN_MARGIN:
-					return Vector2(x, clampf(centered_y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
+					return Vector2(x, clampf(hole.position.y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
 			"left":
 				var x := hole.position.x - CARD_HOLE_MARGIN - card_width
 				if x >= SCREEN_MARGIN:
-					return Vector2(x, clampf(centered_y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
+					return Vector2(x, clampf(hole.position.y, SCREEN_MARGIN, maxf(SCREEN_MARGIN, size.y - total_height - SCREEN_MARGIN)))
 			"above":
 				var y := hole.position.y - CARD_HOLE_MARGIN - total_height
 				if y >= SCREEN_MARGIN:
@@ -137,7 +137,13 @@ func _change_step(direction: int) -> void:
 		finished.emit()
 		return
 	_show_step()
-	_animate_step_change(old_card_position, old_hole)
+	if _step == 2:
+		_transitioning = true
+		_card.position = old_card_position
+		_display_hole = old_hole
+		_layout_after_choices(old_card_position, old_hole)
+	else:
+		_animate_step_change(old_card_position, old_hole)
 
 func _animate_step_change(card_from: Vector2, hole_from: Rect2) -> void:
 	if _step_tween != null:

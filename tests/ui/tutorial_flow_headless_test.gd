@@ -134,5 +134,7 @@ func _run() -> void:
 
 func _assert_card_clearance(overlay: TutorialOverlay) -> void:
 	var card_rect := Rect2(overlay._card.position, Vector2(overlay._card.size.x, overlay._card.size.y + overlay.navigation_top_gap + overlay._next_button.size.y))
+	var hole_rect: Rect2 = overlay._spotlight_rect()
 	assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
+	assert(absf(card_rect.end.x - hole_rect.end.x) < 1.0 or absf(card_rect.position.y - hole_rect.position.y) < 1.0)
 	assert(not card_rect.intersects(overlay._spotlight_rect().grow(TutorialOverlay.CARD_HOLE_MARGIN - 1.0)))

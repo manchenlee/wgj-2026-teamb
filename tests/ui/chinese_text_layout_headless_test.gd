@@ -87,7 +87,7 @@ func _check_label(label: Label, source: String, expected_width: float, viewport_
 
 func _check_tutorial(viewport_width: float) -> void:
 	var tutorial: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/dialogue/tutorial.json"))
-	var card_widths := [530.0, 655.0, 610.0, 715.0]
+	var card_widths := [640.0, 765.0, 720.0, 825.0]
 	var overlay := TUTORIAL_SCENE.instantiate() as Control
 	overlay.set_script(null)
 	overlay.set_anchors_preset(Control.PRESET_TOP_LEFT)
