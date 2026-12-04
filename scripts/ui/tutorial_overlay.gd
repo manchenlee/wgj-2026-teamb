@@ -136,20 +136,49 @@ func _change_step(direction: int) -> void:
 	if _step >= STEP_COUNT:
 		finished.emit()
 		return
+	_transitioning = true
 	_show_step()
-	if _step == 2:
-		_transitioning = true
-		_card.position = old_card_position
-		_display_hole = old_hole
-		_layout_after_choices(old_card_position, old_hole)
-	else:
-		_animate_step_change(old_card_position, old_hole)
+	# RichTextLabel and the dialogue choices update their minimum sizes during
+	# container layout. Wait until both have settled before choosing the target.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_layout()
+	if _fit_card_to_available_space():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		_layout()
+	_animate_step_change(old_card_position, old_hole)
+
+func _fit_card_to_available_space() -> bool:
+	var hole := _spotlight_rect()
+	var card_width := _card.size.x
+	var available_height := maxf(
+		hole.position.y - CARD_HOLE_MARGIN - SCREEN_MARGIN,
+		size.y - hole.end.y - CARD_HOLE_MARGIN - SCREEN_MARGIN
+	)
+	if hole.position.x - CARD_HOLE_MARGIN - card_width >= SCREEN_MARGIN \
+			or hole.end.x + CARD_HOLE_MARGIN + card_width <= size.x - SCREEN_MARGIN:
+		available_height = maxf(available_height, size.y - SCREEN_MARGIN * 2.0)
+	var total_height := _card.size.y + navigation_top_gap + _navigation.size.y
+	if total_height <= available_height:
+		return false
+	var body_height := _body.size.y - (total_height - available_height)
+	if body_height <= 0.0:
+		return false
+	_body.fit_content = false
+	_body.scroll_active = true
+	_body.mouse_filter = Control.MOUSE_FILTER_STOP
+	_body.custom_minimum_size.y = body_height
+	return true
 
 func _animate_step_change(card_from: Vector2, hole_from: Rect2) -> void:
 	if _step_tween != null:
 		_step_tween.kill()
-	var card_to := _card.position
 	var hole_to := _spotlight_rect()
+	var card_to := _card_position_for_hole(hole_to, _card.size.x, _card.size.y + navigation_top_gap + _navigation.size.y)
 	_card.position = card_from
 	_sync_navigation_position(0.0)
 	_display_hole = hole_from
@@ -165,11 +194,14 @@ func _animate_step_change(card_from: Vector2, hole_from: Rect2) -> void:
 	_step_tween.chain().tween_callback(func() -> void:
 		_transitioning = false
 		_step_tween = null
-		_layout()
 	)
 
 func _show_step() -> void:
 	_clear_samples()
+	_body.fit_content = true
+	_body.scroll_active = false
+	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_body.custom_minimum_size.y = 0.0
 	_previous_button.visible = _step > 0
 	var psychological := _step >= 2
 	_game._set_interaction_mode(0 if psychological else 1)
@@ -179,7 +211,6 @@ func _show_step() -> void:
 	_game.choice_panel.visible = psychological
 	if _step == 2:
 		_show_feedback_sample()
-		_layout_after_choices()
 	elif not psychological:
 		_game.dialogue_panel.clear_history()
 		_game.choice_panel.clear_choices()
@@ -191,21 +222,8 @@ func _show_step() -> void:
 	if _step == 1:
 		_make_samples()
 	_layout()
-	if not get_tree().process_frame.is_connected(_layout):
+	if not _transitioning and not get_tree().process_frame.is_connected(_layout):
 		get_tree().process_frame.connect(_layout, CONNECT_ONE_SHOT)
-
-func _layout_after_choices() -> void:
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if is_inside_tree() and _step == 2:
-		if _transitioning:
-			var card_from := _card.position
-			var hole_from := _display_hole
-			_transitioning = false
-			_layout()
-			_animate_step_change(card_from, hole_from)
-		else:
-			_layout()
 
 func _show_feedback_sample() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LocaleService.dialogue_path("feedback")))

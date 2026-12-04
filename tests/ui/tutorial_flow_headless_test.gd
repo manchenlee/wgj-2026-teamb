@@ -36,7 +36,7 @@ func _run() -> void:
 			await create_timer(TutorialOverlay.STEP_MOVE_DURATION * 0.5).timeout
 			assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
 			assert(absf(overlay._navigation.position.x + overlay._navigation.size.x + overlay.navigation_right_inset - (overlay._card.position.x + overlay._card.size.x)) < 1.0)
-		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
+		await _wait_for_transition(overlay)
 		assert(overlay._step == step)
 		assert(overlay._previous_button.visible)
 		assert(not overlay._transitioning)
@@ -73,7 +73,7 @@ func _run() -> void:
 			assert(game.choice_panel._choice_data.size() == 2)
 	for step in [2, 1, 0]:
 		overlay._previous_button.pressed.emit()
-		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
+		await _wait_for_transition(overlay)
 		assert(overlay._step == step)
 		assert(not overlay._transitioning)
 		_assert_card_clearance(overlay)
@@ -89,7 +89,7 @@ func _run() -> void:
 			assert(overlay._next_button.global_position.distance_to(initial_next_position) < 1.0)
 	for step in range(1, 4):
 		overlay._advance()
-		await create_timer(TutorialOverlay.STEP_MOVE_DURATION + 0.1).timeout
+		await _wait_for_transition(overlay)
 	var completed := [false]
 	game.tutorial_finished.connect(func() -> void: completed[0] = true)
 	overlay._advance()
@@ -128,13 +128,45 @@ func _run() -> void:
 	skip_overlay._skip_button.get_node("Button").pressed.emit()
 	assert(main.current_screen_id == "opening")
 	assert(main.current_screen._current_step_id() == "r63")
-	print("Tutorial flow headless tests passed.")
 	main.queue_free()
+	await process_frame
+	LocaleService.set_locale(LocaleService.ENGLISH)
+	var english_game := GAME_SCENE.instantiate()
+	english_game.tutorial_mode = true
+	root.add_child(english_game)
+	await process_frame
+	var english_overlay := english_game.get_node("TutorialOverlay") as TutorialOverlay
+	for step in range(1, 4):
+		english_overlay._advance()
+		for frame in range(10):
+			if english_overlay._step_tween != null:
+				break
+			await process_frame
+		var tween := english_overlay._step_tween
+		assert(tween != null)
+		await process_frame
+		assert(english_overlay._step_tween == tween)
+		await _wait_for_transition(english_overlay)
+		assert(english_overlay._step == step)
+		_assert_card_clearance(english_overlay)
+		if step == 1:
+			assert(english_overlay._body.scroll_active)
+			assert(english_overlay._body.mouse_filter == Control.MOUSE_FILTER_STOP)
+	english_game.queue_free()
+	LocaleService.set_locale(LocaleService.CHINESE)
+	print("Tutorial flow headless tests passed.")
 	quit(0)
 
 func _assert_card_clearance(overlay: TutorialOverlay) -> void:
 	var card_rect := Rect2(overlay._card.position, Vector2(overlay._card.size.x, overlay._card.size.y + overlay.navigation_top_gap + overlay._next_button.size.y))
-	var hole_rect: Rect2 = overlay._spotlight_rect()
+	var target := overlay._card_position_for_hole(overlay._spotlight_rect(), overlay._card.size.x, card_rect.size.y)
 	assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
-	assert(absf(card_rect.end.x - hole_rect.end.x) < 1.0 or absf(card_rect.position.y - hole_rect.position.y) < 1.0)
+	assert(card_rect.position.distance_to(target) < 1.0)
 	assert(not card_rect.intersects(overlay._spotlight_rect().grow(TutorialOverlay.CARD_HOLE_MARGIN - 1.0)))
+
+func _wait_for_transition(overlay: TutorialOverlay) -> void:
+	for frame in range(180):
+		if not overlay._transitioning:
+			return
+		await process_frame
+	assert(false, "Tutorial step transition did not finish")
