@@ -154,7 +154,7 @@ func _toggle_ui() -> void:
 func _show_ui_hint() -> void:
 	if _ui_hint_tween != null:
 		_ui_hint_tween.kill()
-	_ui_hint_label.text = "Show UI" if _ui_hidden else "Hide UI"
+	_ui_hint_label.text = "顯示介面" if _ui_hidden else "隱藏介面"
 	_ui_hint.modulate.a = 0.8
 	_ui_hint_tween = create_tween()
 	_ui_hint_tween.tween_interval(2.0)

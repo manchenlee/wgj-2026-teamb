@@ -20,7 +20,7 @@ func _run() -> void:
 	opening._input(_key(KEY_H))
 	_check(opening._ui_hidden and not opening._dialogue_ui.visible and not opening._skip_button_root.visible,
 		"Opening UI did not hide.")
-	_check(opening._ui_hint_label.text == "Show UI", "Opening hint did not update.")
+	_check(opening._ui_hint_label.text == "顯示介面", "Opening hint did not update.")
 	_check(opening._ui_hint.get_node("KeyFrame/KeyLetter").text == "H", "Opening hint key changed.")
 	var entry_index: int = opening._current_entry_index
 	opening.advance_input_handled()
@@ -34,7 +34,7 @@ func _run() -> void:
 		"Opening UI did not restore.")
 	_check(opening.dialogue_bubble.visible == initial_bubble_visibility,
 		"Opening dialogue visibility changed during the toggle.")
-	_check(opening._ui_hint_label.text == "Hide UI", "Opening hint did not restore.")
+	_check(opening._ui_hint_label.text == "隱藏介面", "Opening hint did not restore.")
 	opening.queue_free()
 	await process_frame
 
@@ -47,13 +47,13 @@ func _run() -> void:
 	_check(ending._ui_hidden and not ending._outer_margin.visible and not ending._chapter_title.visible
 		and not ending._feedback_survey.visible and ending._background.visible,
 		"Ending UI did not hide while preserving the CG.")
-	_check(ending._ui_hint_label.text == "Show UI", "Ending hint did not update.")
+	_check(ending._ui_hint_label.text == "顯示介面", "Ending hint did not update.")
 	ending.restart_button.pressed.emit()
 	_check(restarts[0] == 0, "Ending navigated while its UI was hidden.")
 	ending._input(_key(KEY_H))
 	_check(not ending._ui_hidden and ending._outer_margin.visible and ending._chapter_title.visible
 		and ending._feedback_survey.visible, "Ending UI did not restore.")
-	_check(ending._ui_hint_label.text == "Hide UI", "Ending hint did not restore.")
+	_check(ending._ui_hint_label.text == "隱藏介面", "Ending hint did not restore.")
 	ending.restart_button.pressed.emit()
 	_check(restarts[0] == 1, "Ending navigation did not restore.")
 	await create_timer(2.4).timeout
@@ -78,7 +78,7 @@ func _run() -> void:
 	_check(story_hint.visible and story_label.get_theme_color("font_color") == Color.WHITE,
 		"Ending story hint did not keep the opening's white style.")
 	story_ending._novel_screen._input(_key(KEY_H))
-	_check(story_label.text == "Show UI" and story_hint.visible,
+	_check(story_label.text == "顯示介面" and story_hint.visible,
 		"Ending story hint did not stay visible when the UI was hidden.")
 	story_ending._show_ending_image()
 	await process_frame

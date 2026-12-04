@@ -36,5 +36,5 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 22
-text = "Hide UI"
+text = "隱藏介面"
 vertical_alignment = 1

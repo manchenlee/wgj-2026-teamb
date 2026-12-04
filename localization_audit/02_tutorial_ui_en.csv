@@ -79,3 +79,8 @@ code.music_current_tooltip,scripts/ui/interaction_mode_toggle.gd,music_current_t
 code.companion_speaker,scripts/ui/conversation_viewport.gd,companion_speaker,speaker,gameplay,,小提琴,,,Companion name label,Small bubble header,Violin
 code.player_speaker,scripts/ui/conversation_viewport.gd,player_speaker,speaker,gameplay,,主角,,,Player name label,Small bubble header,You
 project.display_name,project.godot,application.config/name,app_title,window / OS,,觸動心弦,,,Visible in window/task switcher and export metadata,No scene constraint,Heartstrings
+ui.UiToggleHint.ActionLabel.text,scenes/components/UiToggleHint.tscn,ActionLabel.text,ui,OpeningScreen / EndingScreen,,隱藏介面,,,H key hint before hiding UI,Short inline hint,Hide UI
+code.opening_hide_ui_hint,scripts/core/opening_screen.gd,_show_ui_hint.hide_ui,ui,OpeningScreen,,隱藏介面,,,H key hint before hiding UI,Short inline hint,Hide UI
+code.opening_show_ui_hint,scripts/core/opening_screen.gd,_show_ui_hint.show_ui,ui,OpeningScreen,,顯示介面,,,H key hint while UI is hidden,Short inline hint,Show UI
+code.ending_hide_ui_hint,scripts/core/ending_screen.gd,_show_ui_hint.hide_ui,ui,EndingScreen,,隱藏介面,,,H key hint before hiding UI,Short inline hint,Hide UI
+code.ending_show_ui_hint,scripts/core/ending_screen.gd,_show_ui_hint.show_ui,ui,EndingScreen,,顯示介面,,,H key hint while UI is hidden,Short inline hint,Show UI
