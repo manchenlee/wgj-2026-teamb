@@ -24,9 +24,15 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	reset_button.pressed.connect(_on_reset_pressed)
 	safe_word_input.grab_focus()
+	safe_word_input.select_all()
 
 func _on_continue_pressed() -> void:
 	if _submitted:
+		return
+	safe_word_input.apply_ime()
+	if safe_word_input.text.strip_edges().is_empty():
+		_show_limit_warning("請設定安全詞")
+		safe_word_input.grab_focus()
 		return
 	_submitted = true
 	continue_pressed.emit(_get_safe_word())
@@ -45,13 +51,14 @@ func _on_safe_word_changed(new_text: String) -> void:
 		var caret_position := safe_word_input.caret_column
 		safe_word_input.text = new_text.substr(0, Config.SAFE_WORD_MAX_LENGTH)
 		safe_word_input.caret_column = mini(caret_position, Config.SAFE_WORD_MAX_LENGTH)
-		_show_limit_warning()
+		_show_limit_warning("最多 10 字")
 	_update_counter()
 
 func _update_counter() -> void:
 	character_counter.text = "%d / %d" % [safe_word_input.text.length(), Config.SAFE_WORD_MAX_LENGTH]
 
-func _show_limit_warning() -> void:
+func _show_limit_warning(message: String) -> void:
+	limit_warning.text = message
 	character_counter.add_theme_color_override("font_color", limit_warning.get_theme_color("font_color"))
 	limit_warning.show()
 	warning_timer.start()

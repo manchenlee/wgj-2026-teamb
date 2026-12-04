@@ -97,6 +97,7 @@ func _test_skip_and_restart() -> void:
 	_check(main.current_screen_id == "safe_word", "Duplicate Skip caused a second transition.")
 	var setup = main.current_screen
 	_check(setup.safe_word_input.text == Config.SAFE_WORD_DEFAULT, "Safety-word setup did not show the default word.")
+	_check(setup.safe_word_input.get_selected_text() == Config.SAFE_WORD_DEFAULT, "Default safety word was not selected for replacement.")
 	setup.safe_word_input.text = "測試安全詞"
 	setup._on_continue_pressed()
 	setup._on_continue_pressed()
@@ -111,6 +112,7 @@ func _test_skip_and_restart() -> void:
 	_check(main.current_screen_id == "game", "Skip during post-setup dialogue did not enter gameplay.")
 	await create_timer(0.65).timeout
 	_check(main.current_screen.safe_word == "測試安全詞", "Skip did not preserve the chosen safety word.")
+	_check(main.current_screen.psychological_dialogue_controller._format_text("{safe_word}") == "測試安全詞", "Gameplay dialogue did not use the chosen safety word.")
 	main._show_ending("success")
 	await create_timer(0.65).timeout
 	main.current_screen.restart_button.pressed.emit()
