@@ -27,8 +27,10 @@ enum TutorialReturn { FIRST_BRANCH, SECOND_BRANCH }
 @onready var dialogue_bubble: CurrentSpeechBubble = $DialogueUi/CurrentSpeechBubble
 @onready var speaker_label: Label = $DialogueUi/CurrentSpeechBubble/SpeakerLabel
 @onready var dialogue_label: Label = $DialogueUi/CurrentSpeechBubble/MarginContainer/TextLabel
+@onready var _dialogue_ui: Control = $DialogueUi
 @onready var _skip_button_root: Control = $SkipButtonRoot
 @onready var _skip_button: Button = $SkipButtonRoot/SkipButton
+@onready var _ui_hint: Label = $UiHint
 
 var _entries: Array = []
 var _current_entry_index := -1
@@ -60,8 +62,14 @@ var _current_expression: String = DEFAULT_OPENING_EXPRESSION
 var _background_faded := false
 var _pose_transition_complete := false
 var _skip_button_base_scale := Vector2.ONE
+var _ui_hidden := false
+var _ui_hint_tween: Tween
 
 func _ready() -> void:
+	_ui_hidden = false
+	_dialogue_ui.show()
+	_skip_button_root.show()
+	_show_ui_hint()
 	_base_sprite = _create_stage_sprite("base")
 	_base_glow_sprite = _create_stage_sprite("base_glow", true)
 	_skip_button.mouse_entered.connect(_on_skip_mouse_entered)
@@ -86,12 +94,21 @@ func _ready() -> void:
 		_advance_script()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _ui_hidden:
+		return
 	if event.is_echo():
 		return
 	if event.is_action_pressed("ui_accept"):
 		advance_input_handled()
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_ui") and not event.is_echo():
+		_toggle_ui()
+		get_viewport().set_input_as_handled()
+		return
+	if _ui_hidden:
+		get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventMouseButton):
 		return
 	if not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
@@ -105,6 +122,8 @@ func _input(event: InputEvent) -> void:
 
 func advance_input_handled() -> void:
 	get_viewport().set_input_as_handled()
+	if _ui_hidden:
+		return
 	if _interlude_running:
 		return
 	if dialogue_bubble.visible and dialogue_bubble.is_streaming():
@@ -114,7 +133,7 @@ func advance_input_handled() -> void:
 
 func _on_skip_pressed() -> void:
 	get_viewport().set_input_as_handled()
-	if _transition_requested:
+	if _ui_hidden or _transition_requested:
 		return
 	if safe_word_completed:
 		_request_game_transition()
@@ -124,6 +143,21 @@ func _on_skip_pressed() -> void:
 		get_tree().change_scene_to_file(SAFE_WORD_SCREEN_PATH)
 		return
 	skip_pressed.emit()
+
+func _toggle_ui() -> void:
+	_ui_hidden = not _ui_hidden
+	_dialogue_ui.visible = not _ui_hidden
+	_skip_button_root.visible = not _ui_hidden
+	_show_ui_hint()
+
+func _show_ui_hint() -> void:
+	if _ui_hint_tween != null:
+		_ui_hint_tween.kill()
+	_ui_hint.text = "H: Show UI" if _ui_hidden else "H: Hide UI"
+	_ui_hint.modulate.a = 0.8
+	_ui_hint_tween = create_tween()
+	_ui_hint_tween.tween_interval(2.0)
+	_ui_hint_tween.tween_property(_ui_hint, "modulate:a", 0.0, 0.3)
 
 func _on_skip_mouse_entered() -> void:
 	if _skip_hover_tween != null:
@@ -330,7 +364,7 @@ func _show_entry_choices(entry: Dictionary) -> void:
 		var target_id := str(choice.get("next", ""))
 		var choice_id := str(choice.get("id", ""))
 		button.pressed.connect(func() -> void:
-			if _transition_requested or generation != _choice_generation or str((_entries[_current_entry_index] as Dictionary).get("id", "")) != entry_id:
+			if _ui_hidden or _transition_requested or generation != _choice_generation or str((_entries[_current_entry_index] as Dictionary).get("id", "")) != entry_id:
 				return
 			if dialogue_bubble.is_streaming():
 				dialogue_bubble.finish_dialogue_stream()

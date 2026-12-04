@@ -42,6 +42,10 @@ signal restart_pressed
 signal back_to_title_pressed
 
 @onready var _background: TextureRect = $Background
+@onready var _outer_margin: MarginContainer = $OuterMargin
+@onready var _chapter_title: VBoxContainer = $ChapterTitle
+@onready var _feedback_survey: VBoxContainer = $FeedbackSurvey
+@onready var _ui_hint: Label = $UiHint
 @onready var chapter_number_label: Label = get_node_or_null("ChapterTitle/ChapterNumber")
 @onready var heading_label: Label = get_node_or_null("ChapterTitle/HeadingLabel")
 @onready var result_label: Label = get_node_or_null("OuterMargin/Layout/ResultSubtypeLabel")
@@ -54,11 +58,18 @@ var safe_word: String = Config.SAFE_WORD_DEFAULT
 var ending_texts_by_type: Dictionary = {}
 var _novel_screen: Control
 var _novel_transitioning: bool = false
+var _ui_hidden := false
+var _ui_hint_tween: Tween
 
 func is_ending_novel_active() -> bool:
 	return _novel_screen != null and is_instance_valid(_novel_screen)
 
 func _ready() -> void:
+	_ui_hidden = false
+	_outer_margin.show()
+	_chapter_title.show()
+	_feedback_survey.show()
+	_show_ui_hint()
 	ending_texts_by_type = _load_ending_texts()
 	TextLayout.configure_label(body_label)
 
@@ -67,7 +78,8 @@ func _ready() -> void:
 	else:
 		restart_button.pressed.connect(
 			func() -> void:
-				restart_pressed.emit()
+				if not _ui_hidden:
+					restart_pressed.emit()
 		)
 
 	if back_to_title_button == null:
@@ -75,11 +87,34 @@ func _ready() -> void:
 	else:
 		back_to_title_button.pressed.connect(
 			func() -> void:
-				back_to_title_pressed.emit()
+				if not _ui_hidden:
+					back_to_title_pressed.emit()
 		)
 
 	if not pending_result_type.is_empty():
 		_apply_result(pending_result_type)
+
+func _input(event: InputEvent) -> void:
+	if is_ending_novel_active():
+		return
+	if event.is_action_pressed("toggle_ui") and not event.is_echo():
+		_ui_hidden = not _ui_hidden
+		_outer_margin.visible = not _ui_hidden
+		_chapter_title.visible = not _ui_hidden
+		_feedback_survey.visible = not _ui_hidden
+		_show_ui_hint()
+		get_viewport().set_input_as_handled()
+	elif _ui_hidden:
+		get_viewport().set_input_as_handled()
+
+func _show_ui_hint() -> void:
+	if _ui_hint_tween != null:
+		_ui_hint_tween.kill()
+	_ui_hint.text = "H: Show UI" if _ui_hidden else "H: Hide UI"
+	_ui_hint.modulate.a = 0.8
+	_ui_hint_tween = create_tween()
+	_ui_hint_tween.tween_interval(2.0)
+	_ui_hint_tween.tween_property(_ui_hint, "modulate:a", 0.0, 0.3)
 
 func set_result(result_type: String) -> void:
 	pending_result_type = result_type
@@ -145,6 +180,7 @@ func _show_ending_image() -> void:
 	_novel_screen.queue_free()
 	_novel_screen = null
 	$ChapterTitle/RestartButtons.visible = true
+	_show_ui_hint()
 
 func _load_ending_texts() -> Dictionary:
 	var file: FileAccess = FileAccess.open(ENDING_TEXTS_PATH, FileAccess.READ)
