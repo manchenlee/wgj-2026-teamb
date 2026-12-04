@@ -21,6 +21,7 @@ signal debug_requested
 const COVER_FRAME_SECONDS: float = 1.0 / 6.0
 const START_LABEL_FONT_SIZE := 42
 const ENGLISH_START_LABEL_FONT_SIZE := 36
+const LANGUAGE_BUTTON_OUTLINE_WIDTH := 4.0
 const _COVER_1 := preload("res://assets/art/screens/title/cover_1.png")
 const _COVER_2 := preload("res://assets/art/screens/title/cover_2.png")
 const _COVER_3 := preload("res://assets/art/screens/title/cover_3.png")
@@ -85,12 +86,20 @@ func _refresh_language_button() -> void:
 func _draw_language_button() -> void:
 	var button_size := _language_button_background.size
 	var center := button_size * 0.5
+	var inset := LANGUAGE_BUTTON_OUTLINE_WIDTH * 0.5
 	var points := PackedVector2Array([
-		Vector2(center.x, 1.0),
-		Vector2(button_size.x - 1.0, center.y),
-		Vector2(center.x, button_size.y - 1.0),
-		Vector2(1.0, center.y),
-		Vector2(center.x, 1.0)
+		Vector2(center.x, inset),
+		Vector2(button_size.x - inset, center.y),
+		Vector2(center.x, button_size.y - inset),
+		Vector2(inset, center.y),
+		Vector2(center.x, inset)
+	])
+	var outline_colors := PackedColorArray([
+		Color8(255, 151, 156),
+		Color8(237, 93, 100),
+		Color8(145, 0, 12),
+		Color8(255, 130, 136),
+		Color8(255, 151, 156)
 	])
 	var fill_color := Color.WHITE
 	if _language_button.button_pressed:
@@ -98,7 +107,7 @@ func _draw_language_button() -> void:
 	elif _language_button.is_hovered():
 		fill_color = Color(0.96, 0.96, 0.96)
 	_language_button_background.draw_colored_polygon(points, fill_color)
-	_language_button_background.draw_polyline(points, Color.WHITE, 2.0, true)
+	_language_button_background.draw_polyline_colors(points, outline_colors, LANGUAGE_BUTTON_OUTLINE_WIDTH, true)
 
 func _animate_in() -> void:
 	_logo.modulate.a = 0.0
