@@ -20,6 +20,7 @@ BANK_OUTPUT = base.ROOT / "data/violin_interaction_chart_moderate_gap_fill_varia
 BEAT_SECONDS = 60.0 / 155.0
 EARLY = {"click": 0.35, "rub": 1.2, "slide": 1.5}
 EXPIRY = {"click": 2.0, "rub": 4.0, "slide": 2.0}
+PRESERVED_GAP_FILL_COUNT = 12
 
 
 def verify_grid(notes: list[dict]) -> int:
@@ -109,8 +110,8 @@ def _pitch_index(target: float, notes: list[dict], used: set[int],
 
 
 def add_gap_fill(chart: dict, notes: list[dict], seed: int, *,
-                 max_total: int = 10, min_spacing: float = 0.9,
-                 min_benefit: float = 0.25) -> dict:
+                 max_total: int = 20, min_spacing: float = 0.9,
+                 min_benefit: float = 0.0) -> dict:
     verify_grid(notes)
     result = deepcopy(chart)
     result["generation_config"].update({
@@ -154,7 +155,14 @@ def add_gap_fill(chart: dict, notes: list[dict], seed: int, *,
             gain_expiry = before_expiry - empty_seconds(proposal, EXPIRY)
             if gain_early < min_benefit:
                 continue
+            # Preserve the prior 12 selections, then favor feasible beats in
+            # longer intervals between scheduled interactions.
             score = gain_early + 0.55 * gain_expiry
+            if len(result["events"]) - len(chart["events"]) >= PRESERVED_GAP_FILL_COUNT:
+                times = [e["spawn_time"] for e in result["events"]]
+                previous = max((time for time in times if time < spawn), default=times[-1] - duration)
+                following = min((time for time in times if time > spawn), default=times[0] + duration)
+                score += following - previous
             rng = base._rng(seed, loop_index, f"beat:{beat}")
             choices.append((score + rng.uniform(-0.04, 0.04), -beat, event, proposal))
         if not choices:
@@ -215,7 +223,7 @@ def make_report(approved: dict, candidate: dict, notes: list[dict],
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=2026)
-    parser.add_argument("--max-total", type=int, default=10)
+    parser.add_argument("--max-total", type=int, default=20)
     args = parser.parse_args()
     source = base.SOURCE.read_bytes()
     notes, _ = base.validate_timeline(json.loads(source))

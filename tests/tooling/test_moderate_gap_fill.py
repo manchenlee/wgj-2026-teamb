@@ -25,6 +25,8 @@ class ModerateGapFillTests(unittest.TestCase):
         self.assertEqual(saved, candidate)
         self.assertEqual(candidate, gap_fill.add_gap_fill(self.approved, self.notes, 2026))
         self.assertEqual(candidate["source_sha256"], hashlib.sha256(self.source).hexdigest())
+        prior = gap_fill.add_gap_fill(self.approved, self.notes, 2026, max_total=12, min_benefit=0.25)
+        self.assertTrue(all(event in candidate["events"] for event in prior["events"]))
         for event in self.approved["events"]:
             self.assertIn(event, candidate["events"])
         base.validate_chart(candidate, self.notes)
@@ -33,7 +35,7 @@ class ModerateGapFillTests(unittest.TestCase):
         candidate = gap_fill.add_gap_fill(self.approved, self.notes, 2026)
         additions = [event for event in candidate["events"] if event.get("origin") == "gap_fill"]
         self.assertGreaterEqual(len(additions), 2)
-        self.assertLessEqual(len(additions), 10)
+        self.assertEqual(len(additions), 20)
         used = {i for event in self.approved["events"] for i in event["note_indices"]}
         for event in additions:
             self.assertEqual(event["type"], "click")
@@ -97,15 +99,16 @@ class ModerateGapFillTests(unittest.TestCase):
             for event in original["events"]:
                 self.assertIn(event, promoted["events"])
             extra = [event for event in promoted["events"] if event.get("origin") == "gap_fill"]
-            self.assertEqual(len(extra), 10)
+            self.assertEqual(len(extra), 20)
             for event in extra:
                 beat = round(event["source_start_time"] / gap_fill.BEAT_SECONDS)
                 self.assertLess(abs(event["source_start_time"] - beat * gap_fill.BEAT_SECONDS), 0.000002)
                 self.assertAlmostEqual(event["source_start_time"] - event["spawn_time"], 0.8, places=5)
         presets = (ROOT / "export_presets.cfg").read_text(encoding="utf-8")
-        self.assertEqual(presets.count("data/violin_interaction_chart_moderate_gap_fill_variants.json"), 3)
-        self.assertEqual(presets.count("data/violin_interaction_chart_moderate_variants.json"), 3)
-        self.assertEqual(presets.count("data/violin_interaction_chart_moderate.json"), 3)
+        if 'export_filter="all_resources"' not in presets:
+            self.assertEqual(presets.count("data/violin_interaction_chart_moderate_gap_fill_variants.json"), 3)
+            self.assertEqual(presets.count("data/violin_interaction_chart_moderate_variants.json"), 3)
+            self.assertEqual(presets.count("data/violin_interaction_chart_moderate.json"), 3)
 
 
 if __name__ == "__main__":

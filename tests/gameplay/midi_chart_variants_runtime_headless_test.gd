@@ -64,8 +64,8 @@ func _run() -> void:
 		_check(manager._chart_loop_index == 1, "Loop index did not advance")
 		_check(manager._active_spots.has(slide), "Cross-loop Slide was removed")
 		_check(manager.get_chart_debug_state()["variant_index"] == 1, "Next loop did not select next variant")
-		_check(manager.get_chart_loop_stats(0)["scheduled_gap_fill_clicks"] == 10, "First loop lost Gap Fill Clicks")
-		_check(manager.get_chart_loop_stats(1)["scheduled_gap_fill_clicks"] == 10, "Second loop lost Gap Fill Clicks")
+		_check(manager.get_chart_loop_stats(0)["scheduled_gap_fill_clicks"] == 20, "First loop lost Gap Fill Clicks")
+		_check(manager.get_chart_loop_stats(1)["scheduled_gap_fill_clicks"] == 20, "Second loop lost Gap Fill Clicks")
 		var first_gap_ids: Array[String] = []
 		for event: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/violin_interaction_chart_moderate_gap_fill_variants.json"))["variants"][0]["events"]:
 			if String(event.get("origin", "")) == "gap_fill":
@@ -120,7 +120,7 @@ func _test_default_and_fallback_loading() -> void:
 		expected_mode = "Moderate_Gap_Fill"
 	_check(manager.get_chart_debug_state()["mode"] == expected_mode, "Fresh chart selection did not match the launch mode")
 	if expected_mode == "Moderate_Gap_Fill":
-		_check(manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 10, "Fresh launch did not schedule ten Gap Fill Clicks")
+		_check(manager.get_chart_loop_stats()["scheduled_gap_fill_clicks"] == 20, "Fresh launch did not schedule twenty Gap Fill Clicks")
 		_check(manager.get_chart_loop_stats()["intended_pitch_opportunities"] >= 283, "Default Gap Fill bank lost playable coverage")
 	var missing := MANAGER.new() as InteractionSpotManager
 	controller._load_interaction_chart(missing, "res://data/missing_moderate_variants.json")
