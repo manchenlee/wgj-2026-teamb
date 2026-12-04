@@ -3,6 +3,7 @@ extends Control
 const Config := preload("res://scripts/gameplay/GameConfig.gd")
 const ENDING_TEXTS_PATH := "res://assets/dialogue/endings.json"
 const VISUAL_NOVEL_SCENE := preload("res://scenes/screens/OpeningScreen.tscn")
+const CG_GALLERY_SCENE := preload("res://scenes/screens/CgGalleryScreen.tscn")
 const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 const ENDING_IMAGE_FADE_DURATION := 0.4
 const ROMAN_NUMERALS_BY_TYPE := {
@@ -53,6 +54,7 @@ signal back_to_title_pressed
 @onready var body_label: Label = get_node_or_null("OuterMargin/Layout/EndingBody")
 @onready var restart_button: Button = get_node_or_null("ChapterTitle/RestartButtons/RestartButton/Button")
 @onready var back_to_title_button: Button = get_node_or_null("ChapterTitle/RestartButtons/BackToTitleButton/Button")
+@onready var gallery_button: Button = $ChapterTitle/RestartButtons/GalleryButton/Button
 
 var pending_result_type: String = ""
 var safe_word: String = Config.SAFE_WORD_DEFAULT
@@ -61,6 +63,7 @@ var _novel_screen: Control
 var _novel_transitioning: bool = false
 var _ui_hidden := false
 var _ui_hint_tween: Tween
+var _gallery_screen: Control
 
 func is_ending_novel_active() -> bool:
 	return _novel_screen != null and is_instance_valid(_novel_screen)
@@ -73,6 +76,8 @@ func _ready() -> void:
 	_show_ui_hint()
 	ending_texts_by_type = _load_ending_texts()
 	TextLayout.configure_label(body_label)
+	if LocaleService.current_locale() == LocaleService.ENGLISH:
+		$ChapterTitle/RestartButtons/GalleryButton.button_text = "CG Gallery"
 
 	if restart_button == null:
 		push_error("EndingScreen: RestartButton node not found.")
@@ -92,11 +97,13 @@ func _ready() -> void:
 					back_to_title_pressed.emit()
 		)
 
+	gallery_button.pressed.connect(_open_gallery)
+
 	if not pending_result_type.is_empty():
 		_apply_result(pending_result_type)
 
 func _input(event: InputEvent) -> void:
-	if is_ending_novel_active():
+	if is_ending_novel_active() or is_instance_valid(_gallery_screen):
 		return
 	if event.is_action_pressed("toggle_ui") and not event.is_echo():
 		_ui_hidden = not _ui_hidden
@@ -185,6 +192,19 @@ func _show_ending_image() -> void:
 	$ChapterTitle/RestartButtons.visible = true
 	_ui_hint.visible = true
 	_show_ui_hint()
+
+func _open_gallery() -> void:
+	if _ui_hidden or is_ending_novel_active() or is_instance_valid(_gallery_screen):
+		return
+	_gallery_screen = CG_GALLERY_SCENE.instantiate()
+	_gallery_screen.back_pressed.connect(_close_gallery)
+	add_child(_gallery_screen)
+	LocaleService.localize_tree(_gallery_screen)
+
+func _close_gallery() -> void:
+	if is_instance_valid(_gallery_screen):
+		_gallery_screen.queue_free()
+	_gallery_screen = null
 
 func _load_ending_texts() -> Dictionary:
 	var file: FileAccess = FileAccess.open(LocaleService.dialogue_path("endings"), FileAccess.READ)

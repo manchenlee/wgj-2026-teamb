@@ -1,0 +1,223 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/cg_gallery_screen.gd" id="1_gallery"]
+[ext_resource type="FontFile" path="res://assets/fonts/GenRyuMin2TW-B.otf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/art/background/curtain.jpg" id="3_curtain"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.10, 0.06, 0.08, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.66, 0.48, 0.42, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CgGalleryScreen" type="Control"]
+z_index = 20
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_gallery")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3_curtain")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Darken" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.04, 0.025, 0.035, 0.78)
+
+[node name="Frame" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Header" type="HBoxContainer" parent="Frame/Layout"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Frame/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.97, 0.87, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 42
+text = "CG鑑賞"
+
+[node name="BackButton" type="Button" parent="Frame/Layout/Header"]
+custom_minimum_size = Vector2(170, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "返回結局"
+
+[node name="Categories" type="HBoxContainer" parent="Frame/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EndingsButton" type="Button" parent="Frame/Layout/Categories"]
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "結局CG"
+
+[node name="CharactersButton" type="Button" parent="Frame/Layout/Categories"]
+custom_minimum_size = Vector2(190, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "角色差分"
+
+[node name="CountLabel" type="Label" parent="Frame/Layout/Categories"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.86, 0.75, 0.69, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GridPanel" type="PanelContainer" parent="Frame/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/Layout/GridPanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="GridMargin" type="MarginContainer" parent="Frame/Layout/GridPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ThumbnailGrid" type="GridContainer" parent="Frame/Layout/GridPanel/Scroll/GridMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="Viewer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="ViewerShade" type="ColorRect" parent="Viewer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.96, 0.945, 0.92, 1)
+
+[node name="FullImage" type="TextureRect" parent="Viewer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 70.0
+offset_right = -30.0
+offset_bottom = -72.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FullTail" type="TextureRect" parent="Viewer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 70.0
+offset_right = -30.0
+offset_bottom = -72.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ImageClickButton" type="Button" parent="Viewer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 70.0
+offset_right = -30.0
+offset_bottom = -72.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="CycleHint" type="Label" parent="Viewer"]
+visible = false
+layout_mode = 1
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 470.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.29, 0.1, 0.11, 1)
+theme_override_font_sizes/font_size = 22
+text = "點擊圖片切換表情"
+
+[node name="ViewerCaption" type="Label" parent="Viewer"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -65.0
+offset_right = -40.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(0.29, 0.1, 0.11, 1)
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[node name="CloseViewerButton" type="Button" parent="Viewer"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 18.0
+offset_right = -30.0
+offset_bottom = 68.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 23
+text = "返回縮圖"

@@ -140,6 +140,13 @@ button_text = "回到標題"
 [node name="SkipLabel" parent="ChapterTitle/RestartButtons/BackToTitleButton" index="1"]
 theme_override_colors/font_color = Color(0.32, 0.07, 0.12, 1)
 
+[node name="GalleryButton" parent="ChapterTitle/RestartButtons" instance=ExtResource("7_skip_style")]
+layout_mode = 2
+button_text = "CG鑑賞"
+
+[node name="SkipLabel" parent="ChapterTitle/RestartButtons/GalleryButton" index="1"]
+theme_override_colors/font_color = Color(0.32, 0.07, 0.12, 1)
+
 [node name="ResultSubtypeLabel" type="Label" parent="OuterMargin/Layout"]
 layout_mode = 2
 visible = false
