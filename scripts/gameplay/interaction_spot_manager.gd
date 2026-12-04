@@ -31,6 +31,7 @@ signal spot_telemetry_updated(telemetry: Dictionary)
 signal physiological_spot_completed()
 signal physiological_spot_failed(progress_ratio: float, penalty: float)
 signal physiological_spot_hit()
+signal combo_changed(combo: int)
 signal click_audio_requested(pitch: int)
 signal slide_audio_requested(pitch: int)
 signal rub_audio_motion(source_id: int, pitch: int)
@@ -78,6 +79,9 @@ var _telemetry_completion_bonus: float = 0.0
 var _telemetry_physical_at_session_start: float = 0.0
 var _telemetry_penalty: float = 0.0
 var _last_progress_telemetry_frame: int = -1
+var _combo: int = 0
+var _last_combo_multiplier: float = 1.0
+var _resolved_spot_ids: Dictionary = {}
 
 
 func _init() -> void:
@@ -457,8 +461,12 @@ func start() -> void:
 		_character_presenter.clear_body_motion()
 	_active = true
 	_suspended = false
+	_combo = 0
+	_last_combo_multiplier = 1.0
+	_resolved_spot_ids.clear()
 	_spawn_timer.set_paused(false)
 	_telemetry_reset()
+	combo_changed.emit(_combo)
 	_telemetry_physical_at_session_start = _arousal_model.physical if _arousal_model != null else 0.0
 	if _chart_enabled:
 		# A restart does not replay chart entries already passed in this BGM loop.
@@ -489,6 +497,7 @@ func stop(cancel_audio: bool = true) -> void:
 		_character_presenter.clear_body_motion()
 	_active = false
 	_suspended = false
+	_resolved_spot_ids.clear()
 	_spawn_timer.set_paused(false)
 	_spawn_timer.stop()
 	for spot in _active_spots:
@@ -1024,6 +1033,8 @@ func _on_spot_progressed(progress_delta: float, _spot: InteractionNote) -> void:
 
 
 func _on_spot_completed(spot: InteractionNote) -> void:
+	if not _mark_spot_resolved(spot):
+		return
 	_record_chart_outcome(spot, "completed")
 	if _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
 		_arousal_model.record_physical_outcome(1.0)
@@ -1031,7 +1042,10 @@ func _on_spot_completed(spot: InteractionNote) -> void:
 		rub_audio_ended.emit(spot.get_instance_id())
 	_active_spots = _active_spots.filter(func(s): return is_instance_valid(s) and s != spot)
 	_disconnect_spot(spot)
-	var bonus: float = _get_config_value("spot_completion_bonus", Config.SPOT_COMPLETION_BONUS)
+	_combo += 1
+	_last_combo_multiplier = get_combo_multiplier(_combo)
+	var base_bonus: float = float(_get_config_value("spot_completion_bonus", Config.SPOT_COMPLETION_BONUS))
+	var bonus: float = base_bonus * _last_combo_multiplier
 	if _arousal_model != null:
 		_arousal_model.apply_physical(bonus)
 		_arousal_model.refresh_physical_activity()
@@ -1046,21 +1060,29 @@ func _on_spot_completed(spot: InteractionNote) -> void:
 		_character_presenter.show_spot_reaction("strong")
 		_character_presenter.show_success_heart_burst(spot.position + (spot.size * 0.5))
 	print_debug(
-		"InteractionSpotManager telemetry [completed]: incremental=+%.2f bonus=+%.2f penalty=-%.2f net=%.2f active=%d" % [
+		"InteractionSpotManager telemetry [completed]: incremental=+%.2f bonus=+%.2f (combo=%d x%.3f) penalty=-%.2f net=%.2f active=%d" % [
 			_telemetry_incremental_gain, _telemetry_completion_bonus,
+			_combo, _last_combo_multiplier,
 			_telemetry_penalty,
 			_telemetry_incremental_gain + _telemetry_completion_bonus - _telemetry_penalty,
 			_active_spots.size()
 		]
 	)
 	_emit_telemetry()
+	combo_changed.emit(_combo)
 	physiological_spot_completed.emit()
 
 
 func _on_spot_expired(progress_ratio: float, spot: InteractionNote, is_timeout_failure: bool = true) -> void:
+	if not _mark_spot_resolved(spot):
+		return
 	_record_chart_outcome(spot, "expired")
 	if is_timeout_failure and _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
 		_arousal_model.record_physical_outcome(-1.0 if progress_ratio < 0.1 else (-0.5 if progress_ratio < 0.5 else 0.0))
+	if is_timeout_failure and progress_ratio < 0.5:
+		_combo = 0
+		_last_combo_multiplier = 1.0
+		combo_changed.emit(_combo)
 	if spot is RubNote:
 		rub_audio_ended.emit(spot.get_instance_id())
 	_active_spots = _active_spots.filter(func(s): return is_instance_valid(s) and s != spot)
@@ -1140,6 +1162,51 @@ func _telemetry_reset() -> void:
 	_telemetry_physical_at_session_start = 0.0
 	_telemetry_penalty = 0.0
 	_last_progress_telemetry_frame = -1
+	_last_combo_multiplier = 1.0
+
+
+func get_combo() -> int:
+	return _combo
+
+
+func set_combo(value: int) -> void:
+	_combo = maxi(value, 0)
+	combo_changed.emit(_combo)
+
+
+func get_combo_multiplier(combo_value: int = _combo) -> float:
+	if not bool(_get_config_value("combo_reward_enabled", Config.COMBO_REWARD_ENABLED)):
+		return 1.0
+	var normalized_combo := maxi(combo_value, 0)
+	if normalized_combo == 0:
+		return 1.0
+	var alpha: float = maxf(0.0, float(_get_config_value("combo_reward_alpha", Config.COMBO_REWARD_ALPHA)))
+	var tau: float = float(_get_config_value("combo_reward_tau", Config.COMBO_REWARD_TAU))
+	var max_multiplier: float = maxf(
+		1.0,
+		float(_get_config_value("combo_reward_max_multiplier", Config.COMBO_REWARD_MAX_MULTIPLIER))
+	)
+	var raw_multiplier: float
+	if tau <= 0.0:
+		raw_multiplier = 1.0 + alpha
+	else:
+		raw_multiplier = 1.0 + alpha * (1.0 - exp(-float(normalized_combo) / tau))
+	return clampf(raw_multiplier, 1.0, max_multiplier)
+
+
+func calculate_completion_bonus(combo_value: int = _combo) -> float:
+	var base_bonus: float = float(_get_config_value("spot_completion_bonus", Config.SPOT_COMPLETION_BONUS))
+	return base_bonus * get_combo_multiplier(combo_value)
+
+
+func _mark_spot_resolved(spot: InteractionNote) -> bool:
+	if spot == null:
+		return true
+	var spot_id := spot.get_instance_id()
+	if _resolved_spot_ids.has(spot_id):
+		return false
+	_resolved_spot_ids[spot_id] = true
+	return true
 
 
 func _emit_telemetry() -> void:
@@ -1158,6 +1225,8 @@ func _build_telemetry_dict(outcome: String) -> Dictionary:
 		"active_spots": _active_spots.size(),
 		"active_note_type": _get_active_note_type_name(),
 		"active_note_types": _get_active_note_type_names(),
+		"combo": _combo,
+		"combo_multiplier": _last_combo_multiplier,
 	}
 
 

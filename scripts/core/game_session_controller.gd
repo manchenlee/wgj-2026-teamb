@@ -255,6 +255,7 @@ func _setup_spot_manager() -> void:
 	spot_manager.physiological_spot_completed.connect(_on_physiological_spot_completed)
 	spot_manager.physiological_spot_failed.connect(_on_physiological_spot_failed)
 	spot_manager.physiological_spot_hit.connect(_on_physiological_spot_hit)
+	spot_manager.combo_changed.connect(_on_spot_combo_changed)
 	_configure_pose_layers()
 
 
@@ -1223,13 +1224,20 @@ func _on_physiological_spot_hit() -> void:
 	_show_timed_character_expression(CharacterExpressionSource.PHYSIOLOGICAL, PhaseCharacterProfileClass.ExpressionState.POSITIVE)
 
 
+func _on_spot_combo_changed(next_combo: int) -> void:
+	if not pending_ending_type.is_empty():
+		return
+	var previous_combo := current_combo
+	current_combo = maxi(next_combo, 0)
+	max_combo = maxi(max_combo, current_combo)
+	if status_hud != null:
+		status_hud.update_combo(current_combo, current_combo > previous_combo)
+
+
 func _on_physiological_spot_completed() -> void:
 	if not pending_ending_type.is_empty():
 		return
 	_on_physiological_spot_hit()
-	current_combo += 1
-	max_combo = maxi(max_combo, current_combo)
-	status_hud.update_combo(current_combo, true)
 	_show_pending_safe_word_after_spot(true)
 
 
@@ -1237,8 +1245,6 @@ func _on_physiological_spot_failed(_progress_ratio: float, _penalty: float) -> v
 	if not pending_ending_type.is_empty():
 		return
 	_show_timed_character_expression(CharacterExpressionSource.PHYSIOLOGICAL, PhaseCharacterProfileClass.ExpressionState.NEGATIVE)
-	current_combo = 0
-	status_hud.update_combo(current_combo)
 	_play_failure_flash()
 	_show_pending_safe_word_after_spot()
 

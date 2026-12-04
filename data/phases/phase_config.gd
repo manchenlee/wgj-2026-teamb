@@ -22,6 +22,10 @@ var spot_checkpoint_radius: float
 var spot_checkpoint_spacing: float
 var spot_progress_gain_total: float
 var spot_completion_bonus: float
+var combo_reward_enabled: bool
+var combo_reward_alpha: float
+var combo_reward_tau: float
+var combo_reward_max_multiplier: float
 var spot_expiry_penalty_ignored: float
 var spot_expiry_penalty_partial: float
 var spot_spawn_delay_min: float
@@ -90,6 +94,10 @@ func _init(values: Dictionary = {}) -> void:
 	spot_checkpoint_spacing = float(values.get("spot_checkpoint_spacing", Config.SPOT_CHECKPOINT_SPACING))
 	spot_progress_gain_total = float(values.get("spot_progress_gain_total", Config.SPOT_PROGRESS_GAIN_TOTAL))
 	spot_completion_bonus = float(values.get("spot_completion_bonus", Config.SPOT_COMPLETION_BONUS))
+	combo_reward_enabled = bool(values.get("combo_reward_enabled", Config.COMBO_REWARD_ENABLED))
+	combo_reward_alpha = float(values.get("combo_reward_alpha", Config.COMBO_REWARD_ALPHA))
+	combo_reward_tau = float(values.get("combo_reward_tau", Config.COMBO_REWARD_TAU))
+	combo_reward_max_multiplier = float(values.get("combo_reward_max_multiplier", Config.COMBO_REWARD_MAX_MULTIPLIER))
 	spot_expiry_penalty_ignored = float(values.get("spot_expiry_penalty_ignored", Config.SPOT_EXPIRY_PENALTY_IGNORED))
 	spot_expiry_penalty_partial = float(values.get("spot_expiry_penalty_partial", Config.SPOT_EXPIRY_PENALTY_PARTIAL))
 	spot_spawn_delay_min = float(values.get("spot_spawn_delay_min", Config.SPOT_SPAWN_DELAY_MIN))
