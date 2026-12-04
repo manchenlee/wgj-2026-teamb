@@ -198,6 +198,7 @@ func _check_score_ending_from_decay() -> void:
 		game.arousal_model.physical_activity_grace_remaining = case.physical_grace
 		game.arousal_model.emotional_activity_grace_remaining = case.emotional_grace
 		game._safe_word_pending = case.get("safe_word_pending", false)
+		game.active_phase_config.adaptive_decay_enabled = false
 		game.active_phase_config.physical_decay_rate = 1.0
 		game.active_phase_config.emotional_decay_rate = 1.0
 		game.dialogue_panel.append_history("衰減前台詞", "companion")

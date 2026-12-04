@@ -269,7 +269,17 @@ func _test_physiological_combo_lifecycle() -> void:
 	_resolve_threshold_safe_word(game)
 	_assert(partial_ratio >= 0.5 and partial_ratio < 1.0, "Zero-penalty partial-expiry setup did not produce unresolved progress at or above 50%.")
 	_assert(is_equal_approx(game.arousal_model.physical, physical_before_partial_expiry), "Zero-penalty partial expiry changed physiological scoring.")
-	_assert(game.current_combo == 0 and game.max_combo == 3, "Zero-penalty partial expiry did not break only the current combo.")
+	_assert(game.current_combo == 3 and game.max_combo == 3, "Zero-penalty partial expiry at or above 50% did not preserve the current combo.")
+
+	game.spot_manager.force_spawn_spot()
+	var low_partial_slide := game.spot_manager._active_spots.back() as SlideNote
+	low_partial_slide._armed = true
+	low_partial_slide._next_checkpoint_index = 2
+	var low_partial_ratio := low_partial_slide.get_progress_ratio()
+	game.spot_manager.force_expire_spot()
+	_resolve_threshold_safe_word(game)
+	_assert(low_partial_ratio > 0.0 and low_partial_ratio < 0.5, "Low partial-expiry setup did not produce progress below 50%.")
+	_assert(game.current_combo == 0 and game.max_combo == 3, "Partial expiry below 50% did not break only the current combo.")
 
 	game.spot_manager.force_spawn_click_note()
 	game.spot_manager.force_spawn_click_note()

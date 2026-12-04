@@ -6,7 +6,7 @@ const PHASE := preload("res://data/phases/phase_config.gd")
 var failures: Array[String] = []
 
 func _initialize() -> void:
-	var fixed = PHASE.new()
+	var fixed = PHASE.new({"adaptive_decay_enabled": false})
 	check(is_equal_approx(fixed.physical_decay_rate, 0.2), "Fixed physical initial rate")
 	check(is_equal_approx(fixed.emotional_decay_rate, 0.2), "Fixed emotional initial rate")
 	check(fixed.choice_penalty_values["bad"] == 8.0, "Wrong choice penalty")

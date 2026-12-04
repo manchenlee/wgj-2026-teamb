@@ -78,6 +78,12 @@ const SPOT_PROGRESS_GAIN_TOTAL: float = 1.0
 # Extra Physical Arousal bonus on sequence completion.
 const SPOT_COMPLETION_BONUS: float = 1.0
 
+# Nonlinear combo reward applied to SPOT_COMPLETION_BONUS only.
+const COMBO_REWARD_ENABLED: bool = true
+const COMBO_REWARD_ALPHA: float = 1.0
+const COMBO_REWARD_TAU: float = 10.0
+const COMBO_REWARD_MAX_MULTIPLIER: float = 2.0
+
 # Penalty when spot expires essentially ignored (progress_ratio < 0.1).
 const SPOT_EXPIRY_PENALTY_IGNORED: float = 2.5
 
