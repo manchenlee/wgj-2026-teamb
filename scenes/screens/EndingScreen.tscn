@@ -9,6 +9,15 @@
 [ext_resource type="FontFile" path="res://assets/fonts/GenRyuMin2TW-B.otf" id="8_chapter_regular"]
 [ext_resource type="FontFile" path="res://assets/fonts/GenRyuMin2TW-B.otf" id="9_chapter_bold"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/feedback_qr.png" id="10_feedback_qr"]
+[ext_resource type="PackedScene" path="res://scenes/components/UiToggleHint.tscn" id="11_ui_hint"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ending_key"]
+bg_color = Color(0.29, 0.1, 0.11, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
 
 [node name="EndingScreen" type="Control"]
 layout_mode = 3
@@ -196,18 +205,26 @@ texture = ExtResource("10_feedback_qr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="UiHint" type="Label" parent="."]
+[node name="UiHint" parent="." instance=ExtResource("11_ui_hint")]
 z_index = 10
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -180.0
-offset_top = 12.0
-offset_right = -20.0
-offset_bottom = 40.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 16
-text = "H: Hide UI"
-horizontal_alignment = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -60.0
+offset_right = 244.0
+offset_bottom = -24.0
+grow_vertical = 0
+
+[node name="KeyFrame" parent="UiHint" index="0"]
+theme_override_styles/panel = SubResource("StyleBoxFlat_ending_key")
+
+[node name="KeyLetter" parent="UiHint/KeyFrame" index="0"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="ActionLabel" parent="UiHint" index="1"]
+theme_override_colors/font_color = Color(0.29, 0.1, 0.11, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("9_chapter_bold")
