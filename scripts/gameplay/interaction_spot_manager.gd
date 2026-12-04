@@ -1025,6 +1025,8 @@ func _on_spot_progressed(progress_delta: float, _spot: InteractionNote) -> void:
 
 func _on_spot_completed(spot: InteractionNote) -> void:
 	_record_chart_outcome(spot, "completed")
+	if _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
+		_arousal_model.record_physical_outcome(1.0)
 	if spot is RubNote:
 		rub_audio_ended.emit(spot.get_instance_id())
 	_active_spots = _active_spots.filter(func(s): return is_instance_valid(s) and s != spot)
@@ -1057,6 +1059,8 @@ func _on_spot_completed(spot: InteractionNote) -> void:
 
 func _on_spot_expired(progress_ratio: float, spot: InteractionNote, is_timeout_failure: bool = true) -> void:
 	_record_chart_outcome(spot, "expired")
+	if is_timeout_failure and _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
+		_arousal_model.record_physical_outcome(-1.0 if progress_ratio < 0.1 else (-0.5 if progress_ratio < 0.5 else 0.0))
 	if spot is RubNote:
 		rub_audio_ended.emit(spot.get_instance_id())
 	_active_spots = _active_spots.filter(func(s): return is_instance_valid(s) and s != spot)

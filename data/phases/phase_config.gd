@@ -9,6 +9,7 @@ var starting_emotional_value: float
 var starting_peak_value: float
 var physical_decay_rate: float
 var emotional_decay_rate: float
+var adaptive_decay_enabled: bool
 var physical_activity_grace_seconds: float
 var emotional_activity_grace_seconds: float
 
@@ -73,8 +74,9 @@ func _init(values: Dictionary = {}) -> void:
 	starting_physical_value = float(values.get("starting_physical_value", 10.0))
 	starting_emotional_value = float(values.get("starting_emotional_value", 10.0))
 	starting_peak_value = float(values.get("starting_peak_value", 0.0))
-	physical_decay_rate = float(values.get("physical_decay_rate", 0.3))
+	physical_decay_rate = float(values.get("physical_decay_rate", 0.2))
 	emotional_decay_rate = float(values.get("emotional_decay_rate", 0.2))
+	adaptive_decay_enabled = bool(values.get("adaptive_decay_enabled", false))
 	physical_activity_grace_seconds = float(values.get("physical_activity_grace_seconds", 2.8))
 	emotional_activity_grace_seconds = float(values.get("emotional_activity_grace_seconds", 2.8))
 
@@ -118,10 +120,10 @@ func _init(values: Dictionary = {}) -> void:
 	).duplicate(true)
 	choice_penalty_values = values.get(
 		"choice_penalty_values",
-		{"bad": 5.0}
+		{"bad": 8.0}
 	).duplicate(true)
 	choice_timeout_seconds = maxf(0.1, float(values.get("choice_timeout_seconds", 8.0)))
-	choice_timeout_emotional_penalty = float(values.get("choice_timeout_emotional_penalty", 2.0))
+	choice_timeout_emotional_penalty = float(values.get("choice_timeout_emotional_penalty", 3.0))
 	feedback_message_interval_min = float(values.get("feedback_message_interval_min", 2.0))
 	feedback_message_interval_max = float(values.get("feedback_message_interval_max", 6.0))
 	feedback_characters_per_second = float(values.get("feedback_characters_per_second", 12.0))

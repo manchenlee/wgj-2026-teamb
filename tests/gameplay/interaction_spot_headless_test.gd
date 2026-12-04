@@ -21,6 +21,10 @@ class FakeArousalModel:
 	extends RefCounted
 	var physical: float = 40.0
 	var refresh_count: int = 0
+	var outcome_counter: float = 0.0
+
+	func record_physical_outcome(outcome: float) -> void:
+		outcome_counter += outcome
 
 	func apply_physical(delta: float) -> void:
 		physical += delta
@@ -877,6 +881,7 @@ func _test_manager_scoring_and_failure_boundary() -> void:
 	scoring_manager._on_spot_progressed(1.0 / 3.0, spot)
 	scoring_manager._on_spot_completed(spot)
 	_assert(absf(scoring_model.physical - (40.0 + CONFIG.SPOT_PROGRESS_GAIN_TOTAL + CONFIG.SPOT_COMPLETION_BONUS)) < 0.001, "Full Slide did not apply the configured progress and completion reward once.")
+	_assert(scoring_model.outcome_counter == 1.0, "Completion did not count once for adaptive decay.")
 
 	var failure_manager := SPOT_MANAGER_SCRIPT.new()
 	var failure_model := FakeArousalModel.new()
@@ -886,9 +891,20 @@ func _test_manager_scoring_and_failure_boundary() -> void:
 		func(_ratio: float, _penalty: float) -> void: counts.failed += 1
 	)
 	failure_manager._on_spot_expired(0.0, spot)
+	_assert(failure_model.outcome_counter == -1.0, "Ignored expiry did not count once for adaptive decay.")
 	_assert(absf(failure_model.physical - (40.0 - CONFIG.SPOT_EXPIRY_PENALTY_IGNORED)) < 0.001, "Configured ignored-sequence timeout penalty was not applied.")
 	_assert(counts.failed == 1, "Timeout did not emit the failure boundary used by the red flash.")
 	spot.queue_free()
+	await process_frame
+	var neutral_spot := _make_spot()
+	failure_manager._on_spot_expired(0.5, neutral_spot)
+	_assert(failure_model.outcome_counter == -1.0, "At-least-half expiry changed adaptive count.")
+	neutral_spot.queue_free()
+	await process_frame
+	var cancelled_spot := _make_spot()
+	failure_manager._on_spot_expired(0.0, cancelled_spot, false)
+	_assert(failure_model.outcome_counter == -1.0, "Cancellation changed adaptive count.")
+	cancelled_spot.queue_free()
 	await process_frame
 
 
@@ -921,10 +937,12 @@ func _test_partial_slide_timeout_and_failure() -> void:
 	_assert(absf(counts.penalty - CONFIG.SPOT_EXPIRY_PENALTY_PARTIAL) < 0.001, "Partial Slide timeout used the wrong penalty.")
 	var expected_physical := 40.0 + CONFIG.SPOT_PROGRESS_GAIN_TOTAL / 3.0 - CONFIG.SPOT_EXPIRY_PENALTY_PARTIAL
 	_assert(absf(model.physical - expected_physical) < 0.001, "Partial Slide progress or timeout penalty was applied incorrectly.")
+	_assert(model.outcome_counter == -0.5, "Partial expiry did not count once for adaptive decay.")
 	var physical_after_timeout := model.physical
 	spot.force_expire()
 	spot.force_complete()
 	_assert(absf(model.physical - physical_after_timeout) < 0.001, "Resolved Slide changed score again.")
+	_assert(model.outcome_counter == -0.5, "Resolved Slide changed adaptive count again.")
 	spot.queue_free()
 	await process_frame
 
