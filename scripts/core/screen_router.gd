@@ -161,6 +161,7 @@ func _resume_opening_after_safe_word(safe_word: String) -> void:
 	var screen := OPENING_SCENE.instantiate()
 	screen.start_step_id = "r58"
 	screen.safe_word_completed = true
+	screen.safe_word = current_safe_word
 	screen.continue_pressed.connect(_on_opening_skip)
 	screen.safe_word_requested.connect(_show_opening_safe_word)
 	screen.game_requested.connect(func() -> void: _show_game(current_safe_word, true))

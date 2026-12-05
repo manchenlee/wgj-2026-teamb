@@ -37,6 +37,7 @@ var _entries: Array = []
 var _current_entry_index := -1
 var start_step_id: String = ""
 var safe_word_completed := false
+var safe_word: String = ""
 var _active_branch: TutorialReturn = TutorialReturn.FIRST_BRANCH
 var _tutorial_return_branch: TutorialReturn = TutorialReturn.FIRST_BRANCH
 var _transition_requested := false
@@ -417,7 +418,7 @@ func _apply_dialogue(entry: Dictionary) -> void:
 	var speaker_value: Variant = entry.get("speaker", null)
 	var speaker_text := "" if speaker_value == null else str(speaker_value)
 	dialogue_bubble.set_speaker_text(LocaleService.display_speaker(speaker_text))
-	dialogue_bubble.set_dialogue_text(str(entry.get("text", "")))
+	dialogue_bubble.set_dialogue_text(str(entry.get("text", "")).replace("{safe_word}", safe_word))
 	call_deferred("_fit_dialogue_bubble_to_text")
 
 func _fit_dialogue_bubble_to_text() -> void:

@@ -993,6 +993,11 @@ func _on_dialogue_choice_input(index: int) -> void:
 func toggle_interaction_mode() -> void:
 	if not pending_ending_type.is_empty():
 		return
+	if tutorial_mode:
+		var overlay := get_node_or_null("TutorialOverlay") as TutorialOverlay
+		if overlay != null:
+			overlay.toggle_demo_mode()
+		return
 	var next_mode := InteractionMode.PHYSIOLOGICAL
 	if interaction_mode == InteractionMode.PHYSIOLOGICAL:
 		next_mode = InteractionMode.PSYCHOLOGICAL

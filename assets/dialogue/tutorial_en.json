@@ -7,13 +7,18 @@
     },
     {
       "heading": "Tuning",
-      "body": "Follow the prompts as the circles shrink:\n[color=#dc313b]Red \"click\"[/color]: Click once.\n[color=#347db4]Blue \"slide\"[/color]: Hold and follow the path.\n[color=#d88a00]Yellow \"👆\"[/color]: Hold inside the circle and move in circles or side to side.",
+      "body": "The shrinking ring is a time limit, not a timing target; act before the note disappears.\n[color=#dc313b]Red \"click\"[/color]: Click once.\n[color=#347db4]Blue \"slide\"[/color]: Start at the red point, then hold and follow the path.\n[color=#d88a00]Yellow \"👆\"[/color]: Hold inside the circle and move in circles or side to side.",
       "button": "Next"
     },
     {
       "heading": "Dialogue",
-      "body": "Read the dialogue and choose the best reply.",
-      "button": "Next"
+      "body": "Read the dialogue and choose a reply.",
+      "button": "Next",
+      "sample_dialogue": "The resonance in my chest feels muffled... Are my strings too tight?",
+      "sample_choices": {
+        "good": "I can. Don't worry, I'll tune you gently.",
+        "bad": "I can. You sound awful today."
+      }
     },
     {
       "heading": "Status Bars",

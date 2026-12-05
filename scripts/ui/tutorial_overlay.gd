@@ -13,9 +13,8 @@ const MASK_COLOR := Color(0.04, 0.025, 0.04, 0.74)
 const CARD_HOLE_MARGIN := 28.0
 const SCREEN_MARGIN := 18.0
 const STEP_MOVE_DURATION := 0.24
-const FEEDBACK_DATA_PATH := "res://assets/dialogue/feedback.json"
 const TUTORIAL_DATA_PATH := "res://assets/dialogue/tutorial.json"
-const SAMPLE_FEEDBACK_ID := "psychological_dialogue_05"
+const SAMPLE_RESPAWN_DELAY := 1.0
 const TextLayout := preload("res://scripts/ui/chinese_text_layout.gd")
 
 @export var card_widths := PackedFloat32Array([640.0, 765.0, 720.0, 825.0])
@@ -32,6 +31,7 @@ var _game: Control
 @onready var _next_button: Button = $Navigation/NextButton
 @onready var _skip_button: Control = $SkipButton
 var _sample_notes: Array[InteractionNote] = []
+var _sample_generation := 0
 var _tutorial_steps: Array = []
 var _display_hole := Rect2():
 	set(value):
@@ -42,7 +42,7 @@ var _transitioning := false
 
 func _ready() -> void:
 	_game = get_parent()
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 120
 	z_as_relative = false
 	_previous_button.pressed.connect(_previous)
@@ -129,6 +129,19 @@ func _skip() -> void:
 		_step_tween.kill()
 	skipped.emit()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if _step != 0 or _transitioning or not event.is_action_pressed("toggle_interaction_mode"):
+		return
+	get_viewport().set_input_as_handled()
+	toggle_demo_mode()
+
+func toggle_demo_mode() -> void:
+	if _step != 0 or _transitioning:
+		return
+	var toggle := _game.interaction_mode_toggle as InteractionModeToggle
+	var next_mode := 1 - toggle.get_interaction_mode()
+	toggle.set_interaction_mode(next_mode)
+
 func _change_step(direction: int) -> void:
 	var old_card_position := _card.position
 	var old_hole := _display_hole
@@ -207,11 +220,11 @@ func _show_step() -> void:
 	_game._set_interaction_mode(0 if psychological else 1)
 	_game.psychological_dialogue_timer.stop()
 	_game.choice_timeout_timer.stop()
-	_game.dialogue_panel.visible = psychological
-	_game.choice_panel.visible = psychological
+	_game.dialogue_panel.visible = _step == 2
+	_game.choice_panel.visible = _step == 2
 	if _step == 2:
 		_show_feedback_sample()
-	elif not psychological:
+	else:
 		_game.dialogue_panel.clear_history()
 		_game.choice_panel.clear_choices()
 	if _step < _tutorial_steps.size() and _tutorial_steps[_step] is Dictionary:
@@ -228,67 +241,116 @@ func _show_step() -> void:
 		get_tree().process_frame.connect(_layout, CONNECT_ONE_SHOT)
 
 func _show_feedback_sample() -> void:
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LocaleService.dialogue_path("feedback")))
-	if not parsed is Dictionary:
-		push_error("Tutorial feedback data is missing or invalid.")
+	if _tutorial_steps.size() <= 2 or not _tutorial_steps[2] is Dictionary:
 		return
-	for entry_variant in (parsed as Dictionary).get("entries", []):
-		if not entry_variant is Dictionary:
-			continue
-		var entry := entry_variant as Dictionary
-		if str(entry.get("id", "")) != SAMPLE_FEEDBACK_ID:
-			continue
-		var lines := entry.get("feedback", []) as Array
-		var choices := entry.get("choice", []) as Array
-		var speakers := entry.get("feedback_speakers", []) as Array
-		if lines.is_empty() or choices.size() < 2:
-			push_error("Tutorial feedback sample has no dialogue or choices.")
-			return
-		var speaker := str(speakers[lines.size() - 1]) if speakers.size() >= lines.size() else ""
-		_game.dialogue_panel.clear_history()
-		_game.dialogue_panel.append_history(str(lines.back()), _game._dialogue_speaker_type(speaker))
-		_game.dialogue_panel.current_speech_bubble.finish_dialogue_stream()
-		var choice_texts := {"good": "", "bad": ""}
-		for choice_variant in choices:
-			var choice := choice_variant as Dictionary
-			choice_texts["good" if str(choice.get("effect", "")) == "positive" else "bad"] = str(choice.get("text", ""))
-		_game.choice_panel.show_choices(choice_texts)
+	var step_data := _tutorial_steps[2] as Dictionary
+	var choices := step_data.get("sample_choices", {}) as Dictionary
+	_game.dialogue_panel.clear_history()
+	_game.dialogue_panel.append_history(str(step_data.get("sample_dialogue", "")), "companion")
+	_game.dialogue_panel.current_speech_bubble.finish_dialogue_stream()
+	_game.choice_panel.show_choices(choices)
+	if not _game.choice_panel.choice_selected.is_connected(_on_sample_choice_selected):
+		_game.choice_panel.choice_selected.connect(_on_sample_choice_selected)
+
+func _on_sample_choice_selected(choice_quality: String, _choice_text: String) -> void:
+	if _step != 2 or not _game.choice_panel.visible or _game.choice_panel._choice_data.is_empty():
 		return
-	push_error("Tutorial feedback sample was not found.")
+	var generation := _sample_generation
+	_game.choice_panel.clear_choices()
+	_game.choice_panel.hide()
+	_game.dialogue_panel.hide()
+	if choice_quality == "good":
+		_game.character_area.show_success_heart_burst()
+	else:
+		_game.failure_flash.play_flash()
+	await get_tree().create_timer(SAMPLE_RESPAWN_DELAY).timeout
+	if not is_inside_tree() or _step != 2 or generation != _sample_generation:
+		return
+	_game.dialogue_panel.show()
+	_game.choice_panel.show()
+	_show_feedback_sample()
 
 func _make_samples() -> void:
-	for scene in [CLICK_SCENE, SLIDE_SCENE, RUB_SCENE]:
-		var note := scene.instantiate() as InteractionNote
-		note.spot_lifetime = 120.0
-		if note is SlideNote:
-			note.setup({"spot_lifetime": 120.0, "checkpoints": PackedVector2Array([Vector2(54, 54), Vector2(174, 114), Vector2(294, 174)]), "checkpoint_radius": Config.SPOT_CHECKPOINT_RADIUS})
-		elif note is ClickNote:
-			note.setup({"spot_lifetime": 120.0, "target_center": Vector2(108, 108), "target_radius": Config.SPOT_CHECKPOINT_RADIUS})
-		else:
-			note.setup({"spot_lifetime": 120.0, "target_center": Vector2(164, 164), "target_radius": Config.RUB_TARGET_RADIUS})
-		add_child(note)
-		note.lifetime_timer.stop()
-		note.set_input_enabled(false)
-		_sample_notes.append(note)
+	for index in range(3):
+		_spawn_sample(index)
 	_position_notes()
+
+func _spawn_sample(index: int) -> void:
+	var scenes := [CLICK_SCENE, SLIDE_SCENE, RUB_SCENE]
+	var note := scenes[index].instantiate() as InteractionNote
+	var phase: PhaseConfig = _game.active_phase_config
+	var note_size := Vector2.ZERO
+	if note is SlideNote:
+		var radius := phase.spot_checkpoint_radius
+		var padding := radius * 2.0 + 4.0
+		var checkpoints := PackedVector2Array()
+		for point_index in range(phase.spot_required_checkpoint_count + 1):
+			checkpoints.append(Vector2(padding + phase.spot_checkpoint_spacing * point_index, padding))
+		note_size = Vector2(padding * 2.0 + phase.spot_checkpoint_spacing * phase.spot_required_checkpoint_count, padding * 2.0)
+		note.setup({"spot_lifetime": phase.slide_checkpoint_time_limit, "checkpoints": checkpoints, "checkpoint_radius": radius})
+	elif note is ClickNote:
+		var radius := phase.spot_checkpoint_radius
+		var extent := radius * 2.0 + 4.0
+		note_size = Vector2.ONE * extent * 2.0
+		note.setup({"spot_lifetime": phase.click_note_lifetime, "target_center": note_size * 0.5, "target_radius": radius})
+	else:
+		var radius := Config.RUB_TARGET_RADIUS
+		var extent := radius * 2.0 + 4.0
+		note_size = Vector2.ONE * extent * 2.0
+		note.setup({
+			"spot_lifetime": phase.rub_note_lifetime,
+			"required_scrub_distance": Config.RUB_REQUIRED_SCRUB_DISTANCE,
+			"valid_motion_threshold": Config.RUB_VALID_MOTION_THRESHOLD,
+			"max_delta_per_event": Config.RUB_MAX_DELTA_PER_EVENT,
+			"target_center": note_size * 0.5,
+			"target_radius": radius,
+		})
+	note.custom_minimum_size = note_size
+	add_child(note)
+	note.size = note_size
+	note.pivot_offset = note_size * 0.5
+	if index < _sample_notes.size():
+		_sample_notes[index] = note
+	else:
+		_sample_notes.append(note)
+	var generation := _sample_generation
+	note.completed.connect(_respawn_sample.bind(note, index, generation))
+	note.expired.connect(func(_progress_ratio: float) -> void: _respawn_sample(note, index, generation))
+	_position_sample(index)
+
+func _respawn_sample(note: InteractionNote, index: int, generation: int) -> void:
+	await note.tree_exited
+	if not is_inside_tree():
+		return
+	await get_tree().create_timer(SAMPLE_RESPAWN_DELAY).timeout
+	if not is_inside_tree() or _step != 1 or generation != _sample_generation:
+		return
+	_spawn_sample(index)
 
 func _position_notes() -> void:
 	if _sample_notes.size() != 3:
 		return
+	for index in range(3):
+		_position_sample(index)
+
+func _position_sample(index: int) -> void:
+	if index >= _sample_notes.size():
+		return
+	var note := _sample_notes[index]
+	if not is_instance_valid(note):
+		return
 	var positions := [
 		Vector2(size.x * 0.55, size.y * 0.34),
-		Vector2(size.x * 0.50, size.y * 0.50),
+		Vector2(size.x * 0.40, size.y * 0.50),
 		Vector2(size.x * 0.44, size.y * 0.62),
 	]
-	for index in range(3):
-		var note := _sample_notes[index]
-		note.size = Vector2(328, 328) if note is RubNote else Vector2(348, 228) if note is SlideNote else Vector2(216, 216)
-		note.scale = Vector2.ONE
-		note.position = positions[index]
+	note.position = positions[index]
 
 func _clear_samples() -> void:
-	for note in _sample_notes:
-		note.queue_free()
+	_sample_generation += 1
+	for child in get_children():
+		if child is InteractionNote:
+			child.queue_free()
 	_sample_notes.clear()
 
 func _draw() -> void:
@@ -305,6 +367,8 @@ func _spotlight_rect() -> Rect2:
 			hole = _local_rect(_game.interaction_mode_toggle).grow(10.0)
 		1:
 			for note in _sample_notes:
+				if not is_instance_valid(note):
+					continue
 				var note_rect := _note_visual_rect(note)
 				hole = note_rect if hole.size == Vector2.ZERO else hole.merge(note_rect)
 			hole = hole.grow(12.0)

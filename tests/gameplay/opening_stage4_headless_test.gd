@@ -13,6 +13,7 @@ func _run() -> void:
 	await _test_expression_inheritance()
 	await _test_branches_and_tutorial_returns()
 	await _test_skip_and_restart()
+	await _test_english_safe_word_echo()
 	if failures.is_empty():
 		print("Stage 4 opening headless tests passed.")
 		quit(0)
@@ -104,6 +105,7 @@ func _test_skip_and_restart() -> void:
 	_check(main.safe_word_completed and main.current_safe_word == "測試安全詞", "Setup did not store completion and the chosen word.")
 	await create_timer(0.65).timeout
 	_check(main.current_screen_id == "opening" and _step_id(main.current_screen) == "r58", "Setup did not resume its dialogue.")
+	_check(main.current_screen.dialogue_label.text == "那「測試安全詞」就是我們的安全詞了。", "Post-setup dialogue did not repeat the chosen safety word.")
 	opening = main.current_screen
 	opening._play_fade_in_effect(1.0, 0.0, 1.0)
 	opening._on_skip_pressed()
@@ -135,6 +137,20 @@ func _test_skip_and_restart() -> void:
 	_check(main.current_safe_word == Config.SAFE_WORD_DEFAULT and main.safe_word_completed, "Default safety-word confirmation lost the default word.")
 	main.queue_free()
 	await process_frame
+
+func _test_english_safe_word_echo() -> void:
+	var previous_locale := LocaleService.current_locale()
+	LocaleService.set_locale(LocaleService.ENGLISH)
+	var opening := OPENING_SCENE.instantiate()
+	opening.start_step_id = "r58"
+	opening.safe_word_completed = true
+	opening.safe_word = "Blue sky"
+	root.add_child(opening)
+	await process_frame
+	_check(opening.dialogue_label.text == "Then \"Blue sky\" is our safe word.", "English post-setup dialogue did not repeat the chosen safety word.")
+	opening.queue_free()
+	await process_frame
+	LocaleService.set_locale(previous_locale)
 
 func _advance_to(opening: Control, step_id: String) -> void:
 	for index in range(60):

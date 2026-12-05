@@ -541,7 +541,7 @@
     {
       "id": "r58",
       "speaker": "主角",
-      "text": "Okay, that's our \"safe word\" from now on.",
+      "text": "Then \"{safe_word}\" is our safe word.",
       "source_row": 58,
       "character": {
         "base": "res://assets/art/character/opening/{expression}.tres",

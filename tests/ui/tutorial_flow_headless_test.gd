@@ -30,6 +30,26 @@ func _run() -> void:
 	assert(absf(overlay._navigation.position.y - (overlay._card.position.y + overlay._card.size.y + overlay.navigation_top_gap)) < 1.0)
 	assert(overlay._skip_button.get_node("SkipLabel").text == "Skip")
 	var initial_next_position: Vector2 = overlay._next_button.global_position
+	var original_mode: int = game.interaction_mode
+	var original_dialogue_visible: bool = game.dialogue_panel.visible
+	var toggle_click := InputEventMouseButton.new()
+	toggle_click.button_index = MOUSE_BUTTON_LEFT
+	toggle_click.pressed = true
+	toggle_click.position = game.interaction_mode_toggle.toggle_button.get_global_rect().get_center()
+	root.get_viewport().push_input(toggle_click, true)
+	toggle_click.pressed = false
+	root.get_viewport().push_input(toggle_click, true)
+	await process_frame
+	assert(game.interaction_mode == original_mode)
+	assert(game.dialogue_panel.visible == original_dialogue_visible)
+	assert(game.interaction_mode_toggle.get_interaction_mode() == game.InteractionMode.PSYCHOLOGICAL)
+	var q_event := InputEventKey.new()
+	q_event.keycode = KEY_Q
+	q_event.pressed = true
+	root.get_viewport().push_input(q_event, true)
+	await process_frame
+	assert(game.interaction_mode_toggle.get_interaction_mode() == game.InteractionMode.PHYSIOLOGICAL)
+	assert(game.interaction_mode == original_mode)
 	for step in range(1, 4):
 		overlay._advance()
 		if step == 3:
@@ -45,32 +65,85 @@ func _run() -> void:
 		if step == 1:
 			assert(overlay._heading.text == "調音")
 			assert(overlay._sample_notes.size() == 3)
-			assert((overlay._sample_notes[1] as SlideNote).checkpoints.size() == 3)
+			assert((overlay._sample_notes[1] as SlideNote).checkpoints.size() == game.active_phase_config.spot_required_checkpoint_count + 1)
 			for note in overlay._sample_notes:
 				assert(note.scale == Vector2.ONE)
-				assert(note.lifetime_timer.is_stopped())
-				assert(note.mouse_filter == Control.MOUSE_FILTER_IGNORE)
-				assert(not note.is_processing_input())
+				assert(note.pivot_offset.distance_to(note.size * 0.5) < 0.01)
+				assert(not note.lifetime_timer.is_stopped())
+				assert(note.mouse_filter == Control.MOUSE_FILTER_STOP if note is ClickNote else note.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+				if note is SlideNote or note is RubNote:
+					assert(note.is_processing_input())
 			var click := overlay._sample_notes[0] as ClickNote
+			assert(click.spot_lifetime == game.active_phase_config.click_note_lifetime)
+			assert(overlay._sample_notes[1].spot_lifetime == game.active_phase_config.slide_checkpoint_time_limit)
+			assert(overlay._sample_notes[2].spot_lifetime == game.active_phase_config.rub_note_lifetime)
 			assert(click.target_radius == (overlay._sample_notes[1] as SlideNote).checkpoint_radius)
 			var visual_rect: Rect2 = overlay._note_visual_rect(click)
 			assert(visual_rect.size == Vector2(104, 104))
+			var old_click := click
+			var click_position := old_click.position
+			var click_event := InputEventMouseButton.new()
+			click_event.button_index = MOUSE_BUTTON_LEFT
+			click_event.pressed = true
+			click_event.position = click.global_position + click.target_center
+			root.get_viewport().push_input(click_event, true)
+			await process_frame
+			assert(old_click._resolved)
+			await create_timer(0.35).timeout
+			assert(not is_instance_valid(overlay._sample_notes[0]))
+			await create_timer(TutorialOverlay.SAMPLE_RESPAWN_DELAY).timeout
+			assert(is_instance_valid(overlay._sample_notes[0]))
+			assert(overlay._sample_notes[0].position == click_position)
+			assert(not overlay._sample_notes[0].lifetime_timer.is_stopped())
+			var old_slide := overlay._sample_notes[1]
+			var slide_position := old_slide.position
+			old_slide.lifetime_timer.start(0.05)
+			await create_timer(0.4).timeout
+			assert(not is_instance_valid(overlay._sample_notes[1]))
+			await create_timer(TutorialOverlay.SAMPLE_RESPAWN_DELAY).timeout
+			assert(is_instance_valid(overlay._sample_notes[1]))
+			assert(overlay._sample_notes[1].position == slide_position)
 		if step == 2:
 			assert(overlay._heading.text == "對話")
 			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
 			assert(game.dialogue_panel.visible)
 			assert(game.dialogue_panel.current_speech_bubble.visible)
-			assert(game.dialogue_panel.get_dialogue_history().back().line == "哈……哈……夠了啦。\n【他喘著氣，略帶埋怨地看著你。】")
+			assert(game.dialogue_panel.get_dialogue_history().back().line == str(overlay._tutorial_steps[2]["sample_dialogue"]))
 			assert(game.choice_panel._choice_data.size() == 2)
 			assert(game.psychological_dialogue_controller.get_current_line().is_empty())
 			var bubble_rect: Rect2 = overlay._local_rect(game.dialogue_panel.current_speech_bubble)
 			assert(bubble_rect.size.x > 0.0)
+			var bad_index := 0 if game.choice_panel._choice_data[0]["id"] == "bad" else 1
+			var bad_button: TextureButton = game.choice_panel.choice_button_1 if bad_index == 0 else game.choice_panel.choice_button_2
+			var choice_click := InputEventMouseButton.new()
+			choice_click.button_index = MOUSE_BUTTON_LEFT
+			choice_click.pressed = true
+			choice_click.position = bad_button.get_global_rect().get_center()
+			root.get_viewport().push_input(choice_click, true)
+			choice_click.pressed = false
+			root.get_viewport().push_input(choice_click, true)
+			await process_frame
+			assert(not game.dialogue_panel.visible)
+			assert(not game.choice_panel.visible)
+			assert(game.failure_flash.visible)
+			await create_timer(TutorialOverlay.SAMPLE_RESPAWN_DELAY * 0.5).timeout
+			assert(not game.dialogue_panel.visible)
+			assert(not game.choice_panel.visible)
+			await create_timer(TutorialOverlay.SAMPLE_RESPAWN_DELAY * 0.6).timeout
+			assert(game.dialogue_panel.visible)
+			assert(game.choice_panel.visible)
+			assert(game.dialogue_panel.get_dialogue_history().back().line == str(overlay._tutorial_steps[2]["sample_dialogue"]))
+			assert(game.choice_panel._choice_data.size() == 2)
+			game.choice_panel.emit_choice_by_index(bad_index)
+			assert(not game.dialogue_panel.visible)
 		if step == 3:
 			assert(overlay._heading.text == "分數條")
 			assert(overlay._next_button.text == "回到故事")
 			assert(game.interaction_mode == game.InteractionMode.PSYCHOLOGICAL)
-			assert(game.dialogue_panel.visible)
-			assert(game.choice_panel._choice_data.size() == 2)
+			assert(not game.dialogue_panel.visible)
+			assert(game.choice_panel._choice_data.is_empty())
+			await create_timer(TutorialOverlay.SAMPLE_RESPAWN_DELAY).timeout
+			assert(not game.dialogue_panel.visible)
 	for step in [2, 1, 0]:
 		overlay._previous_button.pressed.emit()
 		await _wait_for_transition(overlay)
@@ -152,6 +225,14 @@ func _run() -> void:
 		if step == 1:
 			assert(english_overlay._body.scroll_active)
 			assert(english_overlay._body.mouse_filter == Control.MOUSE_FILTER_STOP)
+			assert(english_overlay._body.text.contains("The shrinking ring is a time limit"))
+		if step == 2:
+			assert(english_game.dialogue_panel.get_dialogue_history().back().line == "The resonance in my chest feels muffled... Are my strings too tight?")
+			var hearts_before: int = english_game.character_area.prompt_layer.get_child_count()
+			var good_index := 0 if english_game.choice_panel._choice_data[0]["id"] == "good" else 1
+			english_game.choice_panel.emit_choice_by_index(good_index)
+			assert(english_game.character_area.prompt_layer.get_child_count() > hearts_before)
+			assert(not english_game.dialogue_panel.visible)
 	english_game.queue_free()
 	LocaleService.set_locale(LocaleService.CHINESE)
 	print("Tutorial flow headless tests passed.")

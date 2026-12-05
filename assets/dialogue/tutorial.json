@@ -7,13 +7,18 @@
     },
     {
       "heading": "調音",
-      "body": "請在圓圈縮小時操作三種音符：\n[color=#dc313b]紅色「click」[/color]：單次點擊。\n[color=#347db4]藍色「slide」[/color]：按住並沿軌跡滑動。\n[color=#d88a00]黃色「👆」[/color]：在圓形內按住，轉圈或左右滑動。",
+      "body": "縮圈是時限，不是判定圈；音符消失前操作即可。\n[color=#dc313b]紅色「click」[/color]：單次點擊。\n[color=#347db4]藍色「slide」[/color]：從紅色起點按住，沿軌跡滑動。\n[color=#d88a00]黃色「👆」[/color]：在圓形內按住，轉圈或左右滑動。",
       "button": "下一步"
     },
     {
       "heading": "對話",
-      "body": "根據對話內容，選擇最合適的回覆。\n",
-      "button": "下一步"
+      "body": "讀完對話，選擇回覆。",
+      "button": "下一步",
+      "sample_dialogue": "總覺得胸口的共鳴有點悶……是我的弦太緊了嗎？",
+      "sample_choices": {
+        "good": "聽得出來。別急，我慢慢幫你調音。",
+        "bad": "聽得出來，你今天真的很難聽。"
+      }
     },
     {
       "heading": "分數條",
