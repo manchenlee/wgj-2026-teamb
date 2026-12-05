@@ -108,7 +108,7 @@ func _test_penalties_and_partial_progress_unscaled() -> void:
 	var before_partial_expiry: float = model.physical
 	manager._on_spot_expired(0.4, note)
 	_assert_approx(before_partial_expiry - model.physical, CONFIG.SPOT_EXPIRY_PENALTY_PARTIAL, EPSILON, "Partial expiry penalty should not be scaled by combo")
-	_assert(manager.get_combo() == 0, "Expiry below 50% should reset combo to 0.")
+	_assert(manager.get_combo() == 0, "Partial expiry should reset combo to 0.")
 	note.queue_free()
 
 	# Ignored expiry at high combo applies exact unmultiplied ignored penalty.

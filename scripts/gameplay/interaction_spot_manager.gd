@@ -1077,9 +1077,9 @@ func _on_spot_expired(progress_ratio: float, spot: InteractionNote, is_timeout_f
 	if not _mark_spot_resolved(spot):
 		return
 	_record_chart_outcome(spot, "expired")
-	if is_timeout_failure and _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
-		_arousal_model.record_physical_outcome(-1.0 if progress_ratio < 0.1 else (-0.5 if progress_ratio < 0.5 else 0.0))
 	if is_timeout_failure and progress_ratio < 0.5:
+		if _arousal_model != null and _arousal_model.has_method("record_physical_outcome"):
+			_arousal_model.record_physical_outcome(-1.0 if progress_ratio < 0.1 else -0.5)
 		_combo = 0
 		_last_combo_multiplier = 1.0
 		combo_changed.emit(_combo)

@@ -85,7 +85,7 @@ const COMBO_REWARD_TAU: float = 10.0
 const COMBO_REWARD_MAX_MULTIPLIER: float = 2.0
 
 # Penalty when spot expires essentially ignored (progress_ratio < 0.1).
-const SPOT_EXPIRY_PENALTY_IGNORED: float = 2.5
+const SPOT_EXPIRY_PENALTY_IGNORED: float = 2.0
 
 # Penalty when spot expires partially engaged (0.1 <= progress_ratio < 0.5).
 const SPOT_EXPIRY_PENALTY_PARTIAL: float = 1.0
